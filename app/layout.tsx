@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b100c",
+  themeColor: "#f6f6f3",
 };
 
 export default function RootLayout({
@@ -92,9 +92,9 @@ export default function RootLayout({
   const currentYear = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`dark antialiased ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`antialiased ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Prevent flash of wrong theme: apply .dark class synchronously before paint */}
+        {/* Prevent flash of wrong theme: apply the stored theme synchronously before paint */}
         <script
           dangerouslySetInnerHTML={{
             __html: THEME_BOOTSTRAP,

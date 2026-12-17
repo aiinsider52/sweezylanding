@@ -3,7 +3,7 @@
 import { Minus, Plus } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import type { LandingCopy } from "../../../lib/landing-copy";
-import styles from "./landing.module.css";
+import styles from "./home.module.css";
 
 export function LandingFaq({ items }: { items: LandingCopy["faq"]["items"] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

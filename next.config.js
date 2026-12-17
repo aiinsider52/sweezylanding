@@ -31,6 +31,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Short links for the Ukrainian-only sections (the app shares /guide/<id> links).
+      { source: "/guide", destination: "/uk/guide", permanent: true },
+      { source: "/guide/:slug", destination: "/uk/guide/:slug", permanent: true },
+      { source: "/tools/:path*", destination: "/uk/tools/:path*", permanent: true },
+      { source: "/events/:path*", destination: "/uk/events/:path*", permanent: true },
       {
         source: "/cookie-policy",
         destination: "/cookies",

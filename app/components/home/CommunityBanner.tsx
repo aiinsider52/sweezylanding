@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "../../../lib/i18n";
 import { FACEBOOK_COMMUNITY_URL, TELEGRAM_URL } from "../../../lib/links";
 import { SweezyCompanion } from "../SweezyCompanion";
-import styles from "./landing.module.css";
+import styles from "./home.module.css";
 
 const COPY = {
   en: {
@@ -34,19 +34,21 @@ const COPY = {
 export function CommunityBanner({ locale }: { locale: Locale }) {
   const copy = COPY[locale];
   return (
-    <section className={styles.communityBanner} aria-labelledby="community-banner-title">
-      <div className={styles.communityBannerCopy}>
-        <div className={styles.communityBannerText}>
-          <p>{copy.eyebrow}</p>
-          <h2 id="community-banner-title">{copy.title}</h2>
-          <p className={styles.communityBannerBody}>{copy.body}</p>
-          <Link href={`/${locale}/community`}>{copy.details} ↗</Link>
+    <section className={styles.section} aria-labelledby="community-banner-title">
+      <div className={styles.community}>
+        <div className={styles.communityCard}>
+          <div>
+            <p className={styles.eyebrow}>{copy.eyebrow}</p>
+            <h2 id="community-banner-title" className={styles.bannerTitle}>{copy.title}</h2>
+            <p className={styles.bannerBody}>{copy.body}</p>
+          </div>
+          <Link href={`/${locale}/community`} className={styles.more}>{copy.details} ↗</Link>
+          <SweezyCompanion locale={locale} pose="home-community" className={styles.communityArt} sizes="190px" />
         </div>
-        <SweezyCompanion locale={locale} pose="home-community" className={styles.communityCompanion} sizes="(max-width: 560px) 190px, (max-width: 1100px) 200px, 260px" />
-      </div>
-      <div className={styles.communityBannerLinks}>
-        <a href={TELEGRAM_URL} data-placement="home-community" target="_blank" rel="noreferrer noopener"><small>01 · TELEGRAM</small><strong>{copy.telegram}</strong><b>↗</b></a>
-        <a href={FACEBOOK_COMMUNITY_URL} data-placement="home-community" target="_blank" rel="noreferrer noopener"><small>02 · FACEBOOK</small><strong>{copy.facebook}</strong><b>↗</b></a>
+        <div className={styles.channels}>
+          <a className={styles.channel} href={TELEGRAM_URL} data-placement="home-community" target="_blank" rel="noreferrer noopener"><span><small>Telegram</small><strong>{copy.telegram}</strong></span><i aria-hidden="true">↗</i></a>
+          <a className={styles.channel} href={FACEBOOK_COMMUNITY_URL} data-placement="home-community" target="_blank" rel="noreferrer noopener"><span><small>Facebook</small><strong>{copy.facebook}</strong></span><i aria-hidden="true">↗</i></a>
+        </div>
       </div>
     </section>
   );

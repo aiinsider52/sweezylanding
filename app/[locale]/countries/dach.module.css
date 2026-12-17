@@ -13,8 +13,8 @@
 .photo img { object-fit:cover;transition:transform .4s; }
 .country:hover .photo img { transform:scale(1.025); }
 .country > div:last-child { padding:var(--panel-padding);display:flex;flex-direction:column;flex:1; }
-.country h2 { font-size:var(--type-section-title);line-height:1.2;letter-spacing:-.025em;margin-bottom:12px; }
-.country p { color:var(--theme-body);font-size:1rem;line-height:1.75;margin-bottom:20px; }
+.country h2 { font-size:clamp(19px,1.7vw,22px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px; }
+.country p { color:var(--theme-body);font-size:.9375rem;line-height:1.6;margin-bottom:16px; }
 .country .link { margin-top:auto; }
 .countryCode { position:absolute;top:16px;left:16px;border-radius:30px;padding:6px 12px;font:700 .8125rem var(--font-ui);background:#f2f3ed;color:#142015; }
 .hero { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--theme-line);border-radius:var(--panel-radius);overflow:hidden;margin:24px 0 32px;background:var(--theme-surface); }
@@ -31,7 +31,7 @@
 .topic h3 { font-size:var(--type-card-title);line-height:1.35;margin-bottom:20px; }
 .link { color:var(--theme-link);font-weight:650;font-size:.9375rem;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere; }
 .actions { display:flex;gap:16px;align-items:center;flex-wrap:wrap; }
-.button { display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:16px;border-radius:10px;background:#adff00;color:#142015;font-size:.9375rem;padding:12px 20px;font-weight:700; }
+.button { display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:16px;border-radius:10px;background:#c7ff05;color:#142015;font-size:.9375rem;padding:12px 20px;font-weight:700; }
 .button:hover { background:#c0ff3d; }
 .kit { display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:24px;background:var(--theme-lime-soft);border:1px solid var(--theme-line);border-radius:var(--panel-radius);padding:var(--panel-padding);margin:32px 0; }
 .kitCover { overflow:hidden;border-radius:3px 9px 9px 3px;box-shadow:0 6px 16px rgb(0 0 0 / .13); }

@@ -9,7 +9,7 @@
 .intro { max-width: 64ch; margin-top: 20px; font-size: 17px; line-height: 1.7; color: var(--theme-body); }
 .heroActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .primaryAction, .secondaryAction { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 50px; padding: 13px 18px; border: 1px solid var(--theme-line-strong); border-radius: 12px; font-size: 14px; font-weight: 650; line-height: 1.4; transition: transform .18s ease, box-shadow .18s ease; }
-.primaryAction { background: #adff00; color: #142015; border-color: #adff00; }
+.primaryAction { background: #c7ff05; color: #142015; border-color: #c7ff05; }
 .secondaryAction { background: var(--theme-surface); color: var(--theme-text); }
 .primaryAction svg, .secondaryAction svg { flex: 0 0 19px; width: 19px; height: 19px; }
 .primaryAction:hover, .secondaryAction:hover { transform: translateY(-2px); box-shadow: var(--panel-shadow); }
@@ -41,7 +41,7 @@
 .sectionHeading > p { max-width: 52ch; color: var(--theme-body); font-size: 15px; line-height: 1.6; }
 .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
 .platform { min-width: 0; display: flex; flex-direction: column; padding: var(--panel-padding); border: 1px solid var(--theme-line); border-radius: var(--panel-radius); }
-.telegram { --platform-body: #34462b; background: #adff00; color: #142015; border-color: #adff00; }
+.telegram { --platform-body: #34462b; background: #c7ff05; color: #142015; border-color: #c7ff05; }
 .facebook { --platform-body: var(--theme-body); background: var(--theme-surface); color: var(--theme-text); }
 .platformTop { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 650; }
 .platformIcon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid currentColor; border-radius: 12px; }
@@ -54,7 +54,7 @@
 .features li { display: flex; align-items: baseline; gap: 7px; font-size: 13px; line-height: 1.5; }
 .platformAction { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: auto; padding-top: 18px; border-top: 1px solid #14201538; font-size: 15px; font-weight: 650; line-height: 1.4; min-height: 48px; }
 .facebook .platformAction { border-color: var(--theme-line); }
-.platformAction > span:last-child { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #142015; color: #adff00; transition: transform .18s ease; }
+.platformAction > span:last-child { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #142015; color: #c7ff05; transition: transform .18s ease; }
 .facebook .platformAction > span:last-child { background: var(--theme-lime-soft); color: var(--theme-link); }
 .platformAction:hover > span:last-child { transform: rotate(45deg); }
 

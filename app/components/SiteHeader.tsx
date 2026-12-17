@@ -39,6 +39,7 @@ function localizedPath(pathname: string, target: Locale) {
   const rest = match[2] ?? "";
   if (match[1] === target) return pathname;
   if (/^\/services(\/|$)/.test(rest)) return `/${target}`;
+  if (/^\/(guide|tools|events|app)(\/|$)/.test(rest)) return `/${target}`;
   if (/^\/blog\/[^/]+/.test(rest)) return `/${target}/blog`;
   if (/^\/guides\/zurich\/registration/.test(rest)) return `/${target}/guides`;
   return `/${target}${rest}`;
@@ -67,6 +68,8 @@ export function SiteHeader() {
     { href: `${home}/guides`, label: c.guides, description: c.guidesDesc },
     { href: `${home}/jobs`, label: c.jobs, description: c.jobsDesc },
     ...(locale === "uk" ? [
+      { href: "/uk/guide", label: "Покрокові гайди", description: "Документи, житло, робота в CH, DE, AT" },
+      { href: "/uk/tools", label: "Інструменти", description: "Листи німецькою, свята, Freibetrag" },
       { href: "/uk/services", label: c.services, description: c.servicesDesc },
       { href: "/uk/blog/biznes-u-shveytcariyi-dlya-ukrayintsiv", label: c.business, description: c.businessDesc },
     ] : []),
@@ -75,6 +78,7 @@ export function SiteHeader() {
     { href: `${home}/places`, label: c.places, description: c.placesDesc },
     { href: `${home}/planning`, label: c.planning, description: c.planningDesc },
     { href: `${home}/swiss-bucket-list`, label: c.wishlist, description: c.wishlistDesc },
+    ...(locale === "uk" ? [{ href: "/uk/events", label: "Події", description: "Українські події у Швейцарії, Німеччині, Австрії" }] : []),
   ];
   const starter = `${home}/starter-kit`;
   const wishlist = `${home}/swiss-bucket-list`;

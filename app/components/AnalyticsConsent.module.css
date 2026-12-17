@@ -4,7 +4,7 @@
 .panel p { font-size: .84rem; line-height: 1.65; color: var(--theme-body); margin: .7rem 0 1rem; }
 .panel div { display: flex; gap: .65rem; }
 .panel button { flex: 1; padding: .7rem .6rem; border-radius: .6rem; border: 1px solid var(--theme-line); font-size: .8rem; font-weight: 650; background: var(--theme-raised); }
-.panel button:last-child { background: #adff00; color: #172519; border-color: #adff00; }
+.panel button:last-child { background: #c7ff05; color: #172519; border-color: #c7ff05; }
 .panel a { display: inline-block; margin-top: .8rem; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
 .panel button:focus-visible, .settings:focus-visible { outline: 3px solid #78a82e; outline-offset: 3px; }
 @media print { .panel, .settings { display: none; } }

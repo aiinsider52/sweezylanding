@@ -2,19 +2,19 @@
 :root {
   --font-ui: var(--font-inter), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: var(--font-inter);
-  --type-page-title: clamp(2rem, 3.8vw, 3.5rem);
-  --type-feature-title: clamp(1.75rem, 3vw, 2.5rem);
-  --type-section-title: clamp(1.5rem, 2.5vw, 2.125rem);
-  --type-card-title: clamp(1.125rem, 1.65vw, 1.5rem);
+  --type-page-title: clamp(1.875rem, 3.2vw, 2.75rem);
+  --type-feature-title: clamp(1.5rem, 2.4vw, 2rem);
+  --type-section-title: clamp(1.375rem, 2vw, 1.75rem);
+  --type-card-title: clamp(1.0625rem, 1.3vw, 1.25rem);
   --type-body: 1rem;
   --type-small: .875rem;
   --layout-gutter: clamp(16px, 2.4vw, 40px);
   --layout-width: calc(100% - var(--layout-gutter) * 2);
   --section-space: clamp(32px, 4vw, 56px);
   --panel-padding: clamp(20px, 2.4vw, 32px);
-  --panel-radius: 18px;
+  --panel-radius: 14px;
   --grid-gap: clamp(14px, 1.6vw, 24px);
-  --panel-shadow: 0 6px 24px rgb(13 32 21 / .045);
+  --panel-shadow: 0 1px 2px rgb(17 19 17 / .04);
 }
 
 html, body { font-family: var(--font-ui); }
@@ -34,6 +34,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-ui); text-wrap: balance; }
 .site-page-header > div { grid-column:1/-1;margin-top:8px; }
 .site-help-panel { padding:var(--panel-padding);border:1px solid var(--theme-line);border-radius:var(--panel-radius);background:var(--theme-lime-soft);text-align:left; }
 .site-help-panel p { margin-inline:0;max-width:none; }
-.site-help-panel a { background:#adff00;color:#142015; }
+.site-help-panel a { background:var(--theme-lime);color:#111311; }
 .site-faq-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start; }
 @media(max-width:800px) { .site-page-header { grid-template-columns:minmax(0,1fr);gap:18px; }.site-faq-grid { grid-template-columns:minmax(0,1fr); } }

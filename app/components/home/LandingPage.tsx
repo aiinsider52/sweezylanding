@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Locale } from "../../../lib/i18n";
 import { landingCopy } from "../../../lib/landing-copy";
@@ -7,17 +8,17 @@ import { APPLICATION_IDENTITY } from "../../../lib/entities";
 import { JsonLd } from "../seo/JsonLd";
 import { destinationImage, travelDestinations } from "../../../data/travel-destinations";
 import { SEO_CLUSTERS } from "../../../data/seo-clusters";
-import { AppFrameCluster } from "./AppFrameCluster";
 import { AnimatedProof } from "./AnimatedProof";
 import { CinematicJourney } from "./CinematicJourney";
 import { LandingFaq } from "./LandingFaq";
-import { MotionArticle, MotionListItem, MotionReveal } from "./MotionReveal";
-import { PartnerNetwork } from "./PartnerNetwork";
+import { MotionReveal } from "./MotionReveal";
 import { CommunityBanner } from "./CommunityBanner";
 import { AppScreens } from "./AppScreens";
 import { SweezyCompanion, type CompanionPose } from "../SweezyCompanion";
-import styles from "./landing.module.css";
-import { TravelKitBanner } from "../TravelKitBanner";
+import styles from "./home.module.css";
+import { DownloadLink } from "../DownloadLink";
+import { downloadCoverAlt } from "../../../data/downloads";
+import { travelKitCopy } from "../../../data/travel-kit";
 import { ServicesSpotlight } from "../services/ServicesSpotlight";
 import { CountryCards } from "../CountryCards";
 import { dachCopy } from "../../../data/dach";
@@ -35,19 +36,13 @@ const FEATURED_PLACES = FEATURED_PLACE_SLUGS.flatMap((slug) => {
   return place ? [place] : [];
 });
 
-const PASSPORT_IMAGE_ALT: Record<Locale, string> = {
-  en: "Sweezy app passport showing personal relocation progress, profile and access in Switzerland",
-  uk: "Паспорт застосунку Sweezy з особистим прогресом переїзду, профілем і доступом у Швейцарії",
-  de: "Sweezy App-Pass mit persönlichem Umzugsfortschritt, Profil und Zugang in der Schweiz",
-};
-
 const COMPANION_COPY = {
   uk: { label: "ВАШ ПРОВІДНИК SWEEZY", title: "Почніть з одного зрозумілого кроку.", guides: "Відкрити покрокові гіди" },
   en: { label: "YOUR SWEEZY GUIDE", title: "Start with one clear next step.", guides: "Explore step-by-step guides" },
   de: { label: "DEIN SWEEZY-BEGLEITER", title: "Beginne mit einem klaren nächsten Schritt.", guides: "Schritt-für-Schritt-Guides öffnen" },
 } satisfies Record<Locale, Record<string, string>>;
 
-export function LandingPage({ locale }: { locale: Locale }) {
+export function LandingPage({ locale, extraSections }: { locale: Locale; extraSections?: ReactNode }) {
   const copy = landingCopy[locale];
   const companionCopy = COMPANION_COPY[locale];
   const softwareSchema = {
@@ -77,182 +72,162 @@ export function LandingPage({ locale }: { locale: Locale }) {
     ],
   };
 
+  const kit = travelKitCopy[locale];
+  const STEP_POSES: CompanionPose[] = ["home-welcome", "home-route", "home-done"];
+
   return (
-    <div lang={locale} className={styles.landing}>
+    <div lang={locale} className={styles.page}>
       <JsonLd data={softwareSchema} />
       <main>
         <CinematicJourney locale={locale} hero={copy.hero} />
 
-        <section className={styles.knowledgeSection} id="dach-countries" aria-labelledby="dach-title">
-          <div className={styles.knowledgeHeader}><p className={styles.eyebrow}>SWEEZY / DE · AT · CH</p><h2 id="dach-title">{dachCopy[locale].countries}</h2></div>
+        <section className={styles.section} id="dach-countries" aria-labelledby="dach-title">
+          <div className={styles.head}>
+            <div><p className={styles.eyebrow}>Sweezy · CH · DE · AT</p><h2 id="dach-title" className={styles.title}>{dachCopy[locale].countries}</h2></div>
+          </div>
           <CountryCards locale={locale} />
+        </section>
+
+        {extraSections}
+
+        <section id="product" className={styles.section} aria-labelledby="product-title">
+          <MotionReveal className={styles.head}>
+            <div>
+              <p className={styles.eyebrow}>{copy.product.eyebrow}</p>
+              <h2 id="product-title" className={styles.title}>{copy.product.title}</h2>
+              <p className={styles.lead}>{copy.product.body}</p>
+            </div>
+          </MotionReveal>
+          <AppScreens locale={locale} />
         </section>
 
         <AnimatedProof items={copy.proof} />
 
-        <TravelKitBanner locale={locale} />
+        <section className={styles.section} aria-labelledby="knowledge-title">
+          <div className={styles.head}>
+            <div>
+              <p className={styles.eyebrow}>{locale === "uk" ? "Перевірені тематичні гіди" : locale === "de" ? "Geprüfte Themenguides" : "Verified knowledge hubs"}</p>
+              <h2 id="knowledge-title" className={styles.title}>{locale === "uk" ? "Від питання — до чіткої відповіді." : locale === "de" ? "Von der Frage zur klaren Antwort." : "From question to clear answer."}</h2>
+            </div>
+            <Link href={`/${locale}/guides`} className={styles.more}>{companionCopy.guides} →</Link>
+          </div>
+          <ul className={styles.topics}>
+            {SEO_CLUSTERS[locale].map((cluster, index) => (
+              <li key={cluster.key}>
+                <Link href={cluster.href}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{cluster.title}</strong>
+                  <i aria-hidden="true">↗</i>
+                  <p>{cluster.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <section className={styles.knowledgeSection} aria-labelledby="knowledge-title">
-          <MotionReveal className={styles.knowledgeHeader}>
-            <p className={styles.eyebrow}>{locale === "uk" ? "ПЕРЕВІРЕНІ ТЕМАТИЧНІ ГІДИ" : locale === "de" ? "GEPRÜFTE THEMENGUIDES" : "VERIFIED KNOWLEDGE HUBS"}</p>
-            <h2 id="knowledge-title">{locale === "uk" ? "Від питання — до чіткої відповіді." : locale === "de" ? "Von der Frage zur klaren Antwort." : "From question to clear answer."}</h2>
-          </MotionReveal>
-          <div className={styles.knowledgeGrid}>{SEO_CLUSTERS[locale].map((cluster,index)=><MotionArticle key={cluster.key} className={styles.knowledgeCard} delay={index*.045}><Link href={cluster.href}><span>0{index+1}</span><h3>{cluster.title}</h3><p>{cluster.description}</p><strong>↗</strong></Link></MotionArticle>)}</div>
+        <section className={styles.section} aria-labelledby="places-title">
+          <div className={styles.head}>
+            <div>
+              <p className={styles.eyebrow}>{PLACES_COPY[locale].eyebrow}</p>
+              <h2 id="places-title" className={styles.title}>{PLACES_COPY[locale].title}</h2>
+              <p className={styles.lead}>{PLACES_COPY[locale].body}</p>
+            </div>
+            <Link href={`/${locale}/places`} className={styles.more}>{PLACES_COPY[locale].all} →</Link>
+          </div>
+          <div className={styles.places}>
+            {FEATURED_PLACES.map((place) => (
+              <Link key={place.slug} href={`/${locale}/places/${place.slug}`} className={styles.place}>
+                <span className={styles.placePhoto}><Image src={destinationImage(place)} alt={place.alt[locale][0]} fill sizes="(max-width: 640px) 72vw, (max-width: 1024px) 46vw, 300px" /></span>
+                <span><small>{place.region[locale]}</small><strong>{place.title[locale]}</strong></span>
+              </Link>
+            ))}
+          </div>
+          <div className={`${styles.banner} ${styles.bannerSoft}`} id="swiss-travel-kit" style={{ marginTop: "clamp(18px, 2.4vw, 28px)" }}>
+            <div>
+              <p className={styles.eyebrow}>{kit.badge}</p>
+              <h3 className={styles.bannerTitle}>{kit.title}</h3>
+              <p className={styles.bannerBody}>{kit.intro}</p>
+              <div className={styles.actions}>
+                <DownloadLink asset="travel-kit" locale={locale} placement="travel-kit-banner" className={styles.btnDark}>{kit.download} ↓</DownloadLink>
+                <Link href={`/${locale}/swiss-bucket-list`} className={styles.btnGhost}>{kit.open} ↗</Link>
+              </div>
+              <ul className={styles.notes}><li>{kit.free}</li><li>{kit.pages}</li><li>{kit.noSignup}</li></ul>
+            </div>
+            <Link href={`/${locale}/swiss-bucket-list`} aria-label={kit.open}>
+              <Image className={styles.kitCover} src={`/downloads/sweezy-travel-kit-cover-${locale}.webp`} alt={downloadCoverAlt("travel-kit", locale)} width={714} height={1010} sizes="150px" />
+            </Link>
+          </div>
+        </section>
+
+        <section id="method" className={styles.section} aria-labelledby="method-title">
+          <div className={styles.head}>
+            <div><p className={styles.eyebrow}>{copy.method.eyebrow}</p><h2 id="method-title" className={styles.title}>{copy.method.title}</h2></div>
+          </div>
+          <ol className={styles.steps}>
+            {copy.method.steps.map((step, index) => (
+              <li key={step.title} className={styles.step}>
+                <SweezyCompanion locale={locale} pose={STEP_POSES[index]} className={styles.stepArt} sizes="72px" />
+                <div>
+                  <small>{String(index + 1).padStart(2, "0")}</small>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="stories" className={styles.section} aria-labelledby="stories-title">
+          <div className={styles.head}>
+            <div><p className={styles.eyebrow}>{copy.stories.eyebrow}</p><h2 id="stories-title" className={styles.title}>{copy.stories.title}</h2></div>
+            <a href={APP_STORE_URL} target="_blank" rel="noreferrer noopener" className={styles.rating} aria-label="Sweezy App Store rating: 4.2 out of 5 from 5 ratings">
+              <span aria-hidden>★★★★★</span><strong>4.2 / 5</strong><em>App Store ↗</em>
+            </a>
+          </div>
+          <div className={styles.grid3}>
+            {copy.stories.items.map((story) => (
+              <figure key={story.name} className={styles.quote}>
+                <blockquote>{story.quote}</blockquote>
+                <figcaption><b aria-hidden>{story.name.replace(/[_\d]/g, "").slice(0, 1).toUpperCase()}</b><span><strong>{story.name}</strong>{story.role}</span></figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <CommunityBanner locale={locale} />
 
         {locale === "uk" ? <ServicesSpotlight /> : null}
 
-        <section className={styles.placesSection}>
-          <MotionReveal className={styles.placesHeader}>
-            <div className={styles.placesHeading}>
-              <p className={styles.eyebrow}>{PLACES_COPY[locale].eyebrow}</p>
-              <h2>{PLACES_COPY[locale].title}</h2>
-              <p className={styles.placesDescription}>{PLACES_COPY[locale].body}</p>
+        <section id="partners" className={styles.section} aria-labelledby="partner-title">
+          <div className={styles.banner}>
+            <div>
+              <p className={styles.eyebrow}>{copy.partner.eyebrow}</p>
+              <h2 id="partner-title" className={styles.bannerTitle}>{copy.partner.title}</h2>
+              <p className={styles.bannerBody}>{copy.partner.body}</p>
             </div>
-            <div className={styles.placesCompanionFrame}>
-              <SweezyCompanion locale={locale} pose="home-discover" className={styles.placesCompanion} sizes="(max-width: 600px) 240px, (max-width: 900px) 290px, 360px" />
-              <span aria-hidden="true">SWEEZY / CH ↗</span>
+            <div className={styles.actions} style={{ marginTop: 0 }}>
+              <Link href={`/${locale}/partners`} className={styles.btnDark}>{copy.partner.primary} →</Link>
             </div>
-          </MotionReveal>
-          <div className={styles.placesGrid}>
-            {FEATURED_PLACES.map((place, index) => (
-              <MotionArticle key={place.slug} className={styles.placeCard} delay={index * 0.055}>
-                <Link href={`/${locale}/places/${place.slug}`}>
-                  <Image src={destinationImage(place)} alt={place.alt[locale][0]} fill sizes="(max-width: 760px) 92vw, 25vw" />
-                  <span className={styles.placeShade} />
-                  <span className={styles.placeNumber}>{String(index + 1).padStart(2, "0")}</span>
-                  <span className={styles.placeCopy}>
-                    <small>{place.region[locale]}</small>
-                    <strong>{place.title[locale]}</strong>
-                    <em>{PLACES_COPY[locale].open} ↗</em>
-                  </span>
-                </Link>
-              </MotionArticle>
-            ))}
           </div>
-          <Link href={`/${locale}/places`} className={styles.placesButton}>{PLACES_COPY[locale].all} →</Link>
         </section>
 
-        <section id="product" className={styles.productSection}>
-          <MotionReveal className={styles.sectionIntro}>
-            <p className={styles.eyebrow}>{copy.product.eyebrow}</p>
-            <h2>{copy.product.title}</h2>
-            <p>{copy.product.body}</p>
-          </MotionReveal>
-          <AppScreens locale={locale} />
-        </section>
-
-        <section className={styles.valueSection}>
-          <MotionReveal className={styles.valueHeader}>
-            <p className={styles.eyebrow}>{copy.value.eyebrow}</p>
-            <h2>{copy.value.title}</h2>
-          </MotionReveal>
-          <div className={styles.valueGrid}>
-            {copy.value.items.map((item, index) => (
-              <MotionArticle key={item.title} className={styles.valueCard} dataTone={index} delay={index * 0.055}>
+        <section id="faq" className={styles.section} aria-labelledby="faq-title">
+          <div className={styles.faq}>
+            <div>
+              <p className={styles.eyebrow}>{copy.faq.eyebrow}</p>
+              <h2 id="faq-title" className={styles.title}>{copy.faq.title}</h2>
+              <aside className={styles.faqAside}>
+                <SweezyCompanion locale={locale} pose="home-help" className={styles.stepArt} sizes="72px" />
                 <div>
-                  <span>{item.tag}</span>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <p>{SWEEZY_COMPANION.introduction[locale]} {companionCopy.title}</p>
+                  <Link href={`/${locale}/guides`}>{companionCopy.guides} ↗</Link>
                 </div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </MotionArticle>
-            ))}
+              </aside>
+            </div>
+            <LandingFaq items={copy.faq.items} />
           </div>
-        </section>
-
-        <section id="method" className={styles.methodSection}>
-          <MotionReveal className={styles.methodHeader}>
-            <p className={styles.eyebrow}>{copy.method.eyebrow}</p>
-            <h2>{copy.method.title}</h2>
-          </MotionReveal>
-          <ol className={styles.methodList}>
-            {copy.method.steps.map((step, index) => (
-              <MotionListItem key={step.title} delay={index * 0.045}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <SweezyCompanion locale={locale} pose={(["home-welcome", "home-route", "home-done"] as CompanionPose[])[index]} className={styles.methodCompanion} />
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </MotionListItem>
-            ))}
-          </ol>
-        </section>
-
-        <section id="stories" className={styles.storiesSection}>
-          <MotionReveal className={styles.storiesHeader}>
-            <p className={styles.eyebrow}>{copy.stories.eyebrow}</p>
-            <h2>{copy.stories.title}</h2>
-            <a href={APP_STORE_URL} target="_blank" rel="noreferrer noopener" className={styles.appStoreRating} aria-label="Sweezy App Store rating: 4.2 out of 5 from 5 ratings">
-              <span aria-hidden>★★★★★</span><strong>4.2 / 5</strong><em>5 App Store ratings ↗</em>
-            </a>
-          </MotionReveal>
-          <div className={styles.storyGrid}>
-            {copy.stories.items.map((story, index) => (
-              <MotionArticle key={story.name} className={styles.storyCard} dataTone={index} delay={index * 0.06}>
-                <div className={styles.storyMeta}>
-                  <span className={styles.storyStars} aria-label="5 out of 5 stars">★★★★★</span>
-                  <span>REVIEW / {String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <blockquote>{story.quote}</blockquote>
-                <footer>
-                  <div className={styles.storyAvatar} aria-hidden>{story.name.slice(0, 1).toUpperCase()}</div>
-                  <div>
-                    <strong>{story.name}</strong>
-                    <span>{story.role}</span>
-                  </div>
-                  <i aria-hidden>↗</i>
-                </footer>
-              </MotionArticle>
-            ))}
-          </div>
-        </section>
-
-        <PartnerNetwork copy={copy.partner} locale={locale} />
-
-        <section id="faq" className={styles.faqSection}>
-          <MotionReveal className={styles.faqHeader}>
-            <p className={styles.eyebrow}>{copy.faq.eyebrow}</p>
-            <h2>{copy.faq.title}</h2>
-            <aside className={styles.faqCompanionCard}>
-              <SweezyCompanion locale={locale} pose="home-help" className={styles.faqCompanion} sizes="(max-width: 560px) 150px, 190px" />
-              <div>
-                <p>{SWEEZY_COMPANION.introduction[locale]}</p>
-                <strong>{companionCopy.title}</strong>
-                <Link href={`/${locale}/guides`}>{companionCopy.guides} <span aria-hidden="true">↗</span></Link>
-              </div>
-            </aside>
-          </MotionReveal>
-          <LandingFaq items={copy.faq.items} />
-        </section>
-
-        <section className={styles.ctaSection}>
-          <MotionReveal className={styles.ctaCopy}>
-            <p className={styles.eyebrow}>{copy.cta.eyebrow}</p>
-            <h2>{copy.cta.title}</h2>
-            <p>{copy.cta.body}</p>
-            <a href={APP_STORE_URL} target="_blank" rel="noreferrer noopener" className={styles.ctaButton}>
-              {copy.cta.button}
-            </a>
-            <span>{copy.cta.note}</span>
-          </MotionReveal>
-          <MotionReveal className={styles.ctaVisual} delay={0.1} hoverLift>
-            <AppFrameCluster
-              locale={locale}
-              frames={[
-                "/app-frames/profile-situation.png",
-                "/app-frames/profile-passport.png",
-                "/app-frames/profile-access.png",
-              ]}
-              alt={PASSPORT_IMAGE_ALT[locale]}
-            />
-          </MotionReveal>
         </section>
       </main>
-
     </div>
   );
 }

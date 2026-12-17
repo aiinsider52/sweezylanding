@@ -78,18 +78,16 @@ export function SiteFooter({ year }: { year: number }) {
       <div className={styles.invitation}>
         <div className={styles.invitationCopy}>
           <p className={styles.eyebrow}><span className={styles.swissCross} aria-hidden="true" />{c.eyebrow}</p>
-          <h2>{c.title}<br /><em>{c.accent}</em></h2>
+          <h2>{c.title} <em>{c.accent}</em></h2>
           <p className={styles.intro}>{c.intro}</p>
           <div className={styles.actions}>
-            <FooterLink href={APP_STORE_URL} className={styles.appLink}>{c.app}<span><Arrow diagonal /></span></FooterLink>
-            <Link href={`${home}/swiss-bucket-list`} className={styles.kitLink}><span><small>{c.free}</small>{c.kit}</span><Arrow diagonal /></Link>
+            <FooterLink href={APP_STORE_URL} className={styles.appLink}>{c.app}<Arrow diagonal /></FooterLink>
+            <Link href={`${home}/swiss-bucket-list`} className={styles.kitLink}><small>{c.free}</small>{c.kit}<Arrow diagonal /></Link>
           </div>
         </div>
         <div className={styles.character}>
-          <div className={styles.orbit} aria-hidden="true"><span /><span /></div>
-          <span className={styles.farewell}>{c.farewell}<svg viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M2 2c0 12 10 14 23 10m-5-5 6 5-4 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-          <SweezyCompanion locale={locale} pose="footer" className={styles.mascot} sizes="(max-width: 640px) 280px, 380px" />
-          <span className={styles.passport}>{SWEEZY_COMPANION.name[locale]} / SWEEZY<span>DE / AT / CH</span></span>
+          <SweezyCompanion locale={locale} pose="footer" className={styles.mascot} sizes="(max-width: 640px) 150px, 190px" />
+          <span className={styles.farewell}>{c.farewell}</span>
         </div>
       </div>
 
@@ -118,14 +116,10 @@ export function SiteFooter({ year }: { year: number }) {
         </nav>
       </div>
 
-      <div className={styles.signature}>
-        <p><span className={styles.swissCross} aria-hidden="true" />{c.made}<span className={styles.credit}> / <FooterLink href="https://www.aiinsider.it.com">AI Insider <Arrow diagonal /></FooterLink></span></p>
-        <a href="#" className={styles.backTop}>{c.top}<span><Arrow /></span></a>
-      </div>
-      <div className={styles.wordmark} aria-hidden="true">Sweezy<span>✳</span></div>
       <div className={styles.bottom}>
         <p>© {year} Sweezy. {t.copyright}</p>
-        <nav aria-label={c.legal}><Link href="/privacy">{t.privacy}</Link><Link href="/terms">{t.terms}</Link><Link href="/cookies">{t.cookies}</Link></nav>
+        <p className={styles.made}><span className={styles.swissCross} aria-hidden="true" />{c.made} · <FooterLink href="https://www.aiinsider.it.com">AI Insider</FooterLink></p>
+        <nav aria-label={c.legal}><Link href="/privacy">{t.privacy}</Link><Link href="/terms">{t.terms}</Link><Link href="/cookies">{t.cookies}</Link><a href="#" className={styles.backTop}>{c.top} ↑</a></nav>
       </div>
     </div>
   </footer>;

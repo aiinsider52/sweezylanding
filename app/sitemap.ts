@@ -14,6 +14,7 @@ import { BUSINESS_CONTACTS_CHECKED_AT } from "../data/business-contacts";
 import { CITY_SLUGS, cityPath, dachCities } from "../lib/dach-cities";
 import { RICH_CANTONS } from "../data/canton-rich-content";
 import { getDestinationDepth } from "../data/destination-depth";
+import { getUaSectionEntries } from "../lib/site/sitemap";
 
 const SITE_URL = "https://www.sweezy.world";
 const LOCALES = ["en", "uk", "de"] as const;
@@ -168,12 +169,13 @@ async function getStaticEntries(): Promise<SitemapEntry[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [staticEntries, blogEntries] = await Promise.all([
+  const [staticEntries, blogEntries, uaEntries] = await Promise.all([
     getStaticEntries(),
     getBlogEntries(),
+    getUaSectionEntries(),
   ]);
 
-  return [...staticEntries, ...blogEntries,
+  return [...staticEntries, ...blogEntries, ...uaEntries,
     ...LOCALES.flatMap(locale => [
       { url: `${SITE_URL}/${locale}/shop` },
       ...SHOP_PRODUCTS.map(product => ({ url: `${SITE_URL}/${locale}/shop/${product.slug}` })),

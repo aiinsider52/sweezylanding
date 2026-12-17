@@ -46,9 +46,9 @@ export function DestinationMap({ title, coordinates, nearby, labels }: { title: 
           </a>;
         })}
         <g className={styles.mapSelectedPin} transform={`translate(${point.x},${point.y})`} aria-hidden="true">
-          <circle r={50 / zoom} fill="#adff00" fillOpacity=".12" />
-          <circle r={41 / zoom} fill="none" stroke="#adff00" strokeOpacity=".45" strokeWidth={1 / zoom} />
-          <circle r={30 / zoom} fill="#adff00" stroke="#142018" strokeWidth={3 / zoom} />
+          <circle r={50 / zoom} fill="#c7ff05" fillOpacity=".12" />
+          <circle r={41 / zoom} fill="none" stroke="#c7ff05" strokeOpacity=".45" strokeWidth={1 / zoom} />
+          <circle r={30 / zoom} fill="#c7ff05" stroke="#142018" strokeWidth={3 / zoom} />
           <text dominantBaseline="central" textAnchor="middle" fontSize={30 / zoom} fill="#101810">01</text>
         </g>
       </svg>

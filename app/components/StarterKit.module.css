@@ -1,10 +1,10 @@
 .banner { background: #0c110e; color: #f4f5ef; padding: 48px 24px 0; padding-inline: var(--layout-gutter); }
 .bannerInner { max-width: none; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 40px; align-items: center; }
 .copy { padding-bottom: 48px; }
-.eyebrow { font: 11px var(--font-ui); color: #b6ff00; margin-bottom: 16px; }
+.eyebrow { font: 11px var(--font-ui); color: #c7ff05; margin-bottom: 16px; }
 .title { font-size: 40px; line-height: 1.1; letter-spacing: 0; font-weight: 700; max-width: 720px; }
 .intro { font-size: 17px; line-height: 1.6; color: #b8c0b9; max-width: 650px; margin: 20px 0; }
-.button { display: inline-flex; align-items: center; gap: 16px; background: #b6ff00; color: #142015; border-radius: 6px; padding: 14px 20px; font-weight: 700; }
+.button { display: inline-flex; align-items: center; gap: 16px; background: #c7ff05; color: #142015; border-radius: 6px; padding: 14px 20px; font-weight: 700; }
 .actions { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
 .secondary { display: inline-flex; gap: 12px; align-items: center; color: #f4f5ef; text-decoration: underline; text-underline-offset: 5px; padding: 12px 0; }
 .secondary:focus-visible { outline: 3px solid #82c8ff; outline-offset: 4px; }
@@ -69,3 +69,19 @@
 
 /* Keep branded lime actions readable in both themes. */
 .button { --ink:#142015; --theme-text:#142015; --theme-body:#374b2e; --theme-muted:#405337; --theme-link:#315500; --theme-ink-rgb:20,32,21; --theme-line:#14201533; --utility-text:#142015; --utility-body:#374b2e; --utility-muted:#405337; color:#142015; }
+
+/* Light banner and hero: lime-soft card instead of a black slab. */
+.banner { background: var(--theme-bg); color: var(--theme-text); padding-top: clamp(32px, 5vw, 56px); }
+.bannerInner { max-width: calc(1240px + var(--layout-gutter) * 2); padding: 0 clamp(20px, 3vw, 36px); border-radius: 18px; background: var(--theme-lime-soft); overflow: hidden; }
+.copy { padding-top: clamp(24px, 3vw, 36px); padding-bottom: clamp(24px, 3vw, 36px); }
+.eyebrow { color: var(--theme-muted); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.title { font-size: clamp(24px, 2.6vw, 32px); font-weight: 750; letter-spacing: -.025em; }
+.intro { color: var(--theme-body); font-size: 15.5px; }
+.button { background: var(--theme-lime); color: #111311; border-radius: 999px; padding: 12px 20px; font-size: 14px; }
+.secondary { color: var(--theme-text); font-size: 14px; font-weight: 600; }
+.downloadNote { color: var(--theme-muted); }
+.banner .companion, .hero .companion { width: 220px; height: 236px; }
+.hero { background: var(--theme-lime-soft); color: var(--theme-text); border-radius: 18px; padding: clamp(22px, 3vw, 36px) clamp(22px, 3vw, 36px) 0; grid-template-columns: minmax(0, 1fr) 220px; }
+.hero h1 { letter-spacing: -.03em; }
+.hero .intro { color: var(--theme-body); }
+@media (max-width: 700px) { .bannerInner, .hero { grid-template-columns: minmax(0, 1fr); } .banner .companion, .hero .companion { display: none; } }

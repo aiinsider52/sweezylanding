@@ -1,0 +1,27 @@
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+  max-width: 72ch;
+}
+
+.steps li::marker {
+  font-weight: 800;
+}
+
+.notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 16px 18px 16px 34px;
+  border-left: 4px solid var(--lime);
+  background: var(--surface);
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 76ch;
+}
+
+.notes a {
+  color: var(--ink);
+}

@@ -1,0 +1,48 @@
+.typeList {
+  display: grid;
+  margin: 0;
+}
+
+.typeLink {
+  display: grid;
+  gap: 4px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.typeLink:hover .typeTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 4px;
+}
+
+.typeGerman {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.typeTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.typeText {
+  color: var(--ink-2);
+  font-size: 15px;
+  max-width: 70ch;
+}
+
+@media (min-width: 768px) {
+  .typeList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}

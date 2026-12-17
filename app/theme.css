@@ -1,33 +1,35 @@
 /* Shared surfaces: editorial pages, directories, forms and reading views. */
 :root {
   color-scheme: light;
-  --theme-bg: #f2f3ed;
+  --theme-bg: #f6f6f3;
   --theme-surface: #ffffff;
-  --theme-raised: #f8faf4;
-  --theme-inset: #e7ebe1;
-  --theme-text: #142015;
-  --theme-body: #465542;
-  --theme-muted: #53634e;
-  --theme-ink-rgb: 20,32,21;
-  --theme-line: #14201529;
-  --theme-line-strong: #14201566;
-  --theme-link: #365c1d;
-  --theme-blue-soft: #dcecf5;
-  --theme-lime-soft: #e5efd9;
-  --theme-check: #416b2b;
+  --theme-raised: #fbfbf9;
+  --theme-inset: #efefeb;
+  --theme-text: #111311;
+  --theme-body: #3e423d;
+  --theme-muted: #676b65;
+  --theme-ink-rgb: 17,19,17;
+  --theme-line: #1113111a;
+  --theme-line-strong: #11131140;
+  --theme-link: #2f4a06;
+  --theme-blue-soft: #e9f0f4;
+  --theme-lime-soft: #f2fbd4;
+  --theme-check: #4a7a00;
   --theme-focus: #2366a1;
-  --theme-inverse-bg: #0b100c;
-  --theme-accent-ink: #142015;
-  --theme-success-bg: #e5efd9;
-  --theme-success-text: #294c1c;
+  --theme-inverse-bg: #111311;
+  --theme-accent-ink: #111311;
+  --theme-lime: #c7ff05;
+  --theme-lime-hover: #b8f000;
+  --theme-success-bg: #eef7dc;
+  --theme-success-text: #2f4a06;
   --theme-error-bg: #fceae5;
   --theme-error-text: #8d2c21;
-  --color-surface-950: #e7ebe1;
+  --color-surface-950: #efefeb;
   --color-surface-900: var(--theme-bg);
   --color-surface-800: var(--theme-surface);
   --color-surface-700: var(--theme-raised);
   --color-surface-600: var(--theme-inset);
-  --color-surface-500: #d9e3d1;
+  --color-surface-500: #e6e6e1;
   --color-bg: var(--theme-bg);
   --color-fg: var(--theme-text);
   --color-fg-75: var(--theme-body);
@@ -53,8 +55,10 @@ html.dark {
   --theme-link: #c9f595;
   --theme-blue-soft: #172a30;
   --theme-lime-soft: #1c2c18;
-  --theme-check: #adff00;
+  --theme-check: #c7ff05;
   --theme-focus: #82c8ff;
+  --theme-lime: #c7ff05;
+  --theme-lime-hover: #d4ff3d;
   --theme-success-bg: #1b3019;
   --theme-success-text: #c9f595;
   --theme-error-bg: #321e1a;
@@ -105,6 +109,6 @@ select option { background: var(--theme-surface); color: var(--theme-text); }
 
 /* Fixed header space is part of the page surface, never a separate black strip.
    Cinematic landing scenes opt into an overlay and draw behind the navigation. */
-body > main:not([data-header-overlay]) { border-top:104px solid transparent; }
-@media(max-width:600px){body > main:not([data-header-overlay]){border-top-width:90px}}
+body > main:not([data-header-overlay]) { border-top:64px solid transparent; }
+@media(max-width:600px){body > main:not([data-header-overlay]){border-top-width:58px}}
 @media print{body > main:not([data-header-overlay]){border-top:0!important}}

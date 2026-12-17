@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import styles from "./landing.module.css";
+import styles from "./home.module.css";
 import { useReducedMotionPreference } from "./useReducedMotionPreference";
 
 type ProofItem = {
