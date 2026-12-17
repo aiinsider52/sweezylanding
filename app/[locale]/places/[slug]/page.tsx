@@ -11,6 +11,8 @@ import imageCredits from "../../../../data/destination-image-credits.json";
 import { isLocale } from "../../../../lib/blog";
 import type { Locale } from "../../../../lib/i18n";
 import { Breadcrumb } from "../../../components/Breadcrumb";
+import { ArrowUpRight, DisplayTitle, SectionHead, kit, splitTitle } from "../../../components/kit/Kit";
+import { PlaceCard } from "../PlaceCard";
 import { DestinationLocator } from "./DestinationLocator";
 import styles from "../travel.module.css";
 
@@ -32,6 +34,12 @@ const DEPTH_COPY: Record<Locale, { guide: string; choose: string; bestFor: strin
   en: { guide: "In-depth guide", choose: "Choose your version of the day", bestFor: "Best for", route: "Plan", watch: "Check first", checklist: "Before leaving", sources: "Sources and review", planning: "Plan the whole trip", planningBody: "Transport, weather, maps and a backup route — one practical checklist for travelling around Switzerland.", planningCta: "Open travel planner", cantonCta: "Open canton guide" },
   uk: { guide: "Детальний путівник", choose: "Оберіть свій формат дня", bestFor: "Для кого", route: "План", watch: "Спочатку перевірте", checklist: "Перед виїздом", sources: "Джерела й перевірка", planning: "Сплануйте всю поїздку", planningBody: "Транспорт, погода, карти й запасний маршрут — один практичний чекліст для подорожей Швейцарією.", planningCta: "Відкрити планувальник", cantonCta: "Відкрити гід кантону" },
   de: { guide: "Ausführlicher Guide", choose: "Passenden Tagesplan wählen", bestFor: "Geeignet für", route: "Plan", watch: "Zuerst prüfen", checklist: "Vor der Abfahrt", sources: "Quellen und Prüfung", planning: "Ganze Reise planen", planningBody: "Verkehr, Wetter, Karten und Ersatzroute — eine praktische Checkliste für Reisen durch die Schweiz.", planningCta: "Reiseplaner öffnen", cantonCta: "Kantonsguide öffnen" },
+};
+
+const FACT_ICONS = {
+  season: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4" stroke="currentColor" strokeWidth="1.8" /><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>,
+  duration: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" /><path d="M12 7.5V12l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  arrival: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="14" rx="4" stroke="currentColor" strokeWidth="1.8" /><path d="M5.5 11h13M9 14.5h.01M15 14.5h.01M8.5 21l2-3.5M15.5 21l-2-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>,
 };
 
 type Credit = { title: string; pageUrl: string; creator: string; license: string; licenseUrl: string };
@@ -86,6 +94,9 @@ export default function DestinationPage({ params }: { params: { locale: string; 
     { "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
   ] };
 
+  const [titleLead, titleMark] = splitTitle(place.title[locale]);
+  const range = (length: number) => `01 — ${String(length).padStart(2, "0")}`;
+
   return <main lang={locale} className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\u003c") }} />
     <article className={styles.shell}>
@@ -94,10 +105,16 @@ export default function DestinationPage({ params }: { params: { locale: string; 
         <Image src={destinationImage(place)} alt={place.alt[locale][0]} fill priority sizes="100vw" />
         <div className={styles.shade} />
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>{place.region[locale]} · {place.category}</p><h1>{place.title[locale]}</h1><p>{place.summary[locale]}</p>
-          <div className={styles.facts}><div><span>{copy.season}</span><strong>{place.season[locale]}</strong></div><div><span>{copy.duration}</span><strong>{place.duration[locale]}</strong></div><div><span>{copy.arrival}</span><strong>{place.arrival[locale]}</strong></div></div>
+          <p className={styles.heroChip}>{place.region[locale]} · {place.category}</p>
+          <h1>{titleLead}{titleMark ? <>{" "}<br /><span className={kit.mark}>{titleMark}</span></> : null}</h1>
+          <p className={styles.heroLead}>{place.summary[locale]}</p>
         </div>
       </header>
+      <div className={styles.facts}>
+        <div><span className={styles.factIcon} aria-hidden="true">{FACT_ICONS.season}</span><span>{copy.season}</span><strong>{place.season[locale]}</strong></div>
+        <div><span className={styles.factIcon} aria-hidden="true">{FACT_ICONS.duration}</span><span>{copy.duration}</span><strong>{place.duration[locale]}</strong></div>
+        <div><span className={styles.factIcon} aria-hidden="true">{FACT_ICONS.arrival}</span><span>{copy.arrival}</span><strong>{place.arrival[locale]}</strong></div>
+      </div>
 
       <section className={styles.answerPanel} aria-labelledby="destination-short-answer">
         <div>
@@ -109,58 +126,54 @@ export default function DestinationPage({ params }: { params: { locale: string; 
             <div><dt>{copy.duration}</dt><dd>{place.duration[locale]}</dd></div>
           </dl>
         </div>
-        <a href={place.sourceUrl} target="_blank" rel="noreferrer noopener"><span>{copy.official}</span><strong>Switzerland Tourism ↗</strong></a>
+        <a href={place.sourceUrl} target="_blank" rel="noreferrer noopener"><span className={styles.answerArrow} aria-hidden="true"><ArrowUpRight /></span><span>{copy.official}</span><strong>Switzerland Tourism</strong></a>
       </section>
 
       {operatorReview && <section className={styles.experience}>
         <p className={styles.eyebrow}>{copy.tip}</p>
-        <div><h2>{copy.plan}</h2><p>{operatorReview[locale]}</p><p><a href={operatorReview.url} target="_blank" rel="noreferrer noopener">Oeschinensee ↗</a> · {copy.reviewed}: <time dateTime={operatorReview.date}>{operatorReview.date}</time></p></div>
+        <div><h2>{copy.plan}</h2><p>{operatorReview[locale]}</p><p className={styles.reviewMeta}><a href={operatorReview.url} target="_blank" rel="noreferrer noopener">Oeschinensee ↗</a> · {copy.reviewed}: <time dateTime={operatorReview.date}>{operatorReview.date}</time></p></div>
       </section>}
 
       <div className={styles.body}>
-        <div className={styles.prose}><h2>{copy.why}</h2><p>{place.description[locale]}</p><p>{place.whyVisit[locale]}</p><h2>{copy.highlights}</h2><ul className={styles.highlights}>{place.highlights[locale].map((item) => <li key={item}>↗ {item}</li>)}</ul></div>
+        <div className={styles.prose}><h2>{copy.why}</h2><p>{place.description[locale]}</p><p>{place.whyVisit[locale]}</p><h2>{copy.highlights}</h2><ul className={styles.highlights}>{place.highlights[locale].map((item) => <li key={item}><span aria-hidden="true">↗</span> {item}</li>)}</ul></div>
         <aside className={styles.aside}><p className={styles.eyebrow}>{copy.plan}</p><h2>{place.title[locale]}</h2><dl><div><dt>{copy.season}</dt><dd>{place.season[locale]}</dd></div><div><dt>{copy.duration}</dt><dd>{place.duration[locale]}</dd></div><div><dt>{copy.arrival}</dt><dd>{place.arrival[locale]}</dd></div><div><dt>{copy.tip}</dt><dd>{place.tip[locale]}</dd></div></dl><a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${place.coordinates.latitude},${place.coordinates.longitude}`} target="_blank" rel="noreferrer noopener">{copy.map} ↗</a></aside>
       </div>
 
       <section className={styles.experience}><p className={styles.eyebrow}>{place.region[locale]}</p><div><h2>{editorial.labels.experience}</h2><p>{editorial.experience}</p></div></section>
 
-      {depth ? <section className={styles.depthGuide} aria-labelledby="destination-depth-title">
-        <div className={styles.depthIntro}>
-          <p className={styles.eyebrow}>{depthCopy.guide}</p>
-          <h2 id="destination-depth-title">{place.title[locale]}</h2>
-          <p>{depth.lead[locale]}</p>
-        </div>
+      {depth ? <section className={`${kit.section} ${styles.depthGuide}`} aria-labelledby="destination-depth-title">
+        <SectionHead kicker={depthCopy.guide} title={place.title[locale]} sub={depth.lead[locale]} id="destination-depth-title" />
         <div className={styles.depthChapters}>{depth.sections.map((section, index) => <article key={section.title[locale]}>
-          <span>0{index + 1}</span><div><h3>{section.title[locale]}</h3>{section.paragraphs[locale].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+          <span>0{index + 1}</span><h3>{section.title[locale]}</h3><div>{section.paragraphs[locale].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </article>)}</div>
       </section> : null}
 
-      {depth ? <section className={styles.tripOptions} aria-labelledby="trip-options-title">
-        <div className={styles.sectionLead}><p className={styles.eyebrow}>01 — 03</p><h2 id="trip-options-title">{depthCopy.choose}</h2></div>
-        <div className={styles.optionGrid}>{depth.options.map((option, index) => <article key={option.title[locale]}><span>0{index + 1}</span><h3>{option.title[locale]}</h3><dl><div><dt>{depthCopy.bestFor}</dt><dd>{option.bestFor[locale]}</dd></div><div><dt>{depthCopy.route}</dt><dd>{option.plan[locale]}</dd></div><div><dt>{depthCopy.watch}</dt><dd>{option.watch[locale]}</dd></div></dl></article>)}</div>
+      {depth ? <section className={`${kit.section} ${styles.tripOptions}`} aria-labelledby="trip-options-title">
+        <SectionHead kicker="01 — 03" title={depthCopy.choose} id="trip-options-title" />
+        <div className={styles.optionGrid}>{depth.options.map((option, index) => <article key={option.title[locale]} data-tone={index === 0 ? "dark" : undefined}><span>0{index + 1}</span><h3>{option.title[locale]}</h3><dl><div><dt>{depthCopy.bestFor}</dt><dd>{option.bestFor[locale]}</dd></div><div><dt>{depthCopy.route}</dt><dd>{option.plan[locale]}</dd></div><div><dt>{depthCopy.watch}</dt><dd>{option.watch[locale]}</dd></div></dl></article>)}</div>
       </section> : null}
       <DestinationLocator locale={locale} title={place.title[locale]} region={place.region[locale]} latitude={place.coordinates.latitude} longitude={place.coordinates.longitude} />
 
-      <section className={styles.routeSection}>
-        <div className={styles.sectionLead}><p className={styles.eyebrow}>{editorial.labels.route}</p><h2>{editorial.labels.route}</h2><p>{editorial.labels.routeIntro}</p></div>
+      <section className={`${kit.section} ${styles.routeSection}`}>
+        <SectionHead kicker={range(route.length)} title={editorial.labels.route} sub={editorial.labels.routeIntro} />
         <ol className={styles.routeGrid}>{route.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       </section>
 
-      <section id="destination-gallery"><p className={styles.eyebrow}>{copy.gallery}</p><div className={styles.gallery}>{[1, 2].map((index) => <figure key={index}><Image src={destinationImage(place, index)} alt={place.alt[locale][index]} fill sizes="(max-width: 900px) 100vw, 60vw" /><figcaption>{place.alt[locale][index]}</figcaption></figure>)}</div></section>
+      <section id="destination-gallery" className={`${kit.section} ${styles.gallerySection}`}><p className={styles.eyebrow}>{copy.gallery}</p><div className={styles.gallery}>{[1, 2].map((index) => <figure key={index}><Image src={destinationImage(place, index)} alt={place.alt[locale][index]} fill sizes="(max-width: 900px) 100vw, 60vw" /><figcaption>{place.alt[locale][index]}</figcaption></figure>)}</div></section>
 
-      <section className={styles.prepare}>
-        <div className={styles.sectionLead}><p className={styles.eyebrow}>{editorial.labels.prepare}</p><h2>{editorial.labels.prepare}</h2><p>{editorial.labels.prepareIntro}</p></div>
+      <section className={`${kit.section} ${styles.prepare}`}>
+        <SectionHead kicker={range(editorial.preparation.length)} title={editorial.labels.prepare} sub={editorial.labels.prepareIntro} />
         <div className={styles.prepareGrid}>{editorial.preparation.map((item, index) => <article key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
       </section>
 
-      {depth ? <section className={styles.depthChecklist} aria-labelledby="depth-checklist-title"><div><p className={styles.eyebrow}>{depthCopy.checklist}</p><h2 id="depth-checklist-title">{depthCopy.checklist}</h2></div><ol>{depth.checklist[locale].map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></section> : null}
+      {depth ? <section className={`${kit.section} ${styles.depthChecklist}`} aria-labelledby="depth-checklist-title"><div><p className={styles.eyebrow}>{range(depth.checklist[locale].length)}</p><DisplayTitle title={depthCopy.checklist} id="depth-checklist-title" /></div><ol>{depth.checklist[locale].map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></section> : null}
 
-      <section className={styles.faq}><div className={styles.sectionLead}><p className={styles.eyebrow}>FAQ</p><h2>{editorial.labels.faq}</h2></div><div>{faq.map((item) => <details key={item.question}><summary>{item.question}<span>+</span></summary><p>{item.answer}</p></details>)}</div></section>
+      <section className={`${kit.section} ${kit.faq}`}><div><p className={styles.eyebrow}>FAQ</p><DisplayTitle title={editorial.labels.faq} /></div><div className={kit.faqList}>{faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
 
-      <aside className={styles.planningBridge}><div><p className={styles.eyebrow}>{depthCopy.planning}</p><h2>{depthCopy.planning}</h2><p>{depthCopy.planningBody}</p></div><div className={styles.planningActions}><Link href={`/${locale}/planning`}>{depthCopy.planningCta} ↗</Link>{place.cantonGuideSlug ? <Link href={`/${locale}/guides/${place.cantonGuideSlug}`}>{depthCopy.cantonCta} ↗</Link> : null}</div></aside>
+      <aside className={styles.planningBridge}><div><h2>{depthCopy.planning}</h2><p>{depthCopy.planningBody}</p></div><div className={styles.planningActions}><Link href={`/${locale}/planning`}>{depthCopy.planningCta} ↗</Link>{place.cantonGuideSlug ? <Link href={`/${locale}/guides/${place.cantonGuideSlug}`}>{depthCopy.cantonCta} ↗</Link> : null}</div></aside>
 
-      <section className={styles.source} aria-labelledby="destination-sources-title"><p id="destination-sources-title">{depth ? `${depthCopy.sources}: ${depth.reviewedAt}.` : copy.source}</p><a href={place.sourceUrl} target="_blank" rel="noreferrer noopener">Switzerland Tourism ↗</a>{additionalSources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer noopener">{source.name} ↗</a>)}{credits.length ? <span className={styles.credits}>Images: {credits.map((credit, index) => <a key={credit.pageUrl} href={credit.pageUrl} target="_blank" rel="noreferrer noopener">{credit.creator} · {credit.license}{index < credits.length - 1 ? ", " : ""}</a>)}</span> : null}</section>
-      {related.length ? <section className={styles.related}><h2>{copy.related}</h2><div className={styles.relatedGrid}>{related.map((item) => <Link key={item.slug} href={`/${locale}/places/${item.slug}`} className={styles.relatedCard}><p className={styles.eyebrow}>{item.region[locale]}</p><h3>{item.title[locale]}</h3><span>{copy.related} ↗</span></Link>)}</div></section> : null}
+      <section className={styles.source} aria-labelledby="destination-sources-title"><p id="destination-sources-title">{depth ? `${depthCopy.sources}: ${depth.reviewedAt}.` : copy.source}</p><div className={styles.sourceLinks}><a href={place.sourceUrl} target="_blank" rel="noreferrer noopener">Switzerland Tourism ↗</a>{additionalSources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer noopener">{source.name} ↗</a>)}</div>{credits.length ? <span className={styles.credits}>Images: {credits.map((credit, index) => <a key={credit.pageUrl} href={credit.pageUrl} target="_blank" rel="noreferrer noopener">{credit.creator} · {credit.license}{index < credits.length - 1 ? ", " : ""}</a>)}</span> : null}</section>
+      {related.length ? <section className={`${kit.section} ${styles.related}`}><SectionHead title={copy.related} more={{ href: `/${locale}/places`, label: copy.places }} /><div className={styles.relatedGrid}>{related.map((item) => <PlaceCard key={item.slug} place={item} locale={locale} openLabel={copy.related} summary={false} headingAs="h3" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />)}</div></section> : null}
     </article>
   </main>;
 }

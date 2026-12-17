@@ -1,0 +1,133 @@
+/* Ukrainian sections under /uk (API guides, tools, events, app page).
+   They sit inside the site's own header, footer and light/dark theme, so every
+   token below maps onto the theme variables from app/theme.css. */
+.ua {
+  --bg: var(--theme-bg);
+  --surface: var(--theme-surface);
+  /* Soft card surface (#f5f5f1) and the field colour that sits on it. */
+  --raised: var(--theme-raised);
+  --field: var(--theme-surface);
+  --inset: var(--theme-inset);
+  --ink: var(--theme-text);
+  --ink-2: var(--theme-body);
+  --muted: var(--theme-muted);
+  --line: var(--theme-line);
+  --line-strong: var(--theme-line-strong);
+  --lime: var(--theme-lime);
+  --lime-ink: #0b100c;
+  --focus: var(--theme-focus);
+  /* Dark blocks and buttons: near-black in the light theme, flipped in the dark one. */
+  --inverse: #111110;
+  --on-inverse: #ffffff;
+  --warn-bg: #fff4d6;
+  --error: #b3261e;
+  --link-accent: #5f7a00;
+
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Full-width layout like the home page: the gutter pads, nothing caps the width.
+     --wrap is kept only as a reading measure for prose blocks. */
+  --wrap: 1370px;
+  --gutter: var(--layout-gutter, clamp(16px, 2.4vw, 40px));
+  --header-h: 80px;
+  --radius: 28px;
+  --radius-pill: 999px;
+
+  display: block;
+  min-height: 60vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+html.dark .ua {
+  --inverse: #1b281e;
+  --on-inverse: #edf2e7;
+  --warn-bg: #2e2a14;
+  --error: #ff9b8f;
+  --link-accent: #c7ff05;
+}
+
+.ua :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+
+.ua :where(a) {
+  color: inherit;
+}
+
+.ua :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+.ua :where(ul[role="list"], ol[role="list"]) {
+  list-style: none;
+  padding: 0;
+}
+
+.ua ::selection {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.ua .wrap {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--gutter);
+}
+
+/* Lime marker, as in the home hero ("Уже визначено."). */
+.ua .mark,
+.ua-mark {
+  background: var(--lime);
+  color: #0b100c;
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: 0.08em;
+}
+
+.ua .display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.ua .kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.ua .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Home page type: heavy uppercase display titles, blue kickers, lime marker. */
+.ua .display { font-weight: 900; letter-spacing: -0.025em; line-height: .98; text-transform: uppercase; text-wrap: balance; }
+.ua .kicker { font-size: 11px; letter-spacing: 0.08em; color: var(--theme-kicker); }
+.ua .mark, .ua-mark { padding: 0 0.14em; margin: 0; border-radius: 6px; color: #060806; }

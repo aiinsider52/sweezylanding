@@ -1,0 +1,248 @@
+/* Tools hub, plus the page frame shared by every tool page (letters, holidays, Freibetrag). */
+
+.page {
+  padding-bottom: clamp(24px, 5vw, 48px);
+}
+
+.crumbs {
+  padding-top: 18px;
+}
+
+.section {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+/* ---------- hub: tools as tiles ---------- */
+
+.toolList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolRow {
+  min-width: 0;
+}
+
+.toolTile {
+  min-height: 230px;
+}
+
+.toolTile > span:nth-child(3) {
+  max-width: 46ch;
+}
+
+.toolFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--theme-line);
+}
+
+.toolTile[data-tone="dark"] .toolFoot {
+  border-top-color: rgb(255 255 255 / .14);
+}
+
+html:global(.dark) .toolTile[data-tone="dark"] .toolFoot {
+  border-top-color: rgb(6 8 6 / .16);
+}
+
+.toolSoon {
+  background: transparent;
+  box-shadow: 0 0 0 1.5px var(--theme-line) inset;
+  color: var(--theme-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.toolTile[data-tone="dark"] .chip {
+  background: rgb(255 255 255 / .1);
+  color: #fff;
+}
+
+html:global(.dark) .toolTile[data-tone="dark"] .chip {
+  background: rgb(6 8 6 / .12);
+  color: #060806;
+}
+
+.toolSoon .chip {
+  background: var(--theme-raised);
+  color: var(--theme-muted);
+}
+
+/* ---------- hub: by country, soft cards with hairline rows ---------- */
+
+.byCountry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.countryCol {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: 28px;
+  background: var(--theme-raised);
+}
+
+.countryCol h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+
+.countryCode {
+  display: inline-grid;
+  min-width: 40px;
+  height: 30px;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #111110;
+  color: var(--theme-lime);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+
+html:global(.dark) .countryCode {
+  background: var(--theme-lime);
+  color: #060806;
+}
+
+.countryCol ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.countryLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--theme-line);
+  color: var(--theme-text);
+  text-decoration: none;
+}
+
+.countryCol li:last-child .countryLink {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.countryLinkText {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.countryLink:hover svg:last-child {
+  transform: translateX(3px);
+  color: var(--theme-text);
+}
+
+/* ---------- sources (holidays, Freibetrag) ---------- */
+
+.sources {
+  color: var(--theme-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sources ul {
+  display: grid;
+  margin: 14px 0 0;
+  padding: 4px clamp(16px, 2vw, 24px);
+  border-radius: 26px;
+  background: var(--theme-raised);
+  list-style: none;
+}
+
+.sources li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--theme-line);
+}
+
+.sources li:last-child {
+  border-bottom: 0;
+}
+
+.sources a {
+  color: var(--theme-text);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.sources a::after {
+  content: " ↗";
+  color: var(--theme-muted);
+}
+
+.sources a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .toolList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolTile {
+    min-height: 300px;
+  }
+}
+
+@media (min-width: 900px) {
+  .byCountry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .toolList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .toolTile {
+    min-height: 340px;
+  }
+}

@@ -1,32 +1,175 @@
+/* About page in the app's language: page head, mission card, dark team card,
+   process tiles, grouped source rows and two soft cards. */
+
+.back {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--theme-raised);
+  color: var(--theme-text);
+  font-size: 13px;
+  font-weight: 700;
+  transition: box-shadow .18s;
+}
+
+.back:hover {
+  box-shadow: 0 0 0 1.5px var(--theme-text) inset;
+}
+
 .mission {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: end;
   gap: 32px;
-  padding-top: 40px;
   overflow: hidden;
+  padding: clamp(28px, 4.4vw, 64px) clamp(28px, 4.4vw, 64px) 0;
+  border-radius: 32px;
+  background: var(--theme-raised);
 }
 
-.missionCopy { padding-bottom: 40px; }
+.missionCopy {
+  padding-bottom: clamp(28px, 4.4vw, 64px);
+}
+
+.missionCopy p {
+  max-width: 68ch;
+  margin: 18px 0 0;
+  color: var(--theme-body);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.7;
+}
 
 .companion {
-  width: 280px;
-  height: 300px;
-  align-self: end;
+  width: 260px;
+  height: 290px;
 }
 
-.companion img { object-fit: contain; object-position: center bottom; }
+.companion img {
+  object-fit: contain;
+  object-position: center bottom;
+}
 
-.teamTeaser { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 28px; margin: 12px 0 36px; border: 1px solid var(--theme-line); border-radius: 18px; background: var(--theme-lime-soft); color: var(--theme-text); }
-.teamTeaser .teamEyebrow { font: 650 10px/1.5 var(--font-ui); letter-spacing: .12em; color: var(--theme-link); }
-.teamTeaser h2 { font-size: var(--type-section-title); line-height: 1.2; letter-spacing: -.025em; margin: 14px 0; }
-.teamTeaser p:not(.teamEyebrow) { font-size: 15px; line-height: 1.8; color: var(--theme-body); }
-.teamTeaser a { flex-shrink: 0; max-width: 100%; padding: 14px 18px; background: #adff00; color: #142015; border-radius: 9px; font-size: 14px; line-height: 1.5; font-weight: 700; }
-.teamTeaser a:focus-visible { outline: 3px solid var(--theme-focus); outline-offset: 5px; }
-@media(max-width:800px) { .teamTeaser { flex-direction: column; align-items: flex-start; padding: 24px; } }
+.team {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 40px;
+  padding: clamp(28px, 4.4vw, 56px);
+  border-radius: 32px;
+  background: #111110;
+  color: #fff;
+}
+
+.teamKicker {
+  margin: 0 0 10px;
+  color: var(--theme-lime);
+  font: 700 11px/1.4 var(--font-ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.team .teamTitle {
+  color: #fff;
+}
+
+.team p:not(.teamKicker) {
+  max-width: 64ch;
+  margin: 16px 0 0;
+  color: rgb(255 255 255 / .66);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+html:global(.dark) .team {
+  background: var(--theme-raised);
+}
+
+html:global(.dark) .team p:not(.teamKicker) {
+  color: var(--theme-body);
+}
+
+.process {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.process h3 {
+  margin: 0;
+}
+
+.process p {
+  margin-bottom: 0;
+}
+
+.process [data-tone="dark"] .index {
+  opacity: .3;
+}
+
+.cards h2 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+
+.cards p {
+  margin: 12px 0 0;
+  color: var(--theme-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cards a {
+  margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team > a {
+    justify-self: stretch;
+  }
+}
 
 @media (max-width: 640px) {
-  .mission { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .missionCopy { padding-bottom: 16px; }
-  .companion { justify-self: end; width: 240px; height: 220px; }
+  .mission {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 26px 22px 0;
+    border-radius: 26px;
+  }
+
+  .missionCopy {
+    padding-bottom: 8px;
+  }
+
+  .companion {
+    justify-self: end;
+    width: 200px;
+    height: 210px;
+  }
+
+  .team {
+    border-radius: 26px;
+  }
+
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process > li > article {
+    min-height: 0;
+  }
 }

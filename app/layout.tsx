@@ -71,6 +71,8 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+  itunes: { appId: "6759244315" },
+  applicationName: "Sweezy",
   verification: {
     google: "BENK-Jq8QxJ3rxJ5TfQL4uD2VSBxROsM_kfwbEUh5SU",
   },
@@ -79,7 +81,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b100c",
+  themeColor: "#f6f6f3",
 };
 
 export default function RootLayout({
@@ -90,14 +92,15 @@ export default function RootLayout({
   const currentYear = new Date().getFullYear();
 
   return (
-    <html lang="en" className={`dark antialiased ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`antialiased ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Prevent flash of wrong theme: apply .dark class synchronously before paint */}
+        {/* Prevent flash of wrong theme: apply the stored theme synchronously before paint */}
         <script
           dangerouslySetInnerHTML={{
             __html: THEME_BOOTSTRAP,
           }}
         />
+        <link rel="alternate" type="application/rss+xml" title="Sweezy Journal" href="/feed.xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

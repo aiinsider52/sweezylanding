@@ -41,25 +41,25 @@ export function ContentTopBar() {
           </Link>
           <Link
             href={`/${locale}/places`}
-            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#adff00] hover:text-black"
+            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#c7ff05] hover:text-black"
           >
             {l.places}
           </Link>
           <Link
             href={`/${locale}/planning`}
-            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#adff00] hover:text-black"
+            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#c7ff05] hover:text-black"
           >
             {l.planning}
           </Link>
           <Link
             href={`/${locale}/jobs`}
-            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#adff00] hover:text-black"
+            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#c7ff05] hover:text-black"
           >
             {l.jobs}
           </Link>
           <Link
             href={`/${locale}/blog`}
-            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#adff00] hover:text-black"
+            className="rounded-full px-4 py-2 text-white/55 transition-colors hover:bg-[#c7ff05] hover:text-black"
           >
             {l.blog}
           </Link>

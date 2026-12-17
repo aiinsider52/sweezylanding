@@ -6,9 +6,20 @@ import { notFound } from "next/navigation";
 import { buildLocaleAlternates, BASE_URL } from "../../../lib/alternates";
 import { isLocale } from "../../../lib/blog";
 import type { Locale } from "../../../lib/i18n";
+import { CloudSun, Info, MapPin, MapTrifold, SealCheck, Signpost, Train } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumb } from "../../components/Breadcrumb";
 import { CorporateHero } from "../../components/CorporateHero";
+import { ArrowUpRight, DisplayTitle, SectionHead, kit, type TitleParts } from "../../components/kit/Kit";
 import styles from "./planning.module.css";
+
+const TOOL_ICONS = [Train, CloudSun, MapTrifold, Signpost];
+
+/** The title's second clause ("without…", "без…", "ohne…") goes on the lime marker line. */
+const TITLE_BREAK: Record<Locale, string> = { uk: " без ", en: " without ", de: " ohne " };
+function breakTitle(title: string, word: string): TitleParts {
+  const at = title.indexOf(word);
+  return at > 0 ? [title.slice(0, at), title.slice(at + 1)] : title;
+}
 
 const COPY: Record<Locale, {
   title: string; description: string; eyebrow: string; start: string; startBody: string;
@@ -115,10 +126,10 @@ const FEATURED_COPY = {
 } satisfies Record<Locale, { eyebrow: string; title: string; place: string; canton: string }>;
 
 const HERO_UI = {
-  en: { code: "PLANNING / 01", panel: "Trip control", signals: [["Transport", "SBB timetable"], ["Weather", "MeteoSwiss"], ["Route", "Official maps"]] },
-  uk: { code: "ПЛАНУВАННЯ / 01", panel: "Контроль подорожі", signals: [["Транспорт", "Розклад SBB"], ["Погода", "MeteoSwiss"], ["Маршрут", "Офіційні карти"]] },
-  de: { code: "PLANUNG / 01", panel: "Reisecheck", signals: [["Verkehr", "SBB-Fahrplan"], ["Wetter", "MeteoSchweiz"], ["Route", "Offizielle Karten"]] },
-} satisfies Record<Locale, { code: string; panel: string; signals: [string, string][] }>;
+  en: { panel: "Trip control", signals: [["Transport", "SBB timetable"], ["Weather", "MeteoSwiss"], ["Route", "Official maps"]] },
+  uk: { panel: "Контроль подорожі", signals: [["Транспорт", "Розклад SBB"], ["Погода", "MeteoSwiss"], ["Маршрут", "Офіційні карти"]] },
+  de: { panel: "Reisecheck", signals: [["Verkehr", "SBB-Fahrplan"], ["Wetter", "MeteoSchweiz"], ["Route", "Offizielle Karten"]] },
+} satisfies Record<Locale, { panel: string; signals: [string, string][] }>;
 
 export function generateStaticParams() { return ["en", "uk", "de"].map((locale) => ({ locale })); }
 
@@ -139,28 +150,89 @@ export default function PlanningPage({ params }: { params: { locale: string } })
     { "@type": "ItemList", name: copy.toolsTitle, numberOfItems: TOOLS.length, itemListElement: TOOLS.map((tool, index) => ({ "@type": "ListItem", position: index + 1, name: tool.name, url: tool.url })) },
     { "@type": "FAQPage", mainEntity: copy.faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
   ] };
-  return <main lang={locale} className={styles.page}>
+  return <main lang={locale} className={`${kit.page} ${styles.page}`}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <article className={styles.shell}>
+    <article className={styles.article}>
       <Breadcrumb items={[{ name: locale === "uk" ? "Головна" : locale === "de" ? "Start" : "Home", url: `/${locale}` }, { name: copy.eyebrow, url: `${BASE_URL}/${locale}/planning` }]} />
       <CorporateHero
-        locale={locale}
-        companion="planning"
         eyebrow={copy.eyebrow}
-        title={copy.title}
+        title={breakTitle(copy.title, TITLE_BREAK[locale])}
         description={copy.description}
-        sectionCode={heroUi.code}
         panelLabel={heroUi.panel}
         signals={heroUi.signals.map(([label, value]) => ({ label, value }))}
         primaryAction={{ label: copy.places, href: `/${locale}/places` }}
       />
-      <section className={styles.start}><div><p>{copy.eyebrow}</p><h2>{copy.start}</h2><span>{copy.startBody}</span></div><div className={styles.modes}>{copy.modes.map((mode, index) => <Link key={mode.title} href={mode.href}><small>0{index + 1}</small><Image src={PLANNING_IMAGES[index].src} width={480} height={300} alt={PLANNING_IMAGES[index].alt[locale]} sizes="(max-width: 900px) 90vw, 30vw" /><h3>{mode.title}</h3><p>{mode.body}</p><b aria-hidden>↗</b></Link>)}</div></section>
-      <section className={styles.featured}><div><p>{featuredCopy.eyebrow}</p><h2>{featuredCopy.title}</h2></div><div className={styles.featuredGrid}>{FEATURED_REGIONS.map((item, index) => <article key={item.place}><small>0{index + 1}</small><h3>{item.title[locale]}</h3><p>{item.body[locale]}</p><div><Link href={`/${locale}/places/${item.place}`}>{featuredCopy.place} ↗</Link><Link href={`/${locale}/guides/${item.canton}`}>{featuredCopy.canton} ↗</Link></div></article>)}</div></section>
-      <section className={styles.process}><div><p>{copy.eyebrow}</p><h2>{copy.processTitle}</h2></div><ol>{copy.process.map((step, index) => <li key={step.title}><span>0{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol></section>
-      <section className={styles.tools}><div><p>{copy.eyebrow}</p><h2>{copy.toolsTitle}</h2><span>{copy.toolsBody}</span></div><div>{TOOLS.map((tool, index) => <a key={tool.name} href={tool.url} target="_blank" rel="noreferrer noopener"><small>0{index + 1}</small><h3>{tool.name}</h3><p>{tool.role[locale]}</p><b>{copy.open} ↗</b></a>)}</div></section>
-      <section className={styles.check}><div><p>{copy.eyebrow}</p><h2>{copy.checkTitle}</h2></div><ol>{copy.checklist.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></section>
-      <aside className={styles.disclaimer}><p>{copy.eyebrow}</p><div><h2>{copy.backupTitle}</h2><span>{copy.backupBody}</span><small>{copy.reviewed}</small></div></aside>
-      <section className={styles.faq}><div><p>FAQ</p><h2>{copy.faqTitle}</h2></div><div>{copy.faq.map((item) => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
+
+      <section className={kit.section} aria-labelledby="planning-start-title">
+        <SectionHead kicker={copy.eyebrow} id="planning-start-title" title={copy.start} sub={copy.startBody} />
+        <ul className={styles.modes}>
+          {copy.modes.map((mode, index) => <li key={mode.title}><Link href={mode.href} className={styles.mode}>
+            <span className={styles.modePhoto}>
+              <Image src={PLANNING_IMAGES[index].src} width={480} height={300} alt={PLANNING_IMAGES[index].alt[locale]} sizes="(max-width: 900px) 92vw, 32vw" />
+              <small>0{index + 1}</small>
+              <b className={styles.modeArrow} aria-hidden><ArrowUpRight /></b>
+            </span>
+            <h3>{mode.title}</h3>
+            <p>{mode.body}</p>
+          </Link></li>)}
+        </ul>
+      </section>
+
+      <section className={kit.section} aria-labelledby="planning-featured-title">
+        <SectionHead kicker={featuredCopy.eyebrow} id="planning-featured-title" title={featuredCopy.title} />
+        <ul className={`${kit.grid3} ${styles.featured}`}>
+          {FEATURED_REGIONS.map((item, index) => <li key={item.place}><article className={kit.tile} data-tone={index === 0 ? "dark" : "soft"}>
+            <div className={kit.tileTop}><span className={kit.tileIcon} aria-hidden="true"><MapPin size={22} weight="bold" /></span><small className={kit.tileIndex}>0{index + 1}</small></div>
+            <h3 className={kit.tileTitle}>{item.title[locale]}</h3>
+            <p className={kit.tileText}>{item.body[locale]}</p>
+            <div className={styles.featuredLinks}><Link href={`/${locale}/places/${item.place}`}>{featuredCopy.place} ↗</Link><Link href={`/${locale}/guides/${item.canton}`}>{featuredCopy.canton} ↗</Link></div>
+          </article></li>)}
+        </ul>
+      </section>
+
+      <section className={`${kit.section} ${styles.process}`} aria-labelledby="planning-process-title">
+        <div className={styles.processHead}><p className={kit.kicker}>{copy.eyebrow}</p><DisplayTitle id="planning-process-title" title={copy.processTitle} /></div>
+        <ol className={styles.processList}>{copy.process.map((step, index) => <li key={step.title} className={kit.tile}>
+          <div className={kit.tileTop}><span className={styles.stepNumber}>0{index + 1}</span></div>
+          <h3 className={kit.tileTitle}>{step.title}</h3>
+          <p className={styles.stepBody}>{step.body}</p>
+        </li>)}</ol>
+      </section>
+
+      <section className={kit.section} aria-labelledby="planning-tools-title">
+        <SectionHead kicker={copy.eyebrow} id="planning-tools-title" title={copy.toolsTitle} sub={copy.toolsBody} />
+        <ul className={`${kit.grid4} ${styles.tools}`}>{TOOLS.map((tool, index) => { const Icon = TOOL_ICONS[index] ?? MapTrifold; return <li key={tool.name}><a href={tool.url} target="_blank" rel="noreferrer noopener" className={kit.tile} data-tone={index === 0 ? "dark" : "soft"}>
+          <span className={kit.tileTop}><span className={kit.tileIcon} aria-hidden="true"><Icon size={22} weight="bold" /></span><small className={kit.tileIndex}>0{index + 1}</small></span>
+          <h3 className={kit.tileTitle}>{tool.name}</h3>
+          <p className={kit.tileText}>{tool.role[locale]}</p>
+          <b className={styles.toolOpen}>{copy.open}<span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span></b>
+        </a></li>; })}</ul>
+      </section>
+
+      <section className={kit.section} aria-labelledby="planning-check-title">
+        <div className={kit.faq}>
+          <div><p className={kit.kicker}>{copy.eyebrow}</p><DisplayTitle id="planning-check-title" title={copy.checkTitle} /></div>
+          <ol className={styles.checklist}>{copy.checklist.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
+        </div>
+      </section>
+
+      <aside className={`${kit.section} ${styles.disclaimerWrap}`} aria-labelledby="planning-backup-title">
+        <div className={styles.disclaimer}>
+          <div className={styles.disclaimerHead}><span className={styles.disclaimerIcon} aria-hidden="true"><Info size={26} weight="bold" /></span><p className={kit.kicker}>{copy.eyebrow}</p></div>
+          <div>
+            <h2 id="planning-backup-title">{copy.backupTitle}</h2>
+            <span>{copy.backupBody}</span>
+            <small><SealCheck size={18} weight="fill" aria-hidden="true" />{copy.reviewed}</small>
+          </div>
+        </div>
+      </aside>
+
+      <section className={kit.section} aria-labelledby="planning-faq-title">
+        <div className={kit.faq}>
+          <div><p className={kit.kicker}>FAQ</p><DisplayTitle id="planning-faq-title" title={copy.faqTitle} /></div>
+          <div className={kit.faqList}>{copy.faq.map((item) => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
+        </div>
+      </section>
     </article>
   </main>;
 }

@@ -1,0 +1,212 @@
+/* Calculator: inputs in a soft card, the result on a dark card with a lime total. */
+.calc {
+  display: grid;
+  gap: 14px;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 28px;
+  background: var(--theme-raised);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  color: var(--theme-text);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.hint {
+  color: var(--theme-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.input {
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 20px;
+  border: 1px solid var(--theme-line);
+  border-radius: 18px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.input:hover {
+  border-color: var(--theme-line-strong);
+}
+
+.input::placeholder {
+  color: var(--theme-muted);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--theme-text);
+  box-shadow: 0 0 0 3px rgba(var(--theme-ink-rgb), .12);
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--theme-surface);
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.toggle input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #111110;
+}
+
+html:global(.dark) .toggle input {
+  accent-color: var(--theme-lime);
+}
+
+.warning {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--warn-bg);
+  font-size: 14px;
+}
+
+.result {
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: #111110;
+  color: #fff;
+}
+
+.resultLabel {
+  margin: 0;
+  color: var(--theme-lime);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.total {
+  margin-top: 10px;
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown,
+.summary {
+  display: grid;
+  margin: 24px 0 0;
+}
+
+.breakdown div,
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(255 255 255 / .12);
+  font-size: 15px;
+}
+
+.breakdown dt,
+.summary dt {
+  color: rgb(255 255 255 / .66);
+}
+
+.breakdown dd,
+.summary dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.summary {
+  margin-top: 8px;
+}
+
+.summary div {
+  font-size: 16px;
+}
+
+.summary dt {
+  color: #fff;
+  font-weight: 600;
+}
+
+.summary dd {
+  color: var(--theme-lime);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+html:global(.dark) .summary dd {
+  color: var(--theme-lime);
+}
+
+.explain {
+  margin-top: 16px;
+  color: rgb(255 255 255 / .6);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html:global(.dark) .result {
+  background: var(--theme-raised);
+  color: var(--theme-text);
+}
+
+html:global(.dark) .breakdown div,
+html:global(.dark) .summary div {
+  border-top-color: var(--theme-line);
+}
+
+html:global(.dark) .breakdown dt,
+html:global(.dark) .explain {
+  color: var(--theme-body);
+}
+
+html:global(.dark) .summary dt {
+  color: var(--theme-text);
+}
+
+@media (min-width: 900px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .form,
+  .result {
+    border-radius: 24px;
+  }
+}

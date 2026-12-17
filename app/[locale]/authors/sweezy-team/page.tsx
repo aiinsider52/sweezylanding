@@ -10,6 +10,7 @@ import { Breadcrumb } from "../../../components/Breadcrumb";
 import { JsonLd } from "../../../components/seo/JsonLd";
 import { SweezyCompanion } from "../../../components/SweezyCompanion";
 import { SWEEZY_COMPANION } from "../../../../data/companion";
+import { PageHead, SectionHead, kit } from "../../../components/kit/Kit";
 import styles from "./team.module.css";
 
 const COPY = {
@@ -45,7 +46,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
 export default function TeamPage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale, c = COPY[locale], team = TEAM[locale], url = `${BASE_URL}/${locale}/authors/sweezy-team`;
-  return <main lang={locale} className={styles.page}><div className={styles.shell}>
+  return <main lang={locale} className={kit.page}>
     <JsonLd data={{ "@context": "https://schema.org", "@graph": [
       { "@type": "Organization", "@id": ENTITY_IDS.editorial, name: "Sweezy Team", url, parentOrganization: { "@id": ENTITY_IDS.organization }, knowsLanguage: ["uk", "en", "de"] },
       { "@type": "Organization", "@id": ENTITY_IDS.organization, name: "Sweezy", url: BASE_URL, founder: [{ "@id": ENTITY_IDS.vladyslav }, { "@id": ENTITY_IDS.yuliia }] },
@@ -53,19 +54,34 @@ export default function TeamPage({ params }: { params: { locale: string } }) {
       { "@type": "Person", "@id": ENTITY_IDS.yuliia, name: team.name, jobTitle: team.role, description: team.description, url: `${url}#yuliia` },
     ] }} />
     <Breadcrumb items={[{ name: c.home, url: `/${locale}` }, { name: c.back, url }]} />
-    <header className={styles.hero}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.title}</h1><p>{c.intro}</p><span className={styles.countries}>{c.countries}</span></header>
-    <section className={styles.people} aria-label={team.founders}>
-      <article className={styles.person} id="vladyslav">
-        <figure className={styles.portrait}><Image src="/brand/team/vladyslav-studio.webp" alt={team.alt} fill priority sizes="(max-width: 650px) 100vw, (max-width: 1200px) 45vw, 25vw" /><figcaption>{team.illustration}</figcaption></figure>
-        <div className={styles.personCopy}><p className={styles.eyebrow}>{c.personLabel}</p><h2 id="person-name">{c.name}</h2><p className={styles.role}>{c.role}</p><p>{c.person}</p><span className={styles.focus}>{c.focus}</span><a href="mailto:support@sweezy.world" className={styles.button}>{c.contact} ↗</a></div>
-      </article>
-      <article className={styles.person} id="yuliia"><figure className={`${styles.portrait} ${styles.coFounderPortrait}`}><Image src="/brand/team/yuliia-studio.webp" alt={COFOUNDER_ART_ALT[locale]} fill sizes="(max-width: 650px) 100vw, (max-width: 1200px) 45vw, 25vw" /><figcaption>{team.illustration}</figcaption></figure><div className={styles.personCopy}><p className={styles.eyebrow}>{team.label}</p><h2>{team.name}</h2><p className={styles.role}>{team.role}</p><p>{team.description}</p><a href="mailto:support@sweezy.world" className={styles.button}>{c.contact} ↗</a></div></article>
+    <PageHead kicker={c.eyebrow} title={c.title} sub={c.intro} actions={<ul className={styles.countries}>{c.countries.split(" · ").map(country => <li key={country}>{country}</li>)}</ul>} />
+    <section className={kit.section} aria-label={team.founders}>
+      <div className={styles.people}>
+        <article className={styles.person} id="vladyslav">
+          <figure className={styles.portrait}><Image src="/brand/team/vladyslav-studio.webp" alt={team.alt} fill priority sizes="(max-width: 1000px) 100vw, 50vw" /><figcaption>{team.illustration}</figcaption></figure>
+          <div className={styles.personCopy}><p className={kit.kicker}>{c.personLabel}</p><h2 id="person-name">{c.name}</h2><p className={styles.role}>{c.role}</p><p>{c.person}</p><span className={styles.focus}>{c.focus}</span><a href="mailto:support@sweezy.world" className={kit.btnDark}>{c.contact} ↗</a></div>
+        </article>
+        <article className={styles.person} id="yuliia">
+          <figure className={`${styles.portrait} ${styles.coFounderPortrait}`}><Image src="/brand/team/yuliia-studio.webp" alt={COFOUNDER_ART_ALT[locale]} fill sizes="(max-width: 1000px) 100vw, 50vw" /><figcaption>{team.illustration}</figcaption></figure>
+          <div className={styles.personCopy}><p className={kit.kicker}>{team.label}</p><h2>{team.name}</h2><p className={styles.role}>{team.role}</p><p>{team.description}</p><a href="mailto:support@sweezy.world" className={kit.btnDark}>{c.contact} ↗</a></div>
+        </article>
+      </div>
     </section>
-    <section className={styles.teamNotes}>
-      <div className={styles.editorial}><p className={styles.eyebrow}>SWEEZY TEAM</p><h2>{c.team}</h2><p>{c.teamBody}</p><Link className={styles.textLink} href={`/${locale}/editorial`}>{c.editorial} →</Link></div>
-      <aside className={styles.johnCard}><div className={styles.johnVisual}><SweezyCompanion locale={locale} pose="team" className={styles.john} sizes="(max-width: 650px) 180px, 260px" /></div><div><p className={styles.eyebrow}>{team.mascotRole}</p><h2>{team.mascot}</h2><p>{SWEEZY_COMPANION.description[locale]}</p><Link className={styles.textLink} href={`/${locale}/blog`}>{c.guides} →</Link></div></aside>
+    <section className={kit.section}>
+      <div className={styles.notes}>
+        <div className={kit.card}><p className={kit.kicker}>SWEEZY TEAM</p><h2>{c.team}</h2><p>{c.teamBody}</p><Link className={styles.textLink} href={`/${locale}/editorial`}>{c.editorial} →</Link></div>
+        <aside className={`${kit.card} ${styles.johnCard}`}><div className={styles.johnVisual}><SweezyCompanion locale={locale} pose="team" className={styles.john} sizes="(max-width: 650px) 180px, 260px" /></div><div><p className={kit.kicker}>{team.mascotRole}</p><h2>{team.mascot}</h2><p>{SWEEZY_COMPANION.description[locale]}</p><Link className={styles.textLink} href={`/${locale}/blog`}>{c.guides} →</Link></div></aside>
+      </div>
     </section>
-    <section className={styles.process} aria-labelledby="process-title"><h2 id="process-title">{c.process}</h2><div>{c.steps.map((step,i) => <article key={step.title}><span>0{i+1}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></section>
-    <section className={styles.scope}><div><p className={styles.eyebrow}>SWEEZY / EDITORIAL</p><h2>{c.scope}</h2><p>{c.scopeBody}</p><Link className={styles.textLink} href={`/${locale}/blog`}>{c.guides} →</Link></div><div><h2>{c.corrections}</h2><p>{c.correctionsBody}</p><a className={styles.textLink} href="mailto:support@sweezy.world?subject=Sweezy%20editorial%20correction">{c.write} ↗</a></div></section>
-  </div></main>;
+    <section className={kit.section} aria-labelledby="process-title">
+      <SectionHead title={c.process} id="process-title" />
+      <ul className={`${kit.grid3} ${styles.process}`}>{c.steps.map((step, i) => <li key={step.title}><article className={kit.tile} data-tone={i === 0 ? "dark" : "soft"}><span className={kit.tileTop}><span className={`${kit.tileIndex} ${styles.index}`}>0{i + 1}</span></span><h3 className={kit.tileTitle}>{step.title}</h3><p className={kit.tileText}>{step.body}</p></article></li>)}</ul>
+    </section>
+    <section className={kit.section}>
+      <div className={styles.cards}>
+        <div className={kit.card}><p className={kit.kicker}>SWEEZY / EDITORIAL</p><h2>{c.scope}</h2><p>{c.scopeBody}</p><Link className={styles.textLink} href={`/${locale}/blog`}>{c.guides} →</Link></div>
+        <div className={kit.card}><h2>{c.corrections}</h2><p>{c.correctionsBody}</p><div className={kit.actions}><a className={kit.btnDark} href="mailto:support@sweezy.world?subject=Sweezy%20editorial%20correction">{c.write} ↗</a></div></div>
+      </div>
+    </section>
+  </main>;
 }

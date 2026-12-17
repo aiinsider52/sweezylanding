@@ -1,8 +1,6 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import styles from "./CorporateHero.module.css";
-import { SweezyCompanion } from "./SweezyCompanion";
-import type { Locale } from "../../lib/i18n";
+import { ArrowUpRight, PageHead, kit, type TitleParts } from "./kit/Kit";
 
 type HeroAction = {
   label: string;
@@ -17,21 +15,19 @@ type HeroSignal = {
 };
 
 type CorporateHeroProps = {
-  locale: Locale;
   eyebrow: string;
-  title: ReactNode;
+  /** A string is split by the kit; a tuple keeps the chosen second line on the lime marker. */
+  title: TitleParts;
   description: string;
-  sectionCode: string;
   panelLabel: string;
   signals: HeroSignal[];
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
-  companion?: "planning" | "community" | "blog" | "jobs";
 };
 
 function Action({ action, primary = false }: { action: HeroAction; primary?: boolean }) {
-  const className = primary ? styles.primaryAction : styles.secondaryAction;
-  const content = <>{action.label}<span aria-hidden>↗</span></>;
+  const className = primary ? kit.btnDark : kit.btnSoft;
+  const content = <>{action.label}<ArrowUpRight /></>;
 
   if (action.external) {
     return <a className={className} href={action.href} target="_blank" rel="noreferrer noopener" data-placement={action.placement}>{content}</a>;
@@ -40,67 +36,52 @@ function Action({ action, primary = false }: { action: HeroAction; primary?: boo
   return <Link className={className} href={action.href}>{content}</Link>;
 }
 
+/**
+ * Page opening for the corporate pages (jobs, planning) in the home page's language:
+ * kicker, heavy uppercase title with a lime marker line, sub, pills,
+ * and the three-step signal list as a dark card on the right.
+ */
 export function CorporateHero({
-  locale,
   eyebrow,
   title,
   description,
-  sectionCode,
   panelLabel,
   signals,
   primaryAction,
   secondaryAction,
-  companion,
 }: CorporateHeroProps) {
-  const panelCompanion = companion === "planning"
-    ? "planner"
-    : companion === "blog"
-      ? "article-reader"
-      : companion === "jobs"
-        ? "jobs"
-        : null;
+  const length = typeof title === "string" ? title.length : title[0].length + title[1].length;
 
   return (
-    <header className={`${styles.hero} ${companion ? styles[companion] : ""}`}>
-      <div className={styles.copy}>
-        <div>
-          <div className={styles.kicker}>
-            <span>{eyebrow}</span>
-            <span>{sectionCode}</span>
-          </div>
-          <h1>{title}</h1>
-          <p className={styles.description}>{description}</p>
-        </div>
-
-        {companion === "community" ? <SweezyCompanion locale={locale} pose="home-community" className={styles.welcomeCompanion} priority /> : null}
-        {(primaryAction || secondaryAction) ? (
-          <div className={styles.actions}>
-            {primaryAction ? <Action action={primaryAction} primary /> : null}
-            {secondaryAction ? <Action action={secondaryAction} /> : null}
-          </div>
-        ) : null}
-      </div>
-
-      <aside className={styles.signalPanel} aria-label={panelLabel}>
-        <div className={styles.panelHead}>
-          <span className={styles.statusDot} aria-hidden />
-          <span>{panelLabel}</span>
-          <span>CH</span>
-        </div>
-        <ol className={styles.signalList}>
-          {signals.slice(0, 3).map((signal, index) => (
-            <li key={`${signal.label}-${signal.value}`}>
-              <span className={styles.signalIndex}>{String(index + 1).padStart(2, "0")}</span>
-              <span className={styles.signalText}>
-                <small>{signal.label}</small>
-                <strong>{signal.value}</strong>
-              </span>
-            </li>
-          ))}
-        </ol>
-        {panelCompanion ? <SweezyCompanion locale={locale} pose={panelCompanion} className={styles.panelCompanion} priority /> : null}
-        <p className={styles.panelFoot}>SWEEZY / SWITZERLAND <span aria-hidden>↗</span></p>
-      </aside>
-    </header>
+    <div className={styles.hero} data-long={length > 44 ? "true" : undefined}>
+      <PageHead
+        kicker={eyebrow}
+        title={title}
+        sub={description}
+        actions={(primaryAction || secondaryAction) ? <>
+          {primaryAction ? <Action action={primaryAction} primary /> : null}
+          {secondaryAction ? <Action action={secondaryAction} /> : null}
+        </> : undefined}
+        aside={
+          <aside className={styles.panel} aria-label={panelLabel}>
+            <p className={styles.panelHead}>
+              <span className={styles.statusDot} aria-hidden />
+              <span>{panelLabel}</span>
+            </p>
+            <ol className={styles.signalList}>
+              {signals.slice(0, 3).map((signal, index) => (
+                <li key={`${signal.label}-${signal.value}`}>
+                  <span className={styles.signalIndex}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.signalText}>
+                    <small>{signal.label}</small>
+                    <strong>{signal.value}</strong>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        }
+      />
+    </div>
   );
 }

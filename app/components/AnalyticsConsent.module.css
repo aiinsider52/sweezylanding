@@ -4,7 +4,16 @@
 .panel p { font-size: .84rem; line-height: 1.65; color: var(--theme-body); margin: .7rem 0 1rem; }
 .panel div { display: flex; gap: .65rem; }
 .panel button { flex: 1; padding: .7rem .6rem; border-radius: .6rem; border: 1px solid var(--theme-line); font-size: .8rem; font-weight: 650; background: var(--theme-raised); }
-.panel button:last-child { background: #adff00; color: #172519; border-color: #adff00; }
+.panel button:last-child { background: #c7ff05; color: #172519; border-color: #c7ff05; }
 .panel a { display: inline-block; margin-top: .8rem; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
 .panel button:focus-visible, .settings:focus-visible { outline: 3px solid #78a82e; outline-offset: 3px; }
 @media print { .panel, .settings { display: none; } }
+/* Phones: compact bottom sheet so the hero headline and primary CTA stay visible. */
+@media (max-width: 640px) {
+  .panel { left: .5rem; right: .5rem; bottom: .5rem; width: auto; padding: .95rem 1rem 1rem; border-radius: 1rem; }
+  .panel strong { font-size: .92rem; }
+  .panel p { font-size: .74rem; line-height: 1.5; margin: .35rem 0 .7rem; }
+  .panel button { padding: .62rem .5rem; }
+  .panel a { margin-top: .5rem; font-size: .7rem; }
+  .settings { padding: .35rem .6rem; font-size: .62rem; opacity: .85; }
+}

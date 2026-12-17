@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../../lib/i18n";
 import { useReducedMotionPreference } from "../../components/home/useReducedMotionPreference";
+import { splitTitle } from "../../components/kit/Kit";
 import styles from "./travel.module.css";
 
 const OVERLAP = 0.3;
@@ -34,6 +35,7 @@ export function PlacesCinematicJourney({ locale, title, description, eyebrow, co
   const [introHidden, setIntroHidden] = useState(false);
   const [finalVisible, setFinalVisible] = useState(false);
   const copy = COPY[locale];
+  const [titleLead, titleMark] = splitTitle(title);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -116,7 +118,7 @@ export function PlacesCinematicJourney({ locale, title, description, eyebrow, co
 
         <div className={styles.placesIntro} data-hidden={introHidden ? "true" : "false"}>
           <p className={styles.eyebrow}>{eyebrow}</p>
-          <h1>{title}</h1>
+          <h1>{titleLead}{titleMark ? <>{" "}<br /><span className={styles.placesMark}>{titleMark}</span></> : null}</h1>
           <p>{description}</p>
           <div className={styles.placesCount}><strong>{count}</strong><span>{countLabel}</span></div>
         </div>

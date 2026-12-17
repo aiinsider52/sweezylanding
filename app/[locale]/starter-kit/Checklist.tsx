@@ -24,25 +24,29 @@ export function Checklist({ locale }: { locale: Locale }) {
     try { localStorage.setItem(KEY, JSON.stringify(next)); }
     catch { setStorageAvailable(false); }
   }
-  return <>
-    <div className={styles.toolbar}>
-      <p role="status">{checked.length} / 14 {copy.progress}</p>
-      <button type="button" disabled={!checked.length} onClick={() => save([])}><ArrowCounterClockwise size={18} aria-hidden />{copy.reset}</button>
+  return <div className={styles.days}>
+    <div className={styles.progressCard}>
+      <p role="status"><strong>{checked.length} / 14</strong> {copy.progress}</p>
+      <span className={styles.bar} aria-hidden="true"><i style={{ width: `${(checked.length / 14) * 100}%` }} /></span>
+      <p className={styles.saved}>{storageAvailable ? copy.saved : copy.unavailable}</p>
+      <button type="button" className={styles.reset} disabled={!checked.length} onClick={() => save([])}><ArrowCounterClockwise size={18} aria-hidden />{copy.reset}</button>
     </div>
-    <p className={styles.saved}>{storageAvailable ? copy.saved : copy.unavailable}</p>
-    <div className={styles.days}>
-      {copy.days.map((day, index) => <section className={styles.day} key={index}>
-        <span className={styles.number} aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-        <div><h2>{day.title}</h2>
-          {day.tasks.map((task, item) => {
-            const id = `${index}-${item}`;
-            return <label className={styles.task} key={id}>
-              <input type="checkbox" checked={checked.includes(id)} onChange={() => save(checked.includes(id) ? checked.filter(value => value !== id) : [...checked, id])} />
-              <span>{task}</span>
-            </label>;
-          })}
+    {copy.days.map((day, index) => {
+      const done = day.tasks.filter((_, item) => checked.includes(`${index}-${item}`)).length;
+      return <section className={styles.day} key={index} data-done={done === day.tasks.length || undefined}>
+        <div className={styles.dayHead}>
+          <span className={styles.number} aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+          <span className={styles.dayCount} aria-hidden>{done} / {day.tasks.length}</span>
         </div>
-      </section>)}
-    </div>
-  </>;
+        <h2>{day.title}</h2>
+        {day.tasks.map((task, item) => {
+          const id = `${index}-${item}`;
+          return <label className={styles.task} key={id}>
+            <input type="checkbox" checked={checked.includes(id)} onChange={() => save(checked.includes(id) ? checked.filter(value => value !== id) : [...checked, id])} />
+            <span>{task}</span>
+          </label>;
+        })}
+      </section>;
+    })}
+  </div>;
 }

@@ -1,0 +1,161 @@
+/* App page: home-style head, a full-bleed rail of App Store screens,
+   features as tiles (first one dark), FAQ like the home page, dark closing card. */
+.top {
+  padding-top: 18px;
+}
+
+.hero {
+  padding-top: clamp(18px, 3vw, 40px);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  max-width: 14ch;
+  font-size: clamp(40px, 6vw, 88px);
+}
+
+.lead {
+  max-width: 56ch;
+}
+
+.gallery {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.rail {
+  display: flex;
+  gap: 14px;
+  padding-inline: var(--gutter);
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.shot {
+  flex: 0 0 66vw;
+  max-width: 300px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--theme-raised);
+  scroll-snap-align: start;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+.section {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+}
+
+.feature {
+  min-height: 180px;
+}
+
+.featureTitle {
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+/* FAQ: title left, list right */
+.faq {
+  display: grid;
+  gap: clamp(20px, 5vw, 80px);
+  align-items: start;
+}
+
+.faqList {
+  border-top: 1px solid var(--theme-line);
+}
+
+.qa {
+  border-bottom: 1px solid var(--theme-line);
+}
+
+.qa summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa summary::after {
+  content: "+";
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--theme-raised);
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform .25s;
+}
+
+.qa[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.qa p {
+  max-width: 720px;
+  padding-bottom: 20px;
+  color: var(--theme-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (min-width: 640px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shot {
+    flex-basis: 280px;
+  }
+
+  .feature {
+    min-height: 220px;
+  }
+}
+
+@media (min-width: 900px) {
+  .faq {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

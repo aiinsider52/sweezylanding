@@ -5,48 +5,24 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useId, useState } from "react";
 import { useLocale } from "../../lib/locale-context";
 import { JsonLd } from "../components/seo/JsonLd";
-
-/* ---------- Animations ---------- */
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.1, ease: [0.25, 0.4, 0.25, 1] },
-  }),
-};
+import { kit, DisplayTitle, PageHead } from "../components/kit/Kit";
+import styles from "./support.module.css";
 
 /* ---------- FAQ Accordion Item ---------- */
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
   const answerId = useId();
   return (
-    <motion.div
-      variants={fadeUp}
-      className="rounded-2xl bg-white/[0.03] border border-white/[0.06] overflow-hidden"
-    >
+    <div className={styles.faqItem}>
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={answerId}
-        className="flex w-full items-center justify-between cursor-pointer px-6 py-5 text-[15px] font-medium text-white/90 hover:text-white transition-colors text-left"
+        className={styles.faqButton}
       >
         {question}
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          className={`flex-shrink-0 ml-4 text-white/30 transition-transform duration-300 ${
-            open ? "rotate-45" : ""
-          }`}
-        >
-          <path
-            d="M10 4v12M4 10h12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" data-open={open || undefined}>
+          <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       </button>
       <AnimatePresence initial={false}>
@@ -57,15 +33,13 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="overflow-hidden"
+            className={styles.faqAnswer}
           >
-            <div className="px-6 pb-5 text-white/50 text-[15px] leading-relaxed">
-              {answer}
-            </div>
+            <div>{answer}</div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
@@ -97,165 +71,72 @@ export default function Support() {
   };
 
   return (
-    <main className="min-h-screen bg-dark-900 text-white relative overflow-hidden">
+    <main className={styles.page} lang={locale}>
       <JsonLd data={faqJsonLd} />
-      {/* Background glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-[500px] w-[700px] rounded-full bg-gradient-to-bl from-neon-blue/20 via-neon-purple/10 to-transparent blur-3xl opacity-40"
-      />
+      <Link href={`/${locale}`} className={styles.back}>{t("common.backToHome")}</Link>
 
-      <div className="relative z-10 site-shell site-content">
-        <Link href={`/${locale}`} className="text-sm text-white/45">← {t("common.backToHome")}</Link>
-        {/* Header */}
-        <motion.header
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          className="site-page-header mb-8"
-        >
-          <p className="text-sm font-medium text-neon-purple mb-3 tracking-wide uppercase">
-            {t("supportPage.label")}
-          </p>
-          <h1 className="font-extrabold tracking-tight mb-4 text-white type-page-title">
-            {t("supportPage.title")}
-          </h1>
-          <p className="text-white/40 text-lg">
-            {t("supportPage.subtitle")}
-          </p>
-        </motion.header>
+      <div className={styles.headWrap}>
+        <PageHead kicker={t("supportPage.label")} title={t("supportPage.title")} sub={t("supportPage.subtitle")} />
+      </div>
 
-        {/* Contact Cards */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-          className="mb-10"
-        >
-          <div className="grid sm:grid-cols-2 gap-6">
-            {/* Email */}
-            <motion.div
-              variants={fadeUp}
-              className="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-8 backdrop-blur-sm hover:bg-white/[0.06] transition-colors duration-300"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 border border-white/[0.06] mb-5">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-neon-purple"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold mb-2">
-                {t("supportPage.emailTitle")}
-              </h3>
-              <p className="text-white/40 text-sm mb-4">
-                {t("supportPage.emailDesc")}
-              </p>
-              <a
-                href="mailto:support@sweezy.world"
-                className="inline-flex items-center gap-2 text-neon-purple hover:text-neon-blue transition-colors font-medium text-[15px]"
-              >
-                support@sweezy.world
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M6 12l4-4-4-4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
-            </motion.div>
+      {/* Contact cards */}
+      <section className={styles.contacts}>
+        <div className={styles.contact} data-tone="dark">
+          <span className={styles.contactIcon} aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <h3>{t("supportPage.emailTitle")}</h3>
+          <p>{t("supportPage.emailDesc")}</p>
+          <a href="mailto:support@sweezy.world" className={styles.mail}>
+            support@sweezy.world
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
 
-            {/* Response Time */}
-            <motion.div
-              variants={fadeUp}
-              className="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-8 backdrop-blur-sm hover:bg-white/[0.06] transition-colors duration-300"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-cyan/20 border border-white/[0.06] mb-5">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-neon-blue"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold mb-2">
-                {t("supportPage.responseTitle")}
-              </h3>
-              <p className="text-white/40 text-sm mb-4">
-                {t("supportPage.responseDesc")}
-              </p>
-              <span className="text-white/60 text-[15px] font-medium">
-                {t("supportPage.responseHours")}
-              </span>
-            </motion.div>
+        <div className={styles.contact}>
+          <span className={styles.contactIcon} aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </span>
+          <h3>{t("supportPage.responseTitle")}</h3>
+          <p>{t("supportPage.responseDesc")}</p>
+          <span className={styles.hours}>{t("supportPage.responseHours")}</span>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className={styles.section}>
+        <div className={kit.faq}>
+          <div className={styles.faqHead}>
+            <DisplayTitle title={t("supportPage.faqTitle")} />
           </div>
-        </motion.section>
-
-        {/* FAQ */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
-        >
-          <motion.h2
-            variants={fadeUp}
-            className="text-2xl sm:text-3xl font-bold tracking-tight mb-10"
-          >
-            {t("supportPage.faqTitle")}
-          </motion.h2>
-
-          <div className="site-faq-grid">
+          <div className={styles.faqList}>
             {faqs.map((faq, i) => (
               <FaqItem key={i} question={faq.q} answer={faq.a} />
             ))}
           </div>
-        </motion.section>
+        </div>
+      </section>
 
-        {/* Still need help? */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="mt-10"
-        >
-          <div className="site-help-panel">
-            <h3 className="font-semibold mb-3 type-card-title">
-              {t("supportPage.stillNeedHelp")}
-            </h3>
-            <p className="text-white/40 text-[15px] mb-6">
-              {t("supportPage.stillNeedHelpDesc")}
-            </p>
-            <a
-              href="mailto:support@sweezy.world"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-[#142015] font-semibold text-sm transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-white/10"
-            >
-              {t("supportPage.contactSupport")}
-            </a>
+      {/* Still need help? */}
+      <section className={styles.section}>
+        <div className={styles.help}>
+          <div>
+            <h3>{t("supportPage.stillNeedHelp")}</h3>
+            <p>{t("supportPage.stillNeedHelpDesc")}</p>
           </div>
-        </motion.section>
-      </div>
+          <a href="mailto:support@sweezy.world" className={kit.btnDark}>
+            {t("supportPage.contactSupport")}
+          </a>
+        </div>
+      </section>
     </main>
   );
 }

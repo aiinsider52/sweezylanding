@@ -10,13 +10,12 @@ import { ENTITY_IDS } from "../../../lib/entities";
 import { FACEBOOK_COMMUNITY_URL, TELEGRAM_URL } from "../../../lib/links";
 import { DEFAULT_OG_IMAGE } from "../../../lib/social";
 import { COUNTRIES, countryData, countryPath, topicHref } from "../../../data/dach";
-import { SWEEZY_COMPANION } from "../../../data/companion";
 import { downloadCoverAlt, DOWNLOADS, type DownloadId } from "../../../data/downloads";
 import { Breadcrumb } from "../../components/Breadcrumb";
-import { SweezyCompanion } from "../../components/SweezyCompanion";
 import { CommunityStarter } from "../../components/CommunityStarter";
 import { DownloadLink } from "../../components/DownloadLink";
 import { JsonLd } from "../../components/seo/JsonLd";
+import { ArrowUpRight, Chevron, DisplayTitle, kit, SectionHead } from "../../components/kit/Kit";
 import styles from "./community.module.css";
 
 const COPY = {
@@ -175,60 +174,66 @@ export default function CommunityPage({ params }: { params: { locale: string } }
 
   return <main lang={locale} className={styles.page}>
     <JsonLd data={schema} />
-    <div className={styles.shell}>
+    <div className={kit.page}>
       <Breadcrumb items={[{ name: copy.home, url: `/${locale}` }, { name: copy.name, url }]} />
-      <header className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}><span className={styles.marker} aria-hidden="true" />{copy.eyebrow}</p>
-          <h1>{copy.title}<span>{copy.titleEnd}</span></h1>
-          <p className={styles.intro}>{copy.intro}</p>
-          <div className={styles.heroActions}>
-            {PLATFORMS.map(platform => <a key={platform.key} className={platform.key === "telegram" ? styles.primaryAction : styles.secondaryAction} href={platform.href} target="_blank" rel="noreferrer noopener" data-placement="community-hero">
-              <PlatformIcon platform={platform.key} /><span>{copy[platform.key]}</span><span aria-hidden="true">↗</span>
+      <div className={styles.top}>
+        <header className={styles.head}>
+          <p className={kit.kicker}>{copy.eyebrow}</p>
+          <DisplayTitle as="h1" size="page" title={[copy.title, copy.titleEnd]} />
+          <p className={kit.sub}>{copy.intro}</p>
+          <div className={kit.actions}>
+            {PLATFORMS.map(platform => <a key={platform.key} className={platform.key === "telegram" ? kit.btnDark : kit.btnSoft} href={platform.href} target="_blank" rel="noreferrer noopener" data-placement="community-hero">
+              <span className={styles.btnIcon}><PlatformIcon platform={platform.key} /></span><span>{copy[platform.key]}</span><ArrowUpRight />
             </a>)}
           </div>
           <p className={styles.heroNote}>{copy.heroNote}</p>
+        </header>
+        <div className={styles.jump}>
+          <span className={kit.badge}>{copy.scopeBadge}</span>
+          <p className={styles.jumpTitle}>{copy.poster}</p>
+          <nav className={styles.jumpNav} aria-label={copy.navLabel}>{["community-platforms", "community-starter", "community-resources"].map((id, index) => <a key={id} href={`#${id}`} className={kit.row}>
+            <span className={kit.rowIcon} aria-hidden="true">0{index + 1}</span><span className={kit.rowText}><strong>{copy.jumpLinks[index]}</strong></span><Chevron className={styles.down} />
+          </a>)}</nav>
         </div>
-        <div className={styles.poster}>
-          <div className={styles.posterTop}><span>SWEEZY / TOGETHER</span><span>{copy.scopeBadge}</span></div>
-          <div className={styles.heroArt}><div className={styles.posterOrbit} aria-hidden="true" /><SweezyCompanion locale={locale} pose="community" className={styles.companion} priority sizes="(max-width: 620px) 90vw, (max-width: 950px) 42vw, 480px" /><span className={styles.greeting}>{copy.greeting}</span></div>
-          <div className={styles.posterFoot}><p className={styles.posterTitle}>{copy.poster}</p><p className={styles.posterCaption}><strong>{SWEEZY_COMPANION.name[locale]}</strong><span>{copy.john}</span></p></div>
-        </div>
-      </header>
-      <nav className={styles.jumpNav} aria-label={copy.navLabel}>{["community-platforms", "community-starter", "community-resources"].map((id, index) => <a key={id} href={`#${id}`}><span>0{index + 1}</span>{copy.jumpLinks[index]}<span aria-hidden="true">↓</span></a>)}</nav>
-      <section className={styles.section} id="community-platforms" aria-labelledby="platforms-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>{copy.platformsEyebrow}</p><h2 id="platforms-title">{copy.platformsTitle}</h2></div><p>{copy.platformsBody}</p></div>
+      </div>
+      <section className={kit.section} id="community-platforms" aria-labelledby="platforms-title">
+        <SectionHead kicker={copy.platformsEyebrow} title={copy.platformsTitle} id="platforms-title" sub={copy.platformsBody} />
         <div className={styles.platforms}>
           {PLATFORMS.map((platform, index) => {
             const item = copy.platforms[platform.key];
-            return <article key={platform.key} className={`${styles.platform} ${styles[platform.key]}`}>
+            return <article key={platform.key} className={styles.platform} data-tone={platform.key === "telegram" ? "dark" : "soft"}>
               <div className={styles.platformTop}><span className={styles.platformIcon}><PlatformIcon platform={platform.key} /></span><span>{platform.name}</span><small>0{index + 1} / 02</small></div>
               <p className={styles.platformTag}>{item.tag}</p><h3>{item.title}</h3><p className={styles.platformBody}>{item.body}</p>
-              <ul className={styles.features}>{item.features.map(feature => <li key={feature}><span aria-hidden="true">↗</span>{feature}</li>)}</ul>
-              <a href={platform.href} data-placement="community-platforms" target="_blank" rel="noreferrer noopener" className={styles.platformAction}><span>{item.cta}</span><span aria-hidden="true">↗</span></a>
+              <ul className={styles.features}>{item.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+              <a href={platform.href} data-placement="community-platforms" target="_blank" rel="noreferrer noopener" className={styles.platformAction}><span>{item.cta}</span><ArrowUpRight /></a>
             </article>;
           })}
         </div>
       </section>
       <div id="community-starter" className={styles.anchor}><CommunityStarter key={locale} locale={locale} /></div>
-      <section className={styles.section} id="community-resources" aria-labelledby="topics-title">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>{copy.topicsEyebrow}</p><h2 id="topics-title">{copy.topicsTitle}</h2></div><p>{copy.topicsBody}</p></div>
-        <div className={styles.topics}>{copy.topics.map((topic, index) => <Link href={topicLinks[index]} className={styles.topic} key={topic.title}>
-          <span className={styles.topicIndex}>0{index + 1}<span aria-hidden="true">↗</span></span><h3>{topic.title}</h3><p>{topic.body}</p><span className={styles.topicAction}>{topic.action}</span>
+      <section className={kit.section} id="community-resources" aria-labelledby="topics-title">
+        <SectionHead kicker={copy.topicsEyebrow} title={copy.topicsTitle} id="topics-title" sub={copy.topicsBody} />
+        <div className={styles.topics}>{copy.topics.map((topic, index) => <Link href={topicLinks[index]} className={kit.tile} data-tone="soft" key={topic.title}>
+          <span className={kit.tileTop}><span className={kit.tileIndex}>0{index + 1}</span><span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span></span>
+          <h3 className={kit.tileTitle}>{topic.title}</h3><p className={kit.tileText}>{topic.body}</p><span className={styles.topicAction}>{topic.action}</span>
         </Link>)}</div>
-        <div className={styles.downloadShelf}>
-          <div className={styles.downloadHeading}><div><p className={styles.eyebrow}>{copy.pdfFree}</p><h3>{copy.pdfTitle}</h3><p>{copy.pdfBody}</p></div><Link href={`/${locale}/resources`}>{copy.pdfCta} <span aria-hidden="true">↗</span></Link></div>
-          <div className={styles.downloadGrid}>{COMMUNITY_DOWNLOADS.map(asset => <article key={asset} className={styles.downloadCard}><Image src={`/downloads/sweezy-${asset}-cover-${locale}.webp`} alt={downloadCoverAlt(asset, locale)} width={714} height={1010} sizes="64px" /><div><h4>{DOWNLOADS[asset].title[locale]}</h4><p>{DOWNLOADS[asset].description[locale]}</p><DownloadLink asset={asset} locale={locale} placement="community-resources">{copy.download} <span aria-hidden="true">↓</span></DownloadLink></div></article>)}</div>
+        <div className={styles.downloads}>
+          <div className={styles.downloadHeading}><div><p className={kit.kicker}>{copy.pdfFree}</p><h3>{copy.pdfTitle}</h3><p>{copy.pdfBody}</p></div><Link href={`/${locale}/resources`} className={kit.more}>{copy.pdfCta} <ArrowUpRight /></Link></div>
+          <div className={styles.downloadGrid}>{COMMUNITY_DOWNLOADS.map(asset => <article key={asset} className={styles.downloadCard}><Image src={`/downloads/sweezy-${asset}-cover-${locale}.webp`} alt={downloadCoverAlt(asset, locale)} width={714} height={1010} sizes="72px" /><div><h4>{DOWNLOADS[asset].title[locale]}</h4><p>{DOWNLOADS[asset].description[locale]}</p><DownloadLink asset={asset} locale={locale} placement="community-resources" className={styles.downloadLink}>{copy.download} <span aria-hidden="true">↓</span></DownloadLink></div></article>)}</div>
         </div>
       </section>
-      <section className={styles.scope} aria-labelledby="scope-title">
-        <div><p className={styles.eyebrow}>{copy.scopeEyebrow}</p><h2 id="scope-title">{copy.scopeTitle}</h2><p className={styles.scopeBody}>{copy.scopeBody}</p></div>
-        <nav className={styles.countries} aria-label={copy.countriesLabel}>{COUNTRIES.map(country => <Link key={country} href={countryPath(locale, country)}><span>{countryData[country].code}</span><strong>{countryData[country].name[locale]}</strong><span aria-hidden="true">↗</span></Link>)}</nav>
+      <section className={`${kit.section} ${styles.scope}`} aria-labelledby="scope-title">
+        <div><p className={kit.kicker}>{copy.scopeEyebrow}</p><DisplayTitle id="scope-title" title={copy.scopeTitle} /><p className={styles.scopeBody}>{copy.scopeBody}</p></div>
+        <nav className={kit.rows} aria-label={copy.countriesLabel}>{COUNTRIES.map(country => <Link key={country} href={countryPath(locale, country)} className={kit.row}><span className={kit.rowIcon}>{countryData[country].code}</span><span className={kit.rowText}><strong>{countryData[country].name[locale]}</strong></span><Chevron /></Link>)}</nav>
       </section>
-      <div className={styles.detailsGrid}>
-        <section className={styles.principles} aria-labelledby="principles-title"><p className={styles.eyebrow}>{copy.rulesEyebrow}</p><h2 id="principles-title">{copy.rulesTitle}</h2><ol>{copy.rules.map(([title, body], index) => <li key={title}><span className={styles.ruleIndex}>0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></section>
-        <section className={styles.faq} id="faq" aria-labelledby="faq-title"><p className={styles.eyebrow}>FAQ / SWEEZY</p><h2 id="faq-title">{copy.faqTitle}</h2><div>{copy.faq.map((item, index) => <details key={item.q} id={`question-${index + 1}`}><summary>{item.q}<span aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}</div></section>
-      </div>
+      <section className={kit.section} aria-labelledby="principles-title">
+        <SectionHead kicker={copy.rulesEyebrow} title={copy.rulesTitle} id="principles-title" />
+        <ol className={styles.rules}>{copy.rules.map(([title, body], index) => <li key={title} className={kit.tile} data-tone={index === 0 ? "dark" : "soft"}><span className={kit.tileTop}><span className={kit.tileIndex}>0{index + 1}</span></span><h3 className={kit.tileTitle}>{title}</h3><p className={kit.tileText}>{body}</p></li>)}</ol>
+      </section>
+      <section className={`${kit.section} ${kit.faq}`} id="faq" aria-labelledby="faq-title">
+        <div><p className={kit.kicker}>FAQ / SWEEZY</p><DisplayTitle id="faq-title" title={copy.faqTitle} /></div>
+        <div className={kit.faqList}>{copy.faq.map((item, index) => <details key={item.q} id={`question-${index + 1}`} className={styles.question}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
+      </section>
     </div>
   </main>;
 }
