@@ -4,14 +4,16 @@ Brief: `~/Desktop/SWEEEZY/site-brief.md`. Built on `night-audit-2026-11-24` (Str
 
 The owner asked to extend the existing sweezy.world rather than replace it, then to restyle the whole site in the light direction: calmer, smaller, cleaner. Routes and the home hero video stay. The new content parts are Ukrainian-only and live under `/uk`.
 
-## Light restyle
+## Light restyle in the app's design
 
-- Light is the default theme (`lib/theme.ts`, `app/layout.tsx`); dark stays behind the header toggle. Palette in `app/theme.css`: background `#f6f6f3`, white surfaces, text `#111311`, hairlines, one lime `#c7ff05` (`--theme-lime`), soft lime `#f2fbd4`. Every hard-coded `#adff00` / `#b6ff00` now uses `#c7ff05`.
-- Type scale is smaller (`app/design-system.css`): page title up to 44 px, section titles up to 28–34 px, cards 20 px; panel radius 14 px, near-flat shadows.
-- Header (`SiteHeader.module.css`): one slim fixed bar, 64 px (58 px on phones), translucent with blur. Pages below it get a 64 px top offset from `theme.css`.
-- Footer (`SiteFooter.tsx`): short invite row, companion, three link columns, legal row; the giant wordmark, orbit and passport are gone.
-- Home (`LandingPage.tsx` + new `home.module.css`): hero video, then countries, UA blocks, app screens, numbers, topics, places + PDF kit, three steps, App Store reviews, community, services, partners, FAQ. Five unused home components were removed and `landing.module.css` was cut to the hero rules.
-- Other pages lose their black slabs: legal header, starter kit, jobs, planning (`CorporateHero`) now use soft-lime or raised light panels.
+The site follows the Sweezy 2.5 app kit (`DesignSystem/Components/EditorialKit.swift`, `JourneyGlass.swift`): white page, blue kicker `#1F5EFF`, heavy uppercase marketing titles with a lime `#C7FF05` marker line, hairline rows with a soft square icon and a chevron, black and lime pill buttons.
+
+- Light is the default theme (`lib/theme.ts`, `app/layout.tsx`); dark stays behind the header toggle. Tokens in `app/theme.css` use the app's colours: page `#fff`, soft surface `#f5f5f1`, hairline `#eaeae5`, text `#111110`, secondary `#6e6e68`, `--theme-kicker`. Every hard-coded lime uses `#c7ff05`.
+- Header: logo, five links like the app's tab bar (UA: Гайди, Інструменти, Події, Блог, Магазин), language, lime "Завантажити". No dropdowns; the phone menu has the same five rows and a few chips for the rest.
+- Home (`LandingPage.tsx`, `home.module.css`): hero video, App Store screens strip (`public/site/screens`, arrows on desktop), three countries, on `/uk` guides and tools as rows, FAQ, closing card with the real app home screen (`app-home.webp`). Numbers, topics, places, steps, reviews, community, services and partner blocks were removed from the home page; those pages stay reachable from the menu and footer.
+- Footer: brand, App Store button, socials, three short link columns, legal line.
+- `/uk` section pages use 900-weight sentence-case titles and blue kickers, like in-app screen titles.
+- Other pages keep their layouts on the new tokens; legal, starter kit, jobs and planning lost their black slabs.
 
 ## What changed in content
 

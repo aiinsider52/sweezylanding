@@ -121,3 +121,8 @@ html.dark .ua {
     display: none !important;
   }
 }
+
+/* App 2.5 type: in-app screen titles are heavy sentence case, kickers are blue. */
+.ua .display { font-weight: 900; letter-spacing: -0.025em; }
+.ua .kicker { font-size: 11px; letter-spacing: 0.08em; color: var(--theme-kicker); }
+.ua .mark, .ua-mark { border-radius: 6px; color: #060806; }

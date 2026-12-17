@@ -26,7 +26,7 @@ export function LandingFaq({ items }: { items: LandingCopy["faq"]["items"] }) {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
               >
                 <span>{item.question}</span>
-                {isOpen ? <Minus size={22} weight="bold" aria-hidden /> : <Plus size={22} weight="bold" aria-hidden />}
+                {isOpen ? <Minus size={14} weight="bold" aria-hidden /> : <Plus size={14} weight="bold" aria-hidden />}
               </button>
             </h3>
             <div

@@ -520,3 +520,34 @@
 .cinematicMeta{top:86px}.cinematicRoute{top:110px}
 @media(max-width:760px){.cinematicMeta{top:76px}.cinematicRoute{top:100px}}
 @media(prefers-reduced-motion:reduce){.cinematicJourney{height:100svh}}
+
+/* App-style hero type: heavy uppercase with a lime marker line. */
+.cinematicMeta, .cinematicRoute { display: none; }
+.cinematicIntro h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.cinematicIntro h1 span {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 0 .14em;
+  border-radius: 8px;
+  font-size: 1em;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+.cinematicIntroBody { margin-top: 22px; font-size: clamp(16px, 1.25vw, 19px); }
+.cinematicArrival h2 {
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.heroActions .primaryButton, .cinematicSecondaryButton { min-height: 48px; }
+@media (max-width: 760px) {
+  .cinematicIntro h1 { font-size: clamp(32px, 9vw, 42px); }
+}
