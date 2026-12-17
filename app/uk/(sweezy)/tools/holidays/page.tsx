@@ -37,7 +37,7 @@ export default function HolidaysPage() {
 
       <PageHero
         kicker="Інструменти · 51 регіон"
-        title={<>Свята <span className="mark">твого регіону</span></>}
+        title={["Свята", "твого регіону"]}
         lead={`Офіційні вихідні на ${year} і ${year + 1} рік. У Швейцарії більшість свят встановлює кантон, у Німеччині та Австрії — країна й федеральна земля. Оберіть свій регіон.`}
       >
         <nav className={styles.countryNav} aria-label="Країни">
@@ -54,7 +54,7 @@ export default function HolidaysPage() {
         );
         return (
           <section key={country.code} id={country.slug} className={styles.countrySection} aria-labelledby={`h-${country.slug}`}>
-            <SectionHead title={<span id={`h-${country.slug}`}>{country.name} · {regions.length} {country.regionsWord}</span>} />
+            <SectionHead id={`h-${country.slug}`} title={[country.name, `${regions.length} ${country.regionsWord}`]} />
             <ul role="list" className={styles.regions}>
               {regions.map((region) => (
                 <li key={region.code}>
@@ -86,7 +86,7 @@ export default function HolidaysPage() {
       })}
 
       <section className={tools.section} aria-labelledby="sources">
-        <SectionHead title={<span id="sources">Джерела</span>} />
+        <SectionHead id="sources" title="Джерела" />
         <div className={tools.sources}>
           <p className={styles.footnote}>
             Перелік зведено з офіційних джерел станом на 17.12.2026. В окремих громадах можуть діяти додаткові місцеві свята, а роботодавець або колективна угода можуть давати більше вихідних.

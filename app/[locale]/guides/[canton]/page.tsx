@@ -12,6 +12,7 @@ import { APP_STORE_URL } from "../../../../lib/links";
 import Link from "next/link";
 import { getCantonImage, getCantonImageAlt } from "../../../../lib/editorial";
 import styles from "../../editorial.module.css";
+import { DisplayTitle, kit } from "../../../components/kit/Kit";
 import { SEO_CLUSTERS } from "../../../../data/seo-clusters";
 import { travelDestinations } from "../../../../data/travel-destinations";
 import { StarterKitBanner } from "../../../components/StarterKitBanner";
@@ -571,75 +572,93 @@ export default function CantonGuidePage({
 
   /* ── Shared header ───────────────────────────────────────────────────────── */
   const header = (
-    <header className={styles.guideHero}>
-      <div className={styles.guideHeroCopy}>
-        <div>
-          <p className={styles.eyebrow}>Sweezy canton route · CH</p>
-          <h1>{rich ? rich.h1 : officeCopy?.heroTitle ?? copy.title(name).replace(" | Sweezy", "")}</h1>
-          <p>{rich ? rich.intro : officeCopy?.heroIntro ?? (officeCopy?.heroTitle ? officeCopy.metaDescription : copy.description(name, canton.capital))}</p>
-        </div>
-        <div className={styles.guideStats}>
+    <header className={styles.head} data-photo={cantonImage ? "true" : undefined}>
+      <div className={styles.headCopy}>
+        <p className={kit.kicker}>Sweezy canton route · CH</p>
+        <DisplayTitle
+          as="h1"
+          size="page"
+          className={styles.headTitle}
+          title={rich ? rich.h1 : officeCopy?.heroTitle ?? copy.title(name).replace(" | Sweezy", "")}
+        />
+        <p className={kit.sub}>{rich ? rich.intro : officeCopy?.heroIntro ?? (officeCopy?.heroTitle ? officeCopy.metaDescription : copy.description(name, canton.capital))}</p>
+        <dl className={styles.stats}>
           <div>
-          <p className="text-white/35">{copy.capital}</p>
-          <p className="mt-1 text-base font-medium text-white">{canton.capital}</p>
+            <dt>{copy.capital}</dt>
+            <dd>{canton.capital}</dd>
           </div>
           <div>
-          <p className="text-white/35">{copy.population}</p>
-          <p className="mt-1 text-base font-medium text-white">
-            {formatPopulation(locale, canton.population)}
-          </p>
+            <dt>{copy.population}</dt>
+            <dd>{formatPopulation(locale, canton.population)}</dd>
           </div>
           <div>
-          <p className="text-white/35">{copy.languageRegion}</p>
-          <p className="mt-1 text-base font-medium text-white">
-            {getLanguageRegion(locale, canton)}
-          </p>
+            <dt>{copy.languageRegion}</dt>
+            <dd>{getLanguageRegion(locale, canton)}</dd>
           </div>
-        </div>
+        </dl>
       </div>
-      <div className={styles.guideMedia}>
-        {cantonImage ? (
-          <Image src={cantonImage} alt={getCantonImageAlt(locale, name)} fill priority sizes="(max-width: 800px) 100vw, 40vw" />
-        ) : null}
-      </div>
+      {cantonImage ? (
+        <div className={styles.headPhoto}>
+          <Image src={cantonImage} alt={getCantonImageAlt(locale, name)} fill priority sizes="(max-width: 900px) 100vw, 46vw" />
+        </div>
+      ) : null}
     </header>
+  );
+
+  const appCard = (
+    <section className={styles.appCard}>
+      <div>
+        <h2>Sweezy</h2>
+        <p>{copy.ctaLead(name)}</p>
+      </div>
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noreferrer noopener"
+        className={kit.btnLime}
+      >
+        {copy.download}
+      </a>
+    </section>
   );
 
   /* ── Rich body ───────────────────────────────────────────────────────────── */
   const richBody = rich && richData ? (
-    <div className="space-y-10">
+    <div className={styles.guide}>
       {rich.arrivalPlan && (
-        <nav aria-label={rich.arrivalPlan.title} className="pt-8">
-          <h2 className="font-semibold type-section-title">{rich.arrivalPlan.title}</h2>
-          <ol className="mt-4 list-decimal space-y-4 pl-6">
+        <nav aria-label={rich.arrivalPlan.title}>
+          <h2>{rich.arrivalPlan.title}</h2>
+          <ol className={styles.steps}>
             {rich.arrivalPlan.steps.map((step) => (
               <li key={step.href}>
-                <a href={step.href} className="font-semibold underline underline-offset-4">{step.title}</a>
-                <p className="mt-1 text-sm leading-7 text-white/70">{step.text}</p>
+                <div>
+                  <a href={step.href}>{step.title}</a>
+                  <p>{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </nav>
       )}
       {/* Registration */}
-      <section id="registration" className="scroll-mt-24">
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionRegistration}</h2>
-        <p className="mt-4 leading-8 text-white/70">{rich.registrationLead}</p>
-        <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 text-sm text-white/70">
-          <p className="font-medium text-white/90">{rich.registrationOfficeName}</p>
-          <p className="mt-1">{rich.registrationOfficeAddress}</p>
+      <section id="registration">
+        <h2>{rich.sectionRegistration}</h2>
+        <p className={styles.text}>{rich.registrationLead}</p>
+        <div className={styles.card}>
+          <p className={styles.cardTitle}>{rich.registrationOfficeName}</p>
+          <p>{rich.registrationOfficeAddress}</p>
           <a
             href={rich.registrationOfficeWebsite.startsWith("http") ? rich.registrationOfficeWebsite : `https://${rich.registrationOfficeWebsite}`}
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-1 inline-flex break-all text-accent-green/80 underline underline-offset-4"
+            className={styles.inline}
           >
             {rich.registrationOfficeWebsite}
           </a>
         </div>
-        <p className="mt-4 text-sm font-medium text-white/60">{rich.deadline}</p>
-        <p className="mt-3 text-sm font-medium text-white/80">{rich.requiredDocs}</p>
-        <ol className="mt-2 list-decimal space-y-1.5 pl-6 text-white/70 text-sm">
+        <p className={styles.small}>{rich.deadline}</p>
+        <p className={styles.text}><strong>{rich.requiredDocs}</strong></p>
+        <ol className={styles.list}>
           {rich.registrationDocs.map((doc) => (
             <li key={doc}>{doc}</li>
           ))}
@@ -647,17 +666,17 @@ export default function CantonGuidePage({
       </section>
 
       {/* Permit */}
-      <section id="permit" className="scroll-mt-24">
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionPermit}</h2>
-        <p className="mt-4 leading-8 text-white/70">{rich.permitLead}</p>
+      <section id="permit">
+        <h2>{rich.sectionPermit}</h2>
+        <p className={styles.text}>{rich.permitLead}</p>
         {rich.permitStatusSNote && (
-          <div className="mt-4 rounded-xl border border-accent-green/20 bg-accent-green/[0.04] p-4 text-sm text-white/70">
-            <span className="mr-2 font-semibold text-accent-green">Status S:</span>
+          <div className={styles.card}>
+            <span className={styles.tag}>Status S:</span>
             {rich.permitStatusSNote}{" "}
             {locale === "uk" && (
               <Link
                 href="/uk/blog/status-s-shveytcariya-povnyy-gid"
-                className="text-accent-green underline-offset-2 hover:underline"
+                className={styles.inline}
               >
                 Повний гід по статусу S →
               </Link>
@@ -667,73 +686,65 @@ export default function CantonGuidePage({
       </section>
 
       {/* Health insurance */}
-      <section id="health-insurance" className="scroll-mt-24">
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionHealth}</h2>
-        <p className="mt-3 text-sm text-white/50">{rich.avgPremium}</p>
-        <p className="text-2xl font-bold text-accent-green">{rich.healthPremium}</p>
-        <p className="mt-4 leading-8 text-white/70">{rich.healthSubsidyInfo}</p>
-        <p className="mt-3 leading-7 text-white/60 text-sm">{rich.healthHospitalNote}</p>
+      <section id="health-insurance">
+        <h2>{rich.sectionHealth}</h2>
+        <p className={styles.small}>{rich.avgPremium}</p>
+        <p className={styles.figure}>{rich.healthPremium}</p>
+        <p className={styles.text}>{rich.healthSubsidyInfo}</p>
+        <p className={styles.small}>{rich.healthHospitalNote}</p>
       </section>
 
       {/* Language courses */}
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionCourses}</h2>
-        <ul className="mt-4 space-y-3">
+        <h2>{rich.sectionCourses}</h2>
+        <ul className={styles.cards}>
           {rich.courses.map((course) => (
-            <li
-              key={course.name}
-              className="rounded-xl border border-white/10 bg-white/[0.02] p-4"
-            >
-              <p className="font-medium text-white/90">{course.name}</p>
-              <p className="mt-1 text-sm text-white/60">{course.description}</p>
+            <li key={course.name}>
+              <p>{course.name}</p>
+              <p>{course.description}</p>
             </li>
           ))}
         </ul>
       </section>
 
       {/* Housing */}
-      <section id="housing" className="scroll-mt-24">
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionHousing}</h2>
-        <p className="mt-3 text-sm text-white/50">{rich.avgRent}</p>
-        <p className="text-xl font-bold text-white">{rich.housingAvgRent}</p>
-        <p className="mt-4 leading-7 text-white/70">{rich.housingAidInfo}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+      <section id="housing">
+        <h2>{rich.sectionHousing}</h2>
+        <p className={styles.small}>{rich.avgRent}</p>
+        <p className={styles.figure}>{rich.housingAvgRent}</p>
+        <p className={styles.text}>{rich.housingAidInfo}</p>
+        <div className={styles.chips}>
           {rich.housingPortals.map((portal) => (
-            <span
-              key={portal}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/60"
-            >
-              {portal}
-            </span>
+            <span key={portal}>{portal}</span>
           ))}
         </div>
       </section>
 
       {/* Contacts table */}
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionContacts}</h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+        <h2>{rich.sectionContacts}</h2>
+        <div className={styles.table}>
+          <table>
             <thead>
-              <tr className="border-b border-white/10 text-left text-white/40">
-                <th className="pb-2 pr-4 font-medium">{rich.colOffice}</th>
-                <th className="pb-2 pr-4 font-medium">{rich.colAddress}</th>
-                <th className="pb-2 pr-4 font-medium">{rich.colPhone}</th>
-                <th className="pb-2 font-medium">{rich.colWebsite}</th>
+              <tr>
+                <th>{rich.colOffice}</th>
+                <th>{rich.colAddress}</th>
+                <th>{rich.colPhone}</th>
+                <th>{rich.colWebsite}</th>
               </tr>
             </thead>
             <tbody>
               {richData.contacts.map((c) => (
-                <tr key={c.office} className="border-b border-white/[0.05] align-top">
-                  <td className="py-3 pr-4 font-medium text-white/85">{c.office}</td>
-                  <td className="py-3 pr-4 text-white/60">{c.address}</td>
-                  <td className="py-3 pr-4 text-white/60 whitespace-nowrap">{c.phone}</td>
-                  <td className="py-3 text-accent-green/80 text-xs break-all">
+                <tr key={c.office}>
+                  <td>{c.office}</td>
+                  <td>{c.address}</td>
+                  <td>{c.phone}</td>
+                  <td>
                     <a
                       href={c.website.startsWith("http") ? c.website : `https://${c.website}`}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="underline underline-offset-4"
+                      className={styles.inline}
                     >
                       {c.website}
                     </a>
@@ -747,18 +758,15 @@ export default function CantonGuidePage({
 
       {/* Blog cross-links */}
       {rich.blogLinks.length > 0 && (
-        <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-          <h2 className="text-lg font-semibold">
+        <section className={styles.linksCard}>
+          <h2>
             {locale === "uk" ? "Читайте також" : "Further reading"}
           </h2>
-          <ul className="mt-3 space-y-2">
+          <ul>
             {rich.blogLinks.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-accent-green text-sm transition-colors hover:text-accent-emerald"
-                >
-                  {link.label} →
+                <Link href={link.href}>
+                  {link.label} <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
@@ -768,15 +776,12 @@ export default function CantonGuidePage({
 
       {/* FAQ */}
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionFaq}</h2>
-        <div className="mt-4 space-y-4">
+        <h2>{rich.sectionFaq}</h2>
+        <div className={styles.faq}>
           {rich.faq.map((item) => (
-            <div
-              key={item.q}
-              className="rounded-xl border border-white/10 bg-white/[0.02] p-5"
-            >
-              <p className="font-medium text-white/90">{item.q}</p>
-              <p className="mt-2 text-sm leading-7 text-white/60">{item.a}</p>
+            <div key={item.q}>
+              <p>{item.q}</p>
+              <p>{item.a}</p>
             </div>
           ))}
         </div>
@@ -784,9 +789,9 @@ export default function CantonGuidePage({
 
       {/* Other priority cantons */}
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{rich.sectionOtherCantons}</h2>
-        <p className="mt-2 text-sm text-white/55">{rich.sectionOtherCantonsDesc}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <h2>{rich.sectionOtherCantons}</h2>
+        <p className={styles.small}>{rich.sectionOtherCantonsDesc}</p>
+        <div className={styles.chips}>
           {PRIORITY_CANTON_SLUGS.filter((s) => s !== canton.slug).map((slug) => {
             const label =
               PRIORITY_CANTON_NAMES[slug][locale === "uk" ? "uk" : "en"];
@@ -794,7 +799,6 @@ export default function CantonGuidePage({
               <Link
                 key={slug}
                 href={`/${locale}/guides/${slug}`}
-                className="rounded-full border border-accent-green/20 bg-accent-green/[0.04] px-4 py-1.5 text-sm text-accent-green transition-colors hover:bg-accent-green/[0.08]"
               >
                 {label}
               </Link>
@@ -804,65 +808,56 @@ export default function CantonGuidePage({
       </section>
 
       {/* Download CTA */}
-      <section className="rounded-2xl border border-accent-green/20 bg-accent-green/[0.05] p-6">
-        <h2 className="font-semibold tracking-tight type-section-title">Sweezy</h2>
-        <p className="mt-3 text-white/65">{copy.ctaLead(name)}</p>
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="mt-5 inline-flex rounded-xl bg-accent-green px-5 py-3 text-sm font-semibold text-[#142015] transition-opacity hover:opacity-90"
-        >
-          {copy.download}
-        </a>
-      </section>
+      {appCard}
     </div>
   ) : null;
 
   const officeContact = officeSpotlight && officeCopy ? (
-        <section id="migration-office-contact" className="rounded-2xl border border-accent-green/20 bg-accent-green/[0.04] p-6">
-          <h2 className="font-semibold tracking-tight type-section-title">{officeCopy.heading}</h2>
-          <p className="mt-4 leading-8 text-white/70">{officeCopy.body}</p>
-          <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+        <section id="migration-office-contact" className={styles.office}>
+          <h2>{officeCopy.heading}</h2>
+          <p className={styles.text}>{officeCopy.body}</p>
+          <dl className={styles.facts}>
             <div>
-              <dt className="text-white/40">{locale === "de" ? "Zuständige Stelle" : locale === "uk" ? "Служба" : "Office"}</dt>
-              <dd className="mt-1 text-white/85">{officeSpotlight.name}</dd>
+              <dt>{locale === "de" ? "Zuständige Stelle" : locale === "uk" ? "Служба" : "Office"}</dt>
+              <dd>{officeSpotlight.name}</dd>
             </div>
             <div>
-              <dt className="text-white/40">{locale === "de" ? "Ort" : locale === "uk" ? "Місце" : "Location"}</dt>
-              <dd className="mt-1 text-white/85">{officeSpotlight.location}</dd>
+              <dt>{locale === "de" ? "Ort" : locale === "uk" ? "Місце" : "Location"}</dt>
+              <dd>{officeSpotlight.location}</dd>
             </div>
             <div>
-              <dt className="text-white/40">{locale === "de" ? "Telefon" : locale === "uk" ? "Телефон" : "Phone"}</dt>
-              <dd className="mt-1 text-white/85"><a href={`tel:${officeSpotlight.phone.replace(/\s/g, "")}`} className="hover:text-accent-green">{officeSpotlight.phone}</a></dd>
+              <dt>{locale === "de" ? "Telefon" : locale === "uk" ? "Телефон" : "Phone"}</dt>
+              <dd><a href={`tel:${officeSpotlight.phone.replace(/\s/g, "")}`}>{officeSpotlight.phone}</a></dd>
             </div>
             {officeSpotlight.email ? <div>
-              <dt className="text-white/40">Email</dt>
-              <dd className="mt-1 text-white/85"><a href={`mailto:${officeSpotlight.email}`} className="hover:text-accent-green">{officeSpotlight.email}</a></dd>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${officeSpotlight.email}`}>{officeSpotlight.email}</a></dd>
             </div> : null}
           </dl>
-          <a
-            href={officeSpotlight.website}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="mt-5 inline-flex text-sm font-medium text-accent-green underline underline-offset-4"
-          >
-            {locale === "de" ? "Offizielle Kantonsseite" : locale === "uk" ? "Офіційна сторінка кантону" : "Official canton source"} →
-          </a>
-          <p className="mt-4 text-xs text-white/40">{locale === "uk" ? "Контакти перевірено" : locale === "de" ? "Kontakte geprüft" : "Contact details verified"}: <time dateTime={officeSpotlight.verifiedAt}>{formatVerifiedDate(locale, officeSpotlight.verifiedAt)}</time></p>
-          <div className="mt-6 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
-            {officeFaq.map((item) => <div key={item.question}><h3 className="font-semibold text-white">{item.question}</h3><p className="mt-2 text-sm leading-6 text-white/60">{item.answer}</p></div>)}
+          <div className={styles.officeActions}>
+            <a
+              href={officeSpotlight.website}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={kit.btnDark}
+            >
+              {locale === "de" ? "Offizielle Kantonsseite" : locale === "uk" ? "Офіційна сторінка кантону" : "Official canton source"} →
+            </a>
+            <p>{locale === "uk" ? "Контакти перевірено" : locale === "de" ? "Kontakte geprüft" : "Contact details verified"}: <time dateTime={officeSpotlight.verifiedAt}>{formatVerifiedDate(locale, officeSpotlight.verifiedAt)}</time></p>
+          </div>
+          <div className={styles.officeFaq}>
+            {officeFaq.map((item) => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
           </div>
         </section>
       ) : null;
 
   /* ── Generic body (all other cantons) ───────────────────────────────────── */
   const genericBody = (
-    <div className="space-y-10">
+    <div className={styles.guide}>
       {officeCopy?.contactFirst ? officeContact : null}
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{copy.overview}</h2>
-        <p className="mt-4 leading-8 text-white/70">
+        <h2>{copy.overview}</h2>
+        <p className={styles.text}>
           {copy.overviewLead(
             name,
             canton.capital,
@@ -873,12 +868,12 @@ export default function CantonGuidePage({
       </section>
 
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{copy.registration}</h2>
-        <p className="mt-4 leading-8 text-white/70">
+        <h2>{copy.registration}</h2>
+        <p className={styles.text}>
           {officeCopy?.registrationLead ?? copy.registrationLead(name, canton.capital)}
         </p>
-        {officeCopy?.registrationSource ? <p className="mt-3 text-sm"><a href={officeCopy.registrationSource.url} target="_blank" rel="noreferrer noopener" className="text-accent-green underline underline-offset-4">{officeCopy.registrationSource.label} ↗</a></p> : null}
-        <ul className="mt-4 list-disc space-y-2 pl-6 text-white/70">
+        {officeCopy?.registrationSource ? <p className={styles.small}><a href={officeCopy.registrationSource.url} target="_blank" rel="noreferrer noopener" className={styles.inline}>{officeCopy.registrationSource.label} ↗</a></p> : null}
+        <ul className={styles.list}>
           <li>{copy.reg1}</li>
           <li>{copy.reg2}</li>
           <li>{copy.reg3}</li>
@@ -888,11 +883,11 @@ export default function CantonGuidePage({
       {!officeCopy?.contactFirst ? officeContact : null}
 
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{copy.services}</h2>
-        <p className="mt-4 leading-8 text-white/70">
+        <h2>{copy.services}</h2>
+        <p className={styles.text}>
           {copy.servicesLead(name, canton.capital)}
         </p>
-        <ul className="mt-4 list-disc space-y-2 pl-6 text-white/70">
+        <ul className={styles.list}>
           <li>{copy.srv1}</li>
           <li>{copy.srv2}</li>
           <li>{copy.srv3}</li>
@@ -901,44 +896,42 @@ export default function CantonGuidePage({
       </section>
 
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{copy.whySweezy}</h2>
-        <p className="mt-4 leading-8 text-white/70">{copy.sweezyLead(name)}</p>
-        <p className="mt-4 leading-8 text-white/70">{copy.workflowLead(name)}</p>
+        <h2>{copy.whySweezy}</h2>
+        <p className={styles.text}>{copy.sweezyLead(name)}</p>
+        <p className={styles.text}>{copy.workflowLead(name)}</p>
         {locale === "en" && canton.slug === "zurich" ? (
-          <div className="mt-6 rounded-2xl border border-accent-green/20 bg-accent-green/[0.04] p-5">
-            <h2 className="font-semibold tracking-tight type-section-title">Useful links for Zurich expats</h2>
-            <div className="mt-4 space-y-3 text-white/70">
-              <p>
-                Read the in-depth{" "}
-                <Link
-                  href="/en/guides/zurich"
-                  className="text-accent-green transition-colors hover:text-accent-emerald"
-                >
-                  Zurich registration and moving guide
-                </Link>{" "}
-                for district-by-district registration advice, housing tips, transport costs, and
-                first-week priorities.
-              </p>
-              <p>
-                For the broader Swiss process, start with{" "}
-                <Link
-                  href="/en/blog/how-to-register-switzerland"
-                  className="text-accent-green transition-colors hover:text-accent-emerald"
-                >
-                  How to Register in Switzerland
-                </Link>
-                .
-              </p>
-              <p>
-                Continue with the <Link href="/en/blog/swiss-tax-return-2026" className="text-accent-green transition-colors hover:text-accent-emerald">Swiss tax return guide</Link>, <Link href="/en/blog/how-to-find-job-switzerland-foreigner" className="text-accent-green transition-colors hover:text-accent-emerald">job-search guide</Link>, and <Link href="/en/blog/swiss-residence-permit-guide" className="text-accent-green transition-colors hover:text-accent-emerald">residence permit guide</Link>.
-              </p>
-            </div>
+          <div className={`${styles.linksCard} ${styles.linksSpaced}`}>
+            <h2>Useful links for Zurich expats</h2>
+            <p>
+              Read the in-depth{" "}
+              <Link
+                href="/en/guides/zurich"
+                className={styles.inline}
+              >
+                Zurich registration and moving guide
+              </Link>{" "}
+              for district-by-district registration advice, housing tips, transport costs, and
+              first-week priorities.
+            </p>
+            <p>
+              For the broader Swiss process, start with{" "}
+              <Link
+                href="/en/blog/how-to-register-switzerland"
+                className={styles.inline}
+              >
+                How to Register in Switzerland
+              </Link>
+              .
+            </p>
+            <p>
+              Continue with the <Link href="/en/blog/swiss-tax-return-2026" className={styles.inline}>Swiss tax return guide</Link>, <Link href="/en/blog/how-to-find-job-switzerland-foreigner" className={styles.inline}>job-search guide</Link>, and <Link href="/en/blog/swiss-residence-permit-guide" className={styles.inline}>residence permit guide</Link>.
+            </p>
           </div>
         ) : null}
       </section>
 
-      <section className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-5">
-        <p className="text-sm text-white/55">
+      <section className={styles.strip}>
+        <p>
           {locale === "uk"
             ? "Читайте більше порад у нашому блозі"
             : locale === "de"
@@ -947,31 +940,20 @@ export default function CantonGuidePage({
         </p>
         <Link
           href={`/${locale}/blog`}
-          className="flex-shrink-0 text-sm font-medium text-accent-green transition-colors hover:text-accent-emerald"
+          className={kit.btnDark}
         >
           {locale === "uk" ? "Блог" : "Blog"} →
         </Link>
       </section>
 
       <section>
-        <h2 className="font-semibold tracking-tight type-section-title">{locale === "uk" ? "Наступні практичні кроки" : locale === "de" ? "Nächste praktische Schritte" : "Next practical steps"}</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {SEO_CLUSTERS[locale].map((cluster) => <Link key={cluster.key} href={cluster.href} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-accent-green/40"><strong className="block text-white">{cluster.title}</strong><span className="mt-2 block text-sm leading-6 text-white/55">{cluster.description}</span></Link>)}
+        <h2>{locale === "uk" ? "Наступні практичні кроки" : locale === "de" ? "Nächste praktische Schritte" : "Next practical steps"}</h2>
+        <div className={styles.cards}>
+          {SEO_CLUSTERS[locale].map((cluster) => <Link key={cluster.key} href={cluster.href}><strong>{cluster.title}</strong><span>{cluster.description}</span></Link>)}
         </div>
       </section>
 
-      <section className="rounded-2xl border border-accent-green/20 bg-accent-green/[0.05] p-6">
-        <h2 className="font-semibold tracking-tight type-section-title">Sweezy</h2>
-        <p className="mt-3 text-white/65">{copy.ctaLead(name)}</p>
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="mt-5 inline-flex rounded-xl bg-accent-green px-5 py-3 text-sm font-semibold text-[#142015] transition-opacity hover:opacity-90"
-        >
-          {copy.download}
-        </a>
-      </section>
+      {appCard}
     </div>
   );
 
@@ -983,17 +965,17 @@ export default function CantonGuidePage({
       {officeJsonLd && <JsonLd data={officeJsonLd} />}
       {officeGuideJsonLd && <JsonLd data={officeGuideJsonLd} />}
       {officeFaqJsonLd && <JsonLd data={officeFaqJsonLd} />}
-      <article className={styles.guideDetail}>
+      <article>
         <Breadcrumb items={breadcrumbItems} />
         {header}
         {rich?.summaryAnswer ? (
-          <section className={styles.answerPanel} aria-labelledby="canton-short-answer">
+          <section className={styles.answer} aria-labelledby="canton-short-answer">
             <div className={styles.answerMain}>
-              <span className={styles.eyebrow}>
+              <p className={kit.kicker}>
                 {locale === "uk" ? "Коротка відповідь" : "Short answer"}
-              </span>
+              </p>
               <h2 id="canton-short-answer">{rich.summaryAnswer}</h2>
-              <dl className={styles.answerFacts}>
+              <dl className={styles.facts}>
                 {rich.appliesTo ? (
                   <div>
                     <dt>{locale === "uk" ? "Для кого" : "Applies to"}</dt>
@@ -1022,11 +1004,11 @@ export default function CantonGuidePage({
                 ) : null}
               </dl>
             </div>
-            <div className={styles.answerEvidence}>
+            <div className={styles.answerSide}>
               <div>
-                <span className={styles.eyebrow}>
+                <p className={kit.kicker}>
                   {locale === "uk" ? "Офіційні джерела" : "Official sources"}
-                </span>
+                </p>
                 <ol className={styles.sourceList}>
                   {rich.officialSources?.map((source) => (
                     <li key={source.url}>
@@ -1041,27 +1023,52 @@ export default function CantonGuidePage({
           </section>
         ) : null}
         {officeSpotlight && officeCopy ? (
-          <section className={styles.answerPanel} aria-labelledby="office-short-answer">
+          <section className={styles.answer} aria-labelledby="office-short-answer">
             <div className={styles.answerMain}>
-              <span className={styles.eyebrow}>{locale === "uk" ? "Коротка відповідь" : locale === "de" ? "Kurzantwort" : "Short answer"}</span>
+              <p className={kit.kicker}>{locale === "uk" ? "Коротка відповідь" : locale === "de" ? "Kurzantwort" : "Short answer"}</p>
               <h2 id="office-short-answer">{officeCopy.body}</h2>
-              <dl className={styles.answerFacts}>
+              <dl className={styles.facts}>
                 <div><dt>{locale === "uk" ? "Застосовується до" : locale === "de" ? "Gilt für" : "Applies to"}</dt><dd>{officeSpotlight.regionName}</dd></div>
                 <div><dt>{locale === "uk" ? "Відповідальний орган" : locale === "de" ? "Zuständige Stelle" : "Responsible office"}</dt><dd>{officeSpotlight.name}</dd></div>
                 <div><dt>{locale === "uk" ? "Перевірено" : locale === "de" ? "Geprüft" : "Last reviewed"}</dt><dd><time dateTime={officeSpotlight.verifiedAt}>{formatVerifiedDate(locale, officeSpotlight.verifiedAt)}</time></dd></div>
               </dl>
             </div>
-            <div className={styles.answerEvidence}>
-              <span className={styles.eyebrow}>{locale === "uk" ? "Офіційне джерело" : locale === "de" ? "Offizielle Quelle" : "Official source"}</span>
-              <ol className={styles.sourceList}><li><a href={officeSpotlight.website} target="_blank" rel="noreferrer noopener">{officeSpotlight.name} <span aria-hidden>↗</span></a></li>{officeCopy.registrationSource ? <li><a href={officeCopy.registrationSource.url} target="_blank" rel="noreferrer noopener">{officeCopy.registrationSource.label} <span aria-hidden>↗</span></a></li> : null}</ol>
+            <div className={styles.answerSide}>
+              <div>
+                <p className={kit.kicker}>{locale === "uk" ? "Офіційне джерело" : locale === "de" ? "Offizielle Quelle" : "Official source"}</p>
+                <ol className={styles.sourceList}><li><a href={officeSpotlight.website} target="_blank" rel="noreferrer noopener">{officeSpotlight.name} <span aria-hidden>↗</span></a></li>{officeCopy.registrationSource ? <li><a href={officeCopy.registrationSource.url} target="_blank" rel="noreferrer noopener">{officeCopy.registrationSource.label} <span aria-hidden>↗</span></a></li> : null}</ol>
+              </div>
             </div>
           </section>
         ) : null}
-        <div className={styles.guideReadingLayout}><div className={styles.guideBody}>{rich ? richBody : genericBody}{regionalPlaces.length ? <section className="mt-10 rounded-2xl border border-accent-green/20 bg-accent-green/[0.04] p-6"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-green">{locale === "uk" ? "Місця цього кантону" : locale === "de" ? "Orte in diesem Kanton" : "Places in this canton"}</p><h2 className="mt-3 font-semibold tracking-tight type-section-title">{locale === "uk" ? `Сплануйте поїздку в кантоні ${name}` : locale === "de" ? `Ausflug im Kanton ${name} planen` : `Plan a trip in ${name}`}</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{regionalPlaces.map((place) => <Link key={place.slug} href={`/${locale}/places/${place.slug}`} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-accent-green/40"><strong className="block text-white">{place.title[locale]}</strong><span className="mt-2 block text-sm leading-6 text-white/55">{place.summary[locale]}</span><span className="mt-3 block text-sm font-medium text-accent-green">{locale === "uk" ? "Відкрити гід місця" : locale === "de" ? "Ortsguide öffnen" : "Open place guide"} →</span></Link>)}</div><Link href={`/${locale}/planning`} className="mt-5 inline-flex text-sm font-medium text-accent-green underline underline-offset-4">{locale === "uk" ? "Планувальник подорожі" : locale === "de" ? "Reiseplaner" : "Travel planner"} →</Link></section> : null}</div>
-        <aside className={styles.guideReadingAside}><h2>{locale === "uk" ? "У цьому гіді" : locale === "de" ? "In diesem Ratgeber" : "In this guide"}</h2><nav aria-label={locale === "uk" ? "Навігація гідом" : locale === "de" ? "Ratgeber-Navigation" : "Guide navigation"}>{rich && <><a href="#registration">{copy.registration}</a><a href="#permit">{locale === "uk" ? "Дозвіл на перебування" : locale === "de" ? "Aufenthaltsbewilligung" : "Residence permit"}</a><a href="#health-insurance">{locale === "uk" ? "Медичне страхування" : locale === "de" ? "Krankenversicherung" : "Health insurance"}</a><a href="#housing">{locale === "uk" ? "Житло" : locale === "de" ? "Wohnen" : "Housing"}</a></>}<Link href={`/${locale}/resources`}>{locale === "uk" ? "Безкоштовні PDF-мінігіди" : locale === "de" ? "Kostenlose PDF-Ratgeber" : "Free PDF mini guides"} →</Link><Link href={`/${locale}/countries`}>{locale === "uk" ? "Інші країни DACH" : locale === "de" ? "Weitere DACH-Länder" : "Other DACH countries"} →</Link></nav><p>{locale === "uk" ? "Офіційні джерела та місцеві контакти — у відповідних розділах гіда." : locale === "de" ? "Offizielle Quellen und lokale Kontakte stehen im jeweiligen Abschnitt." : "Official sources and local contacts are linked in the relevant sections."}</p></aside>
+        <div className={styles.reading}>
+          <div className={styles.guide}>
+            {rich ? richBody : genericBody}
+            {regionalPlaces.length ? (
+              <section className={styles.places}>
+                <p className={kit.kicker}>{locale === "uk" ? "Місця цього кантону" : locale === "de" ? "Orte in diesem Kanton" : "Places in this canton"}</p>
+                <h2>{locale === "uk" ? `Сплануйте поїздку в кантоні ${name}` : locale === "de" ? `Ausflug im Kanton ${name} planen` : `Plan a trip in ${name}`}</h2>
+                <div className={styles.cards}>
+                  {regionalPlaces.map((place) => <Link key={place.slug} href={`/${locale}/places/${place.slug}`}><strong>{place.title[locale]}</strong><span>{place.summary[locale]}</span><span className={styles.cardsMore}>{locale === "uk" ? "Відкрити гід місця" : locale === "de" ? "Ortsguide öffnen" : "Open place guide"} →</span></Link>)}
+                </div>
+                <div className={kit.actions}>
+                  <Link href={`/${locale}/planning`} className={kit.btnDark}>{locale === "uk" ? "Планувальник подорожі" : locale === "de" ? "Reiseplaner" : "Travel planner"} →</Link>
+                </div>
+              </section>
+            ) : null}
+          </div>
+          <aside className={styles.toc}>
+            <h2>{locale === "uk" ? "У цьому гіді" : locale === "de" ? "In diesem Ratgeber" : "In this guide"}</h2>
+            <nav aria-label={locale === "uk" ? "Навігація гідом" : locale === "de" ? "Ratgeber-Navigation" : "Guide navigation"}>
+              {rich && <><a href="#registration">{copy.registration}</a><a href="#permit">{locale === "uk" ? "Дозвіл на перебування" : locale === "de" ? "Aufenthaltsbewilligung" : "Residence permit"}</a><a href="#health-insurance">{locale === "uk" ? "Медичне страхування" : locale === "de" ? "Krankenversicherung" : "Health insurance"}</a><a href="#housing">{locale === "uk" ? "Житло" : locale === "de" ? "Wohnen" : "Housing"}</a></>}
+              <Link href={`/${locale}/resources`}>{locale === "uk" ? "Безкоштовні PDF-мінігіди" : locale === "de" ? "Kostenlose PDF-Ratgeber" : "Free PDF mini guides"}</Link>
+              <Link href={`/${locale}/countries`}>{locale === "uk" ? "Інші країни DACH" : locale === "de" ? "Weitere DACH-Länder" : "Other DACH countries"}</Link>
+            </nav>
+            <p>{locale === "uk" ? "Офіційні джерела та місцеві контакти — у відповідних розділах гіда." : locale === "de" ? "Offizielle Quellen und lokale Kontakte stehen im jeweiligen Abschnitt." : "Official sources and local contacts are linked in the relevant sections."}</p>
+          </aside>
         </div>
       </article>
-      <StarterKitBanner locale={locale} />
+      <div className={styles.bleed}><StarterKitBanner locale={locale} /></div>
     </main>
   );
 }

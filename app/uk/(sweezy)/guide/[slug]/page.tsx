@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { ArrowRight, CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, DisplayTitle } from "../../../../components/kit/Kit";
 import {
   OFFICIAL_PORTALS,
   categoryLabel,
@@ -20,7 +21,7 @@ import {
 import { findTerms } from "../../../../../lib/site/glossary";
 import { rehypeGlossary } from "../../../../../lib/site/rehype-glossary";
 import { APP_LINK_HOST, APP_STORE_ID, SITE_URL, absoluteUrl, formatDateUk, getCountry } from "../../../../../lib/site/config";
-import { Breadcrumbs, JsonLd } from "../../_components/ui";
+import { AppBand, Breadcrumbs, JsonLd, SectionHead, kit } from "../../_components/ui";
 import { OpenInApp } from "../../_components/OpenInApp";
 import styles from "./guide.module.css";
 
@@ -128,7 +129,7 @@ export default async function GuidePage({ params }: Params) {
               <span aria-hidden="true"> · </span>
               {country.name}
             </p>
-            <h1 className={styles.title}>{guide.title}</h1>
+            <DisplayTitle title={guide.title} as="h1" size="page" className={styles.title} />
             {verified || host ? (
               <p className={styles.meta}>
                 {verified ? <span>Перевірено {verified}</span> : null}
@@ -152,11 +153,9 @@ export default async function GuidePage({ params }: Params) {
           <div className={styles.prose}>{content}</div>
 
           <div className={styles.inlineCta}>
-            <div>
-              <p className={styles.ctaTitle}>Цей гайд — у застосунку</p>
-              <p className={styles.ctaText}>Збережи кроки у свій план, відмічай виконане й отримуй нагадування про строки.</p>
-            </div>
-            <OpenInApp deepLink={`sweezy://guide/${guide.id}`} />
+            <AppBand compact title="Цей гайд — у застосунку" text="Збережи кроки у свій план, відмічай виконане й отримуй нагадування про строки.">
+              <OpenInApp deepLink={`sweezy://guide/${guide.id}`} />
+            </AppBand>
           </div>
         </div>
 
@@ -206,17 +205,15 @@ export default async function GuidePage({ params }: Params) {
 
       {more.length ? (
         <section className={`wrap ${styles.more}`} aria-labelledby="more-title">
-          <div className={styles.moreHead}>
-            <h2 id="more-title" className={styles.moreTitle}>Читайте також</h2>
-            <Link href={`/uk/guide#${country.slug}`} className={styles.moreLink}>
-              Усі гайди: {country.name} <ArrowRight size={16} weight="bold" aria-hidden="true" />
-            </Link>
-          </div>
+          <SectionHead id="more-title" title="Читайте також" href={`/uk/guide#${country.slug}`} linkLabel={`Усі гайди: ${country.name}`} />
           <ul role="list" className={styles.moreList}>
-            {more.map((item) => (
+            {more.map((item, index) => (
               <li key={item.slug}>
-                <Link href={`/uk/guide/${item.slug}`}>
-                  <span className="kicker">{categoryLabel(item.category)}</span>
+                <Link href={`/uk/guide/${item.slug}`} className={`${kit.tile} ${styles.moreItem}`} data-tone={index === 0 ? "dark" : "soft"}>
+                  <span className={kit.tileTop}>
+                    <span className={`kicker ${styles.moreKicker}`}>{categoryLabel(item.category)}</span>
+                    <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
+                  </span>
                   <span className={styles.moreItemTitle}>{item.title}</span>
                 </Link>
               </li>

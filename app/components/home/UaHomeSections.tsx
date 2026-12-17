@@ -1,7 +1,10 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import type { CountryCode } from "../../../lib/site/config";
+import { ArrowRight, ArrowUpRight, BookOpenText, CalendarBlank, Calculator, EnvelopeSimple, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { COUNTRIES, type CountryCode } from "../../../lib/site/config";
+import { getUpcomingEvents } from "../../../lib/site/events";
 import { categoryLabel, getListedGuides, sortByFreshness, type Guide } from "../../../lib/site/guides";
+import { dayMonthUk, getNextDayOff, todayIso } from "../../../lib/site/holidays";
+import { LETTER_TEMPLATES } from "../../../lib/site/letters";
 import { Chevron, DisplayTitle } from "./LandingPage";
 import styles from "./home.module.css";
 
@@ -22,25 +25,56 @@ function pickGuides(guides: Guide[]) {
   return picked.slice(0, 5);
 }
 
-const stroke = { stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-const ICONS: Record<string, ReactNode> = {
-  letter: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" {...stroke} /><path d="m4 7 8 6 8-6" {...stroke} /></svg>,
-  calendar: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" {...stroke} /><path d="M3.5 10h17M8 3v4M16 3v4" {...stroke} /></svg>,
-  money: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" {...stroke} /><circle cx="12" cy="12" r="2.5" {...stroke} /></svg>,
-  events: <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" {...stroke} /><circle cx="17" cy="10" r="2.2" {...stroke} /><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M15 15c2.6-.3 4.8.8 5.5 3.5" {...stroke} /></svg>,
-};
+/** Ukrainian noun form for a count: 1 гайд, 2 гайди, 5 гайдів. */
+function plural(count: number, one: string, few: string, many: string) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
 
-const TOOL_ROWS = [
-  { href: "/uk/tools/letters", icon: "letter", title: "Лист німецькою", text: "Звільнення, оренда, Widerspruch — готовий текст", badge: "PDF" },
-  { href: "/uk/tools/holidays", icon: "calendar", title: "Свята й вихідні", text: "За кантоном Швейцарії чи землею DE та AT" },
-  { href: "/uk/tools/freibetrag", icon: "money", title: "Freibetrag Jobcenter", text: "Скільки заробітку не зменшує допомогу" },
-  { href: "/uk/events", icon: "events", title: "Афіша подій", text: "Українські зустрічі, концерти й консультації" },
-];
-
-/** Ukrainian-only block on the /uk home: API guides and free tools as app-style rows. */
+/** Ukrainian-only block on the /uk home: the guide library and four tools with live figures. */
 export async function UaHomeSections() {
-  const guides = await getListedGuides();
+  const [guides, events] = await Promise.all([getListedGuides(), getUpcomingEvents({ limit: 500 })]);
   const featured = pickGuides(guides);
+  const dayOff = getNextDayOff("CH", "ZH", todayIso());
+  const letters = LETTER_TEMPLATES.length;
+
+  const tools = [
+    {
+      href: "/uk/tools/letters",
+      icon: <EnvelopeSimple size={22} weight="bold" />,
+      label: "Лист німецькою",
+      value: `${letters} ${plural(letters, "шаблон", "шаблони", "шаблонів")}`,
+      note: "Звільнення, оренда, Widerspruch — готовий текст і PDF",
+      tone: "dark",
+    },
+    {
+      href: "/uk/tools/holidays",
+      icon: <CalendarBlank size={22} weight="bold" />,
+      label: "Свята й вихідні",
+      value: dayOff ? dayMonthUk(dayOff.date) : "26 кантонів",
+      note: dayOff ? `Наступний вихідний у Цюриху: ${dayOff.uk}` : "Офіційні свята за кантоном чи землею",
+      tone: "soft",
+    },
+    {
+      href: "/uk/tools/freibetrag",
+      icon: <Calculator size={22} weight="bold" />,
+      label: "Freibetrag Jobcenter",
+      value: "100 €",
+      note: "Перші 100 € заробітку не зменшують Bürgergeld",
+      tone: "soft",
+    },
+    {
+      href: "/uk/events",
+      icon: <UsersThree size={22} weight="bold" />,
+      label: "Афіша подій",
+      value: events.length ? `${events.length} ${plural(events.length, "подія", "події", "подій")}` : "CH · DE · AT",
+      note: "Українські зустрічі, концерти й консультації поруч",
+      tone: "soft",
+    },
+  ];
 
   return (
     <section className={styles.section} aria-labelledby="ua-lists-title">
@@ -49,12 +83,39 @@ export async function UaHomeSections() {
           <p className={styles.kicker}>Безкоштовно · українською</p>
           <DisplayTitle id="ua-lists-title" title={["Гайди", "та інструменти"]} />
         </div>
+        <p className={styles.sub}>Покрокові гайди з офіційними джерелами та інструменти, що рахують і пишуть за вас.</p>
       </div>
-      <div className={styles.lists}>
-        {featured.length ? (
-          <div>
-            <div className={styles.listHead}><h3>Гайди</h3><Link href="/uk/guide" className={styles.more}>Усі {guides.length} →</Link></div>
-            <ul className={styles.rows}>
+
+      <div className={styles.bento}>
+        <article className={styles.library}>
+          <header className={styles.libraryHead}>
+            <span className={styles.libraryIcon} aria-hidden="true"><BookOpenText size={22} weight="bold" /></span>
+            <h3>Гайди</h3>
+            <Link href="/uk/guide" className={styles.pill}>Усі гайди <ArrowRight size={14} weight="bold" aria-hidden="true" /></Link>
+          </header>
+
+          <div className={styles.libraryStat}>
+            <strong>{guides.length}</strong>
+            <p>{plural(guides.length, "покроковий гайд", "покрокові гайди", "покрокових гайдів")} українською: документи, робота, житло, банки, страхування.</p>
+          </div>
+
+          <ul className={styles.countryChips} aria-label="Гайди за країнами">
+            {COUNTRIES.map((country) => {
+              const count = guides.filter((guide) => guide.country_code === country.code).length;
+              return (
+                <li key={country.code}>
+                  <Link href={`/uk/guide#${country.slug}`}>
+                    <b>{country.code}</b>
+                    {country.name}
+                    <span>{count}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          {featured.length ? (
+            <ul className={styles.libraryRows}>
               {featured.map((guide) => (
                 <li key={guide.slug}>
                   <Link href={`/uk/guide/${guide.slug}`} className={styles.row}>
@@ -65,22 +126,24 @@ export async function UaHomeSections() {
                 </li>
               ))}
             </ul>
-          </div>
-        ) : null}
-        <div>
-          <div className={styles.listHead}><h3>Інструменти</h3><Link href="/uk/tools" className={styles.more}>Усі →</Link></div>
-          <ul className={styles.rows}>
-            {TOOL_ROWS.map((tool) => (
-              <li key={tool.href}>
-                <Link href={tool.href} className={styles.row}>
-                  <span className={styles.icon}>{ICONS[tool.icon]}</span>
-                  <span className={styles.rowText}><strong>{tool.title}{tool.badge ? <span className={styles.badge}>{tool.badge}</span> : null}</strong><small>{tool.text}</small></span>
-                  <Chevron className={styles.chevron} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+          ) : null}
+        </article>
+
+        <ul className={styles.tools} aria-label="Інструменти">
+          {tools.map((tool) => (
+            <li key={tool.href}>
+              <Link href={tool.href} className={styles.tool} data-tone={tool.tone}>
+                <span className={styles.toolTop}>
+                  <span className={styles.toolIcon} aria-hidden="true">{tool.icon}</span>
+                  <span className={styles.toolArrow} aria-hidden="true"><ArrowUpRight size={16} weight="bold" /></span>
+                </span>
+                <span className={styles.toolLabel}>{tool.label}</span>
+                <strong className={styles.toolValue}>{tool.value}</strong>
+                <span className={styles.toolNote}>{tool.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

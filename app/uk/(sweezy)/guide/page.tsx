@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Chevron } from "../../../components/kit/Kit";
 import { COUNTRIES, absoluteUrl, formatDateUk, plural } from "../../../../lib/site/config";
 import { categoryLabel, getListedGuides, groupByCategory, sortByFreshness } from "../../../../lib/site/guides";
-import { Breadcrumbs, JsonLd, PageHero, SectionHead } from "../_components/ui";
+import { Breadcrumbs, JsonLd, PageHero, SectionHead, kit } from "../_components/ui";
 import styles from "./index.module.css";
 import { DEFAULT_OG_IMAGE } from "../../../../lib/social";
 
@@ -44,7 +45,7 @@ export default async function GuidesIndex() {
         </div>
         <PageHero
           kicker={`${guides.length} ${plural(guides.length, ["гайд", "гайди", "гайдів"])}`}
-          title={<>Гайди <span className="mark">українською</span></>}
+          title={["Гайди", "українською"]}
           lead="Документи, житло, робота, страхування, діти. Обери країну — і тему."
         />
 
@@ -58,7 +59,7 @@ export default async function GuidesIndex() {
                     <span className={styles.code}>{country.code}</span> {country.name}
                   </Link>
                 </h2>
-                <ul role="list">
+                <ul role="list" className={styles.cats}>
                   {groupByCategory(own).map(([category, items]) => (
                     <li key={category}>
                       <Link href={`#${country.slug}-${category}`} className={styles.cat}>
@@ -79,13 +80,16 @@ export default async function GuidesIndex() {
 
         {fresh.length ? (
           <section className={styles.fresh} aria-labelledby="fresh-title">
-            <SectionHead title={<span id="fresh-title">Нещодавно перевірені</span>} />
+            <SectionHead id="fresh-title" title="Нещодавно перевірені" />
             <ul role="list" className={styles.freshList}>
-              {fresh.map((guide) => (
+              {fresh.map((guide, index) => (
                 <li key={guide.slug}>
-                  <Link href={`/uk/guide/${guide.slug}`} className={styles.freshItem}>
-                    <span className="kicker">
-                      {categoryLabel(guide.category)} · {COUNTRIES.find((c) => c.code === guide.country_code)?.name}
+                  <Link href={`/uk/guide/${guide.slug}`} className={`${kit.tile} ${styles.freshItem}`} data-tone={index === 0 ? "dark" : "soft"}>
+                    <span className={kit.tileTop}>
+                      <span className={`kicker ${styles.freshKicker}`}>
+                        {categoryLabel(guide.category)} · {COUNTRIES.find((c) => c.code === guide.country_code)?.name}
+                      </span>
+                      <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
                     </span>
                     <span className={styles.freshTitle}>{guide.title}</span>
                     <span className={styles.freshDate}>Перевірено {formatDateUk(guide.verified_at)}</span>
@@ -105,18 +109,23 @@ export default async function GuidesIndex() {
                 <span className={styles.code}>{country.code}</span> {country.name}
                 <span className={styles.listingCount}>{own.length} {plural(own.length, ["гайд", "гайди", "гайдів"])}</span>
               </h2>
-              {groupByCategory(own).map(([category, items]) => (
-                <div key={category} id={`${country.slug}-${category}`} className={styles.group}>
-                  <h3 className={styles.groupTitle}>{categoryLabel(category)}</h3>
-                  <ul role="list" className={styles.groupList}>
-                    {items.map((guide) => (
-                      <li key={guide.slug}>
-                        <Link href={`/uk/guide/${guide.slug}`} className={styles.guideLink}>{guide.title}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <div className={styles.groups}>
+                {groupByCategory(own).map(([category, items]) => (
+                  <div key={category} id={`${country.slug}-${category}`} className={styles.group}>
+                    <h3 className={styles.groupTitle}>{categoryLabel(category)}</h3>
+                    <ul role="list" className={styles.groupList}>
+                      {items.map((guide) => (
+                        <li key={guide.slug}>
+                          <Link href={`/uk/guide/${guide.slug}`} className={styles.guideLink}>
+                            <span>{guide.title}</span>
+                            <Chevron />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </section>
           );
         })}

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import type { Locale } from "../../lib/i18n";
 import { FACEBOOK_COMMUNITY_URL } from "../../lib/links";
-import { SweezyCompanion } from "./SweezyCompanion";
+import { ArrowUpRight, DisplayTitle, kit } from "./kit/Kit";
 import styles from "./CommunityStarter.module.css";
 
 const COPY = {
@@ -69,16 +69,18 @@ export function CommunityStarter({ locale }: { locale: Locale }) {
     }
   }
 
-  return <section className={styles.starter} aria-labelledby="community-starter-title">
+  return <section className={`${kit.section} ${styles.starter}`} aria-labelledby="community-starter-title">
     <div className={styles.intro}>
-      <div className={styles.titleRow}><div><p className={styles.eyebrow}>{copy.eyebrow}</p><h2 id="community-starter-title">{copy.title}</h2></div><SweezyCompanion locale={locale} pose="post-writer" className={styles.writer} sizes="140px" /></div><p className={styles.body}>{copy.body}</p>
+      <p className={kit.kicker}>{copy.eyebrow}</p>
+      <DisplayTitle id="community-starter-title" title={copy.title} />
+      <p className={styles.body}>{copy.body}</p>
       <ol className={styles.steps}>{copy.steps.map(([title, body], index) => <li key={title}><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
     </div>
     <div className={styles.composer}>
       <fieldset className={styles.templates}><legend>{copy.label}</legend><div>{copy.templates.map((template, index) => <button key={template.label} type="button" aria-pressed={selected === index} onClick={() => { setSelected(index); setText(template.text); setStatus(""); }}>{template.label}</button>)}</div></fieldset>
       <div className={styles.editorHead}><label htmlFor="community-post-draft">{copy.editor}</label><span>{copy.badge}</span></div>
       <textarea id="community-post-draft" ref={editor} value={text} onChange={event => { setText(event.target.value); setStatus(""); }} rows={7} spellCheck aria-describedby="community-draft-privacy" />
-      <div className={styles.actions}><button type="button" disabled={!text.trim()} onClick={copyText}>{copy.copy}<span aria-hidden="true">⧉</span></button><a href={FACEBOOK_COMMUNITY_URL} target="_blank" rel="noreferrer noopener" data-placement="community-starter">{copy.open}<span aria-hidden="true">↗</span></a></div>
+      <div className={styles.actions}><button type="button" disabled={!text.trim()} onClick={copyText}>{copy.copy}<span aria-hidden="true">⧉</span></button><a href={FACEBOOK_COMMUNITY_URL} target="_blank" rel="noreferrer noopener" data-placement="community-starter">{copy.open}<ArrowUpRight /></a></div>
       <p className={styles.status} role="status">{status}</p>
       <p id="community-draft-privacy" className={styles.privacy}>{copy.privacy}</p>
     </div>

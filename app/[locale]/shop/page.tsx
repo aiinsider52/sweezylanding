@@ -14,6 +14,7 @@ import { ShopCatalog } from "../../components/shop/ShopCatalog";
 import { checkoutConfig } from "../../../lib/shop-checkout";
 import { shopPrice } from "../../../data/shop-prices";
 import { JsonLd } from "../../components/seo/JsonLd";
+import { DisplayTitle, kit } from "../../components/kit/Kit";
 import styles from "./shop.module.css";
 
 export function generateStaticParams() { return ["uk", "en", "de"].map(locale => ({ locale })); }
@@ -46,26 +47,22 @@ export default function ShopPage({ params }: { params: { locale: string } }) {
     <section className={styles.hero} aria-labelledby="shop-title">
       <div className={styles.heroCopy}>
         <p className={styles.heroBadge}><span aria-hidden="true" />{c.launch}</p>
-        <h1 id="shop-title">{c.title}<em>{c.accent}</em></h1>
+        <DisplayTitle id="shop-title" as="h1" size="page" title={[c.title, c.accent]} />
         <p className={styles.heroIntro}>{c.intro}</p>
-        <div className={styles.actions}><a className={styles.primary} href="#collection">{c.browse}<span aria-hidden="true">↗</span></a><a className={styles.textButton} href="#how-it-works">{c.how}</a></div>
+        <div className={styles.actions}><a className={styles.primary} href="#collection">{c.browse}<span aria-hidden="true">↗</span></a><a className={styles.secondary} href="#how-it-works">{c.how}</a></div>
         <dl className={styles.heroStats}>{c.stats.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>
       </div>
       <div className={styles.heroArt}>
         <Link href={`/${locale}/shop/${heroMain.slug}`} className={styles.heroMain}>
-          <Image src={productImage(heroMain, "lifestyle")} alt={productImageAlt(heroMain, locale, "lifestyle")} fill sizes="(max-width: 900px) 92vw, 44vw" priority />
+          <Image src={productImage(heroMain, "lifestyle")} alt={productImageAlt(heroMain, locale, "lifestyle")} fill sizes="(max-width: 900px) 92vw, 38vw" priority />
           <span className={styles.heroCaption}><small>{c.categories[heroMain.category]}</small>{heroMain.copy[locale].name}<span aria-hidden="true">↗</span></span>
         </Link>
-        <Link href={`/${locale}/shop/${heroMug.slug}`} className={`${styles.heroFloat} ${styles.heroFloatA}`}>
-          <Image src={productImage(heroMug, "studio")} alt={productImageAlt(heroMug, locale)} fill sizes="200px" />
-        </Link>
-        <Link href={`/${locale}/shop/${heroCap.slug}`} className={`${styles.heroFloat} ${styles.heroFloatB}`}>
-          <Image src={productImage(heroCap, "studio")} alt={productImageAlt(heroCap, locale)} fill sizes="180px" />
-        </Link>
-        <span className={styles.heroStamp} aria-hidden="true">SWISS<br />EDIT<br /><b>2026</b></span>
+        {[heroMug, heroCap].map(item => <Link key={item.slug} href={`/${locale}/shop/${item.slug}`} className={styles.heroFloat}>
+          <Image src={productImage(item, "studio")} alt={productImageAlt(item, locale)} fill sizes="(max-width: 900px) 44vw, 18vw" />
+          <span className={styles.heroFloatLabel}>{item.copy[locale].name}</span>
+        </Link>)}
       </div>
     </section>
-    <div className={styles.ticker} aria-hidden="true"><div>{[0, 1].map(copy => <span key={copy}>{c.ticker.map(word => <span key={word}>{word}<i>✦</i></span>)}</span>)}</div></div>
     <ShopCatalog locale={locale} checkoutEnabled={checkoutConfig().enabled} />
     <section className={styles.featured} aria-labelledby="featured-title">
       <Link href={`/${locale}/shop/${featured.slug}`} className={styles.featuredImage}>
@@ -73,7 +70,7 @@ export default function ShopPage({ params }: { params: { locale: string } }) {
       </Link>
       <div className={styles.featuredCopy}>
         <p className={styles.eyebrow}>{c.featured} · {c.categories[featured.category]}</p>
-        <h2 id="featured-title">{featured.copy[locale].name}</h2>
+        <DisplayTitle id="featured-title" title={featured.copy[locale].name} />
         <p className={styles.featuredTagline}>{featuredStory.tagline}</p>
         <p>{featuredStory.story}</p>
         <ul className={styles.chips}>{featuredStory.moments.map(moment => <li key={moment}>{moment}</li>)}</ul>
@@ -81,9 +78,9 @@ export default function ShopPage({ params }: { params: { locale: string } }) {
       </div>
     </section>
     <section id="how-it-works" className={styles.process} aria-labelledby="process-heading">
-      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>{c.how}</p><h2 id="process-heading">{c.processTitle}</h2><p>{c.launchNote}</p></div></div>
+      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>{c.how}</p><DisplayTitle id="process-heading" title={c.processTitle} /><p>{c.launchNote}</p></div></div>
       <ol className={styles.steps}>{c.steps.map(([title, body], index) => <li className={styles.step} key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
     </section>
-    <section className={styles.faq} aria-labelledby="shop-faq"><div><p className={styles.eyebrow}>FAQ</p><h2 id="shop-faq">{c.faqTitle}</h2></div><div>{c.faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+    <section className={`${styles.faq} ${kit.faq}`} aria-labelledby="shop-faq"><div><p className={styles.eyebrow}>FAQ</p><DisplayTitle id="shop-faq" title={c.faqTitle} /></div><div className={kit.faqList}>{c.faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
   </main>;
 }

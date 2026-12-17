@@ -5,7 +5,9 @@ import { buildLocaleAlternates, BASE_URL } from "../../../lib/alternates";
 import { isLocale } from "../../../lib/blog";
 import type { Locale } from "../../../lib/i18n";
 import { JsonLd } from "../../components/seo/JsonLd";
+import { Bank } from "@phosphor-icons/react/dist/ssr";
 import { SweezyCompanion } from "../../components/SweezyCompanion";
+import { DisplayTitle, PageHead, Row, SectionHead, kit } from "../../components/kit/Kit";
 import styles from "./about.module.css";
 
 type AboutCopy = {
@@ -169,75 +171,85 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
   };
 
   return (
-    <main lang={locale} className="min-h-screen bg-dark-900 text-white">
+    <main lang={locale} className={kit.page}>
       <JsonLd data={aboutSchema} />
-      <article className="site-shell site-content">
-        <Link href={`/${locale}`} className="text-sm text-white/45 transition-colors hover:text-white">
+      <article>
+        <Link href={`/${locale}`} className={styles.back}>
           ← {copy.back}
         </Link>
 
-        <header className="site-page-header">
-          <p className="text-xs font-semibold tracking-[0.24em] text-accent-green">{copy.eyebrow}</p>
-          <h1 className="mt-5 font-bold tracking-tight type-page-title">{copy.title}</h1>
-          <p className="mt-6 text-lg leading-8 text-white/60">{copy.intro}</p>
-        </header>
+        <PageHead kicker={copy.eyebrow} title={copy.title} sub={copy.intro} />
 
-        <section className={styles.mission}>
-          <div className={styles.missionCopy}>
-          <h2 className="font-semibold tracking-tight type-section-title">{copy.missionTitle}</h2>
-          <p className="mt-4 leading-8 text-white/65">{copy.mission}</p>
+        <section className={kit.section}>
+          <div className={styles.mission}>
+            <div className={styles.missionCopy}>
+              <DisplayTitle title={copy.missionTitle} />
+              <p>{copy.mission}</p>
+            </div>
+            <SweezyCompanion locale={locale} pose="about" className={styles.companion} />
           </div>
-          <SweezyCompanion locale={locale} pose="about" className={styles.companion} />
         </section>
 
-        <section className={styles.teamTeaser} aria-labelledby="about-team-title">
-          <div><p className={styles.teamEyebrow}>SWEEZY / TEAM</p><h2 id="about-team-title">{locale === "uk" ? "Люди за Sweezy" : locale === "de" ? "Die Menschen hinter Sweezy" : "The people behind Sweezy"}</h2><p>{locale === "uk" ? "Владислав Каташ та Юлія Антонишин — засновники Sweezy. Познайомтеся з командою та нашим персонажем Джоном." : locale === "de" ? "Vladyslav Katash und Yuliia Antonyshyn stehen hinter Sweezy. Lernen Sie die Gründer und unsere Figur John kennen." : "Vladyslav Katash and Yuliia Antonyshyn are the founders of Sweezy. Meet the team and our character John."}</p></div>
-          <Link href={`/${locale}/authors/sweezy-team`}>{locale === "uk" ? "Познайомитися з командою" : locale === "de" ? "Das Team kennenlernen" : "Meet the team"} →</Link>
+        <section className={kit.section} aria-labelledby="about-team-title">
+          <div className={styles.team}>
+            <div>
+              <p className={styles.teamKicker}>SWEEZY / TEAM</p>
+              <DisplayTitle id="about-team-title" className={styles.teamTitle} title={locale === "uk" ? "Люди за Sweezy" : locale === "de" ? "Die Menschen hinter Sweezy" : "The people behind Sweezy"} />
+              <p>{locale === "uk" ? "Владислав Каташ та Юлія Антонишин — засновники Sweezy. Познайомтеся з командою та нашим персонажем Джоном." : locale === "de" ? "Vladyslav Katash und Yuliia Antonyshyn stehen hinter Sweezy. Lernen Sie die Gründer und unsere Figur John kennen." : "Vladyslav Katash and Yuliia Antonyshyn are the founders of Sweezy. Meet the team and our character John."}</p>
+            </div>
+            <Link href={`/${locale}/authors/sweezy-team`} className={kit.btnLime}>{locale === "uk" ? "Познайомитися з командою" : locale === "de" ? "Das Team kennenlernen" : "Meet the team"} →</Link>
+          </div>
         </section>
 
-        <section className="border-t border-white/10 py-10">
-          <h2 className="font-semibold tracking-tight type-section-title">{copy.processTitle}</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <section className={kit.section} aria-labelledby="about-process-title">
+          <SectionHead title={copy.processTitle} id="about-process-title" />
+          <ul className={`${kit.grid4} ${styles.process}`}>
             {copy.process.map((item, index) => (
-              <article key={item.title} className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
-                <span className="text-xs font-semibold text-accent-green">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
-                <p className="mt-2 leading-7 text-white/55">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-t border-white/10 py-10">
-          <h2 className="font-semibold tracking-tight type-section-title">{copy.sourcesTitle}</h2>
-          <p className="mt-3 text-white/60">{copy.sourcesIntro}</p>
-          <ul className="mt-5 space-y-3">
-            {OFFICIAL_SOURCES.map((source) => (
-              <li key={source.href}>
-                <a
-                  href={source.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-accent-green underline underline-offset-4"
-                >
-                  {source.name}
-                </a>
+              <li key={item.title}>
+                <article className={kit.tile} data-tone={index === 0 ? "dark" : "soft"}>
+                  <span className={kit.tileTop}>
+                    <span className={`${kit.tileIndex} ${styles.index}`}>{String(index + 1).padStart(2, "0")}</span>
+                  </span>
+                  <h3 className={kit.tileTitle}>{item.title}</h3>
+                  <p className={kit.tileText}>{item.body}</p>
+                </article>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="grid gap-5 border-t border-white/10 py-10 sm:grid-cols-2">
-          <div className="rounded-xl border border-white/10 p-6">
-            <h2 className="font-semibold type-section-title">{copy.correctionTitle}</h2>
-            <p className="mt-3 leading-7 text-white/55">{copy.correction}</p>
-            <Link href="/support" className="mt-4 inline-flex text-sm font-medium text-accent-green">
-              Support →
-            </Link>
-          </div>
-          <div className="rounded-xl border border-white/10 p-6">
-            <h2 className="font-semibold type-section-title">{copy.disclaimerTitle}</h2>
-            <p className="mt-3 leading-7 text-white/55">{copy.disclaimer}</p>
+        <section className={kit.section} aria-labelledby="about-sources-title">
+          <SectionHead title={copy.sourcesTitle} sub={copy.sourcesIntro} id="about-sources-title" />
+          <ul className={kit.rows}>
+            {OFFICIAL_SOURCES.map((source) => (
+              <li key={source.href}>
+                <Row
+                  href={source.href}
+                  external
+                  icon={<Bank size={19} weight="bold" />}
+                  title={source.name}
+                  text={new URL(source.href).hostname.replace(/^www\./, "")}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={kit.section}>
+          <div className={`${kit.grid2} ${styles.cards}`}>
+            <div className={kit.card}>
+              <h2>{copy.correctionTitle}</h2>
+              <p>{copy.correction}</p>
+              <div className={kit.actions}>
+                <Link href="/support" className={kit.btnDark}>
+                  Support →
+                </Link>
+              </div>
+            </div>
+            <div className={kit.card}>
+              <h2>{copy.disclaimerTitle}</h2>
+              <p>{copy.disclaimer}</p>
+            </div>
           </div>
         </section>
       </article>

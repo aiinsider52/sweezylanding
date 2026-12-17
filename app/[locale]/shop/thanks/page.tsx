@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "../../../../lib/blog";
 import { ClearSelection } from "../../../components/shop/ClearSelection";
+import { DisplayTitle } from "../../../components/kit/Kit";
 import styles from "../shop.module.css";
 
 const COPY = {
@@ -20,7 +21,7 @@ export default function ThanksPage({ params }: { params: { locale: string } }) {
   return <main className={styles.page}>
     <ClearSelection />
     <section className={styles.process} aria-labelledby="thanks-title" style={{ minHeight: "60vh", display: "grid", alignContent: "center" }}>
-      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>SWEEZY SHOP</p><h1 id="thanks-title">{c.title}</h1><p>{c.body}</p></div></div>
+      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>SWEEZY SHOP</p><DisplayTitle id="thanks-title" as="h1" size="page" title={c.title} /><p>{c.body}</p></div></div>
       <div className={styles.actions}><Link className={styles.primary} href={`/${params.locale}/shop`}>{c.back}<span aria-hidden="true">↗</span></Link><Link className={styles.textButton} href={`/${params.locale}/starter-kit`}>{c.app}</Link></div>
     </section>
   </main>;

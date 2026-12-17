@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { absoluteUrl } from "../../../../lib/site/config";
 import { activePromotions, getAllEvents, findCity, type SiteEvent } from "../../../../lib/site/events";
+import { DisplayTitle } from "../../../components/kit/Kit";
 import { AppStoreButton, Breadcrumbs, ButtonLink, JsonLd, PageHero } from "../_components/ui";
 import { EventsBrowser } from "./EventsBrowser";
 import { EventRow } from "./_shared/EventRow";
@@ -68,7 +69,7 @@ export default async function EventsPage() {
       <Breadcrumbs items={[{ name: "Головна", href: "/uk" }, { name: "Події", href: "/uk/events" }]} />
       <PageHero
         kicker="Афіша · Швейцарія · Німеччина · Австрія"
-        title={<>Події <span className="mark">поруч</span> із тобою</>}
+        title={["Події", "поруч із тобою"]}
         lead="Зустрічі громади, курси, консультації, свята й події для дітей. Кожну подію перевіряє команда Sweezy перед публікацією."
       >
         <div className={styles.heroActions}>
@@ -107,9 +108,7 @@ export default async function EventsPage() {
 
       <section className={styles.ctaBand} aria-labelledby="events-cta-title">
         <div>
-          <h2 id="events-cta-title" className={styles.ctaTitle}>
-            Організовуєш <span className="mark">подію?</span>
-          </h2>
+          <DisplayTitle id="events-cta-title" title={["Організовуєш", "подію?"]} />
           <p className={styles.ctaText}>
             Додай її безкоштовно: після модерації подія з’явиться на сайті та в застосунку Sweezy.
           </p>
@@ -119,7 +118,7 @@ export default async function EventsPage() {
           <AppStoreButton cta="events-app-store" label="Афіша в застосунку" />
         </div>
       </section>
-      <p className={styles.note} style={{ marginTop: 24 }}>
+      <p className={styles.note} style={{ marginTop: 18 }}>
         Sweezy не є організатором подій. За зміст, ціни та проведення відповідають організатори.
       </p>
 

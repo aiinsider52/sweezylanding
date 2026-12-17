@@ -7,7 +7,7 @@
 
 .shell {
   width: 100%;
-  max-width: calc(1240px + var(--layout-gutter) * 2);
+  max-width: none;
   margin: 0 auto;
   padding: clamp(40px, 5vw, 64px) var(--layout-gutter) 24px;
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { APP_STORE_URL, SUPPORT_EMAIL, absoluteUrl } from "../../../../lib/site/config";
 import { APP_SCREENS } from "../_components/app-screens";
-import { AppStoreButton, Breadcrumbs, JsonLd, SectionHead } from "../_components/ui";
+import { DisplayTitle } from "../../../components/kit/Kit";
+import { AppBand, AppStoreButton, Breadcrumbs, JsonLd, SectionHead, kit } from "../_components/ui";
 import styles from "./app.module.css";
 import { DEFAULT_OG_IMAGE } from "../../../../lib/social";
 
@@ -82,12 +83,14 @@ export default function AppPage() {
 
       <header className={`wrap ${styles.hero}`}>
         <div className={styles.heroText}>
-          <p className="kicker">iPhone · Швейцарія · Німеччина · Австрія</p>
-          <h1 className={`display ${styles.title}`}>
-            Sweezy —<br /> <span className="mark">твій план</span><br /> у новій країні
+          <p className={kit.kicker}>iPhone · Швейцарія · Німеччина · Австрія</p>
+          <h1 className={`${kit.display} ${styles.title}`}>
+            Sweezy —<br /> <span className={kit.mark}>твій план</span><br /> у новій країні
           </h1>
-          <p className={styles.lead}>Гайди українською, карта, листи німецькою й свята твого кантону чи землі — в одному застосунку.</p>
-          <AppStoreButton cta="app-hero" />
+          <p className={`${kit.sub} ${styles.lead}`}>Гайди українською, карта, листи німецькою й свята твого кантону чи землі — в одному застосунку.</p>
+          <div className={kit.actions}>
+            <AppStoreButton cta="app-hero" />
+          </div>
         </div>
       </header>
 
@@ -109,35 +112,38 @@ export default function AppPage() {
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="features-title">
-        <SectionHead title={<span id="features-title">Що вміє</span>} />
+        <SectionHead id="features-title" title="Що вміє" />
         <ul role="list" className={styles.features}>
           {FEATURES.map((feature, index) => (
-            <li key={feature.title} className={styles.feature}>
-              <span className={styles.featureNo}>{String(index + 1).padStart(2, "0")}</span>
-              <h3 className={styles.featureTitle}>{feature.title}</h3>
-              <p className={styles.featureText}>{feature.text}</p>
+            <li key={feature.title} className={`${kit.tile} ${styles.feature}`} data-tone={index === 0 ? "dark" : "soft"}>
+              <span className={kit.tileTop}>
+                <span className={kit.tileIndex}>{String(index + 1).padStart(2, "0")}</span>
+              </span>
+              <h3 className={`${kit.tileTitle} ${styles.featureTitle}`}>{feature.title}</h3>
+              <p className={kit.tileText}>{feature.text}</p>
             </li>
           ))}
         </ul>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="faq-title">
-        <SectionHead title={<span id="faq-title">Питання</span>} />
         <div className={styles.faq}>
-          {FAQ.map((item) => (
-            <details key={item.q} className={styles.qa}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
+          <DisplayTitle id="faq-title" title="Питання" />
+          <div className={styles.faqList}>
+            {FAQ.map((item) => (
+              <details key={item.q} className={styles.qa}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className={`wrap ${styles.section}`}>
-        <div className={styles.final}>
-          <p className={`display ${styles.finalTitle}`}>Завантаж <span className="mark">Sweezy</span></p>
+        <AppBand title={["Завантаж", "Sweezy"]} phone>
           <AppStoreButton variant="lime" cta="app-footer" />
-        </div>
+        </AppBand>
       </section>
     </>
   );

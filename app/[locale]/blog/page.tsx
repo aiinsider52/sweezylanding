@@ -7,8 +7,9 @@ import { getPostsByLocale, isLocale } from "../../../lib/blog";
 import type { Locale } from "../../../lib/i18n";
 import { getPostArtwork, getPostImage, getPostImageAlt, getPostDisplayTitle } from "../../../lib/editorial";
 import { Breadcrumb } from "../../components/Breadcrumb";
+import { BlogFeed, type FeedPost } from "../../components/blog/BlogFeed";
+import { ArrowUpRight, DisplayTitle, PageHead, SectionHead, kit } from "../../components/kit/Kit";
 import journal from "./journal.module.css";
-import styles from "../editorial.module.css";
 
 const COPY: Record<
   Locale,
@@ -175,147 +176,126 @@ export default async function BlogIndexPage({
   const heroUi = HERO_UI[locale];
   const posts = await getPostsByLocale(locale);
   const [leadPost, ...remainingPosts] = posts;
+  const minutes = locale === "uk" ? "хв" : locale === "de" ? "Min." : "min";
+  const feed: FeedPost[] = remainingPosts.map((post) => {
+    const artwork = getPostArtwork(post.slug, locale);
+    return {
+      slug: post.slug,
+      topic: artwork.key,
+      href: `/${locale}/blog/${post.slug}`,
+      image: getPostImage(locale, post.slug),
+      alt: getPostImageAlt(locale, post.frontmatter.title, post.slug),
+      badge: artwork.label,
+      date: post.frontmatter.publishedAt,
+      dateText: formatDate(locale, post.frontmatter.publishedAt),
+      minutes: `${post.readingTimeMinutes} ${minutes}`,
+      title: getPostDisplayTitle(post.frontmatter.title),
+      description: post.frontmatter.description,
+    };
+  });
 
   return (
-    <main lang={locale} className={styles.page}>
-      <div className={journal.shell}>
-        <Breadcrumb items={[
-          { name: locale === "uk" ? "Головна" : locale === "de" ? "Start" : "Home", url: `/${locale}` },
-          { name: copy.eyebrow, url: `${BASE_URL}/${locale}/blog` },
-        ]} />
-        <header className={journal.intro}>
-          <div>
-            <p className={journal.eyebrow}>{copy.eyebrow}</p>
-            <h1>{copy.h1}</h1>
-            <p className={journal.description}>{copy.description}</p>
-          </div>
-          <a href="#latest" className={journal.libraryNote}>
-            <span className={journal.noteTop}>SWEEZY / JOURNAL <span aria-hidden>↙</span></span>
-            <strong>{String(posts.length).padStart(2, "0")}<span>{heroUi.count}</span></strong>
-            <span className={journal.noteBottom}>{copy.latest} <span aria-hidden>↓</span></span>
+    <main lang={locale} className={kit.page}>
+      <Breadcrumb items={[
+        { name: locale === "uk" ? "Головна" : locale === "de" ? "Start" : "Home", url: `/${locale}` },
+        { name: copy.eyebrow, url: `${BASE_URL}/${locale}/blog` },
+      ]} />
+      <PageHead
+        kicker={copy.eyebrow}
+        title={copy.h1}
+        sub={copy.description}
+        actions={
+          <nav className={journal.countries} aria-label={locale === "uk" ? "Гіди за країнами" : locale === "de" ? "Ratgeber nach Land" : "Guides by country"}>
+            <span>DACH /</span>
+            <Link href={`/${locale}/countries/switzerland`}><b>CH</b>{locale === "uk" ? "Швейцарія" : locale === "de" ? "Schweiz" : "Switzerland"} <span aria-hidden>↗</span></Link>
+            <Link href={`/${locale}/countries/germany`}><b>DE</b>{locale === "uk" ? "Німеччина" : locale === "de" ? "Deutschland" : "Germany"} <span aria-hidden>↗</span></Link>
+            <Link href={`/${locale}/countries/austria`}><b>AT</b>{locale === "uk" ? "Австрія" : locale === "de" ? "Österreich" : "Austria"} <span aria-hidden>↗</span></Link>
+          </nav>
+        }
+        aside={
+          <a href="#latest" className={journal.stat}>
+            <strong>{String(posts.length).padStart(2, "0")}</strong>
+            <span>{heroUi.count}</span>
+            <span className={journal.statLink}>{copy.latest} <span aria-hidden>↓</span></span>
           </a>
-        </header>
-        <nav className={journal.countryNav} aria-label={locale === "uk" ? "Гіди за країнами" : locale === "de" ? "Ratgeber nach Land" : "Guides by country"}>
-          <span>DACH /</span>
-          <Link href={`/${locale}/countries/switzerland`}>{locale === "uk" ? "Швейцарія" : locale === "de" ? "Schweiz" : "Switzerland"} <span>CH ↗</span></Link>
-          <Link href={`/${locale}/countries/germany`}>{locale === "uk" ? "Німеччина" : locale === "de" ? "Deutschland" : "Germany"} <span>DE ↗</span></Link>
-          <Link href={`/${locale}/countries/austria`}>{locale === "uk" ? "Австрія" : locale === "de" ? "Österreich" : "Austria"} <span>AT ↗</span></Link>
-        </nav>
+        }
+      />
 
-        {leadPost ? (
-          <>
-            <div className={styles.sectionHead} id="latest">
-              <h2>{copy.latest}</h2>
-              <span className={styles.eyebrow}>01</span>
+      {leadPost ? (
+        <section className={kit.section} id="latest" aria-labelledby="latest-title">
+          <SectionHead kicker="01" title={copy.latest} id="latest-title" />
+          <Link href={`/${locale}/blog/${leadPost.slug}`} className={journal.featured}>
+            <Image
+              src={getPostImage(locale, leadPost.slug)}
+              alt={getPostImageAlt(locale, leadPost.frontmatter.title, leadPost.slug)}
+              fill
+              priority
+              sizes="100vw"
+            />
+            <span className={journal.featuredShade} aria-hidden="true" />
+            <div className={journal.featuredCopy}>
+              <p className={journal.featuredTags}>
+                <span className={journal.glass}>{getPostArtwork(leadPost.slug, locale).label}</span>
+                <time dateTime={leadPost.frontmatter.publishedAt}>
+                  {formatDate(locale, leadPost.frontmatter.publishedAt)}
+                </time>
+                <span>{leadPost.readingTimeMinutes} {minutes}</span>
+              </p>
+              <h2>{getPostDisplayTitle(leadPost.frontmatter.title)}</h2>
+              <p>{leadPost.frontmatter.description}</p>
+              <span className={journal.featuredAction}>
+                {copy.readMore} →
+              </span>
             </div>
-            <Link href={`/${locale}/blog/${leadPost.slug}`} className={journal.featured}>
-              <div className={journal.featuredMedia}>
-                <Image
-                  src={getPostImage(locale, leadPost.slug)}
-                  alt={getPostImageAlt(locale, leadPost.frontmatter.title, leadPost.slug)}
-                  fill
-                  priority
-                  sizes="(max-width: 760px) 100vw, 55vw"
-                />
-              </div>
-              <div className={journal.featuredCopy}>
-                <div>
-                  <div className={styles.storyLabel}>
-                    <span>{getPostArtwork(leadPost.slug, locale).label}</span>
-                    <span>SWEEZY / 01</span>
-                  </div>
-                  <div className={styles.meta}>
-                    <time dateTime={leadPost.frontmatter.publishedAt}>
-                      {formatDate(locale, leadPost.frontmatter.publishedAt)}
-                    </time>
-                    <span>{leadPost.readingTimeMinutes} {locale === "uk" ? "хв" : locale === "de" ? "Min." : "min"}</span>
-                  </div>
-                  <h2>{getPostDisplayTitle(leadPost.frontmatter.title)}</h2>
-                  <p>{leadPost.frontmatter.description}</p>
-                </div>
-                <span className={journal.featuredAction}>
-                  {copy.readMore} →
-                </span>
-              </div>
-            </Link>
-          </>
-        ) : (
-          <p className="py-12 opacity-50">{copy.empty}</p>
-        )}
+          </Link>
+        </section>
+      ) : (
+        <p className={journal.empty}>{copy.empty}</p>
+      )}
 
-        {locale === "uk" ? (
-          <section aria-labelledby="ukrainian-start-title">
-            <div className={styles.sectionHead}>
-              <h2 id="ukrainian-start-title">Почніть звідси</h2>
-              <span className={styles.eyebrow}>Офіційні джерела · практичні кроки</span>
-            </div>
-            <div className={journal.startGrid}>
-              {UK_FEATURED.map((item, index) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={journal.startItem}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
-                    <span className={styles.eyebrow}>{item.eyebrow}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+      {locale === "uk" ? (
+        <section className={kit.section} aria-labelledby="ukrainian-start-title">
+          <SectionHead kicker="Офіційні джерела · практичні кроки" title="Почніть звідси" id="ukrainian-start-title" />
+          <ul className={`${kit.grid3} ${journal.startGrid}`}>
+            {UK_FEATURED.map((item, index) => (
+              <li key={item.href}>
+                <Link href={item.href} className={kit.tile} data-tone={index === 0 ? "dark" : "soft"}>
+                  <span className={kit.tileTop}>
+                    <span className={`${kit.tileIndex} ${journal.idx}`}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
+                  </span>
+                  <span className={journal.startKicker}>{item.eyebrow}</span>
+                  <h3 className={kit.tileTitle}>{item.title}</h3>
+                  <p className={kit.tileText}>{item.description}</p>
                 </Link>
-              ))}
-            </div>
-          </section>
-        ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
-        {remainingPosts.length ? (
-          <>
-            <div className={styles.sectionHead}>
-              <h2>{copy.articles}</h2>
-              <span className={styles.eyebrow}>02 — {String(posts.length).padStart(2, "0")}</span>
-            </div>
-            <div className={journal.postGrid}>
-              {remainingPosts.map((post) => {
-                const artwork = getPostArtwork(post.slug, locale);
-                return (
-                <Link
-                  key={post.slug}
-                  href={`/${locale}/blog/${post.slug}`}
-                  className={journal.postCard}
-                >
-                  <div className={journal.cardMedia}>
-                    <Image
-                      src={getPostImage(locale, post.slug)}
-                      alt={getPostImageAlt(locale, post.frontmatter.title, post.slug)}
-                      fill
-                      sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, (min-width: 1900px) 25vw, 33vw"
-                    />
-                    <span className={journal.imageTopic}>{artwork.label}</span>
-                  </div>
-                  <div className={journal.cardCopy}>
-                    <div className={styles.meta}>
-                      <time dateTime={post.frontmatter.publishedAt}>{formatDate(locale, post.frontmatter.publishedAt)}</time>
-                      <span>{post.readingTimeMinutes} {locale === "uk" ? "хв" : locale === "de" ? "Min." : "min"}</span>
-                    </div>
-                    <h2>{getPostDisplayTitle(post.frontmatter.title)}</h2>
-                    <p>{post.frontmatter.description}</p>
-                    <span className={journal.cardLink}>{copy.readMore} <span aria-hidden>↗</span></span>
-                  </div>
-                </Link>
-              )})}
-            </div>
-          </>
-        ) : null}
+      {remainingPosts.length ? (
+        <section className={kit.section} aria-labelledby="articles-title">
+          <SectionHead kicker={`02 — ${String(posts.length).padStart(2, "0")}`} title={copy.articles} id="articles-title" />
+          <BlogFeed
+            posts={feed}
+            readMore={copy.readMore}
+            allLabel={locale === "uk" ? "Усі" : locale === "de" ? "Alle" : "All"}
+            label={copy.articles}
+          />
+        </section>
+      ) : null}
 
-        <div className={styles.cta}>
+      <section className={kit.section} aria-labelledby="canton-guides-title">
+        <div className={journal.cta}>
           <div>
-            <p className={styles.eyebrow}>26 cantons · local detail</p>
-            <h2>{copy.exploreGuides}</h2>
-            <p className="mt-5 max-w-xl text-white/55">{copy.exploreGuidesDesc}</p>
+            <p className={kit.kicker}>26 cantons · local detail</p>
+            <DisplayTitle title={copy.exploreGuides} id="canton-guides-title" />
+            <p className={kit.sub}>{copy.exploreGuidesDesc}</p>
           </div>
-          <Link href={`/${locale}/guides`}>{copy.exploreGuides} →</Link>
+          <Link href={`/${locale}/guides`} className={kit.btnDark}>{copy.exploreGuides} →</Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

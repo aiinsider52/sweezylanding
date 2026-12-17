@@ -22,8 +22,10 @@ import { StarterKitBanner } from "../../../components/StarterKitBanner";
 import { LeadMagnetBanner } from "../../../components/LeadMagnetBanner";
 import { getPostImage, getPostImageAlt, getPostImageMetadata, getPostSocialImage, selectRelatedPosts, getPostDisplayTitle } from "../../../../lib/editorial";
 import { getUkrainianAuthorityRoute } from "../../../../data/authority-routes";
+import { DisplayTitle, SectionHead, kit } from "../../../components/kit/Kit";
+import { PostCard } from "../../../components/blog/PostCard";
+import blog from "../../../components/blog/blog.module.css";
 import styles from "../../editorial.module.css";
-import journal from "../journal.module.css";
 
 function formatDate(locale: Locale, value: string) {
   return new Date(value).toLocaleDateString(
@@ -173,35 +175,18 @@ export default async function BlogPostPage({
       },
     },
     components: {
-      h1: (props) => <h1 className="mt-8 font-bold tracking-tight type-page-title" {...props} />,
-      h2: (props) => <h2 className="mt-10 font-semibold tracking-tight type-section-title" {...props} />,
-      h3: (props) => <h3 className="mt-8 font-semibold tracking-tight type-card-title" {...props} />,
-      p: (props) => <p className="mt-4 leading-8 text-white/70" {...props} />,
-      ul: (props) => <ul className="mt-4 list-disc space-y-2 pl-6 text-white/70" {...props} />,
-      ol: (props) => <ol className="mt-4 list-decimal space-y-2 pl-6 text-white/70" {...props} />,
-      li: (props) => <li {...props} />,
       a: (props) => (
         <a
           {...props}
-          className="text-accent-green underline underline-offset-4"
           target={props.href?.startsWith("http") ? "_blank" : undefined}
           rel={props.href?.startsWith("http") ? "noreferrer noopener" : undefined}
         />
       ),
-      blockquote: (props) => (
-        <blockquote className="mt-6 border-l-2 border-accent-green/50 pl-4 italic text-white/65" {...props} />
-      ),
-      code: (props) => <code className="rounded bg-white/10 px-1.5 py-0.5 text-sm" {...props} />,
       table: (props) => (
-        <div className="mt-6 overflow-x-auto rounded-xl border border-white/10">
-          <table className="w-full border-collapse text-left text-sm" {...props} />
+        <div className={styles.tableWrap}>
+          <table {...props} />
         </div>
       ),
-      thead: (props) => <thead className="bg-white/[0.06] text-white" {...props} />,
-      tbody: (props) => <tbody className="divide-y divide-white/10" {...props} />,
-      tr: (props) => <tr className="divide-x divide-white/10" {...props} />,
-      th: (props) => <th className="px-4 py-3 font-semibold" {...props} />,
-      td: (props) => <td className="px-4 py-3 text-white/65" {...props} />,
     },
   });
 
@@ -289,60 +274,60 @@ export default async function BlogPostPage({
         })),
       }
     : null;
+  const isBusiness = /biznes|samozaynyatist|einzelfirma|gmbh/.test(post.slug);
+  const reviewedAt = post.frontmatter.reviewedAt ?? post.frontmatter.updatedAt ?? post.frontmatter.publishedAt;
+  const hasEvidence = Boolean(post.frontmatter.officialSources?.length || post.frontmatter.changeLog?.length);
+
   return (
     <main lang={locale} className={styles.page}>
       <JsonLd data={[articleJsonLd, { "@context": "https://schema.org", "@type": "WebPage", url: canonicalUrl, inLanguage: locale, primaryImageOfPage: articleJsonLd.image }]} />
       {authorityRouteJsonLd ? <JsonLd data={authorityRouteJsonLd} /> : null}
-      <article className={styles.articleShell}>
-        <header className={journal.articleHero}>
-          <div className={journal.articleIntro}>
-            <div>
-              <Breadcrumb items={breadcrumbItems} />
-              <div className={styles.meta}>
-                <time dateTime={post.frontmatter.publishedAt}>
-                  {formatDate(locale, post.frontmatter.publishedAt)}
-                </time>
-                <span>
-                  {post.readingTimeMinutes}{" "}
-                  {locale === "uk" ? "хв читання" : locale === "de" ? "Min. Lesezeit" : "min read"}
-                </span>
-                <span>{post.frontmatter.category ?? "Sweezy field note"}</span>
-              </div>
-              <h1>{getPostDisplayTitle(post.frontmatter.title)}</h1>
-              <p>{post.frontmatter.description}</p>
-            </div>
-            <div className="flex flex-wrap items-end justify-between gap-5 border-t border-white/15 pt-6 text-sm text-white/55">
+      <article>
+        <Breadcrumb items={breadcrumbItems} />
+        <header className={styles.head} data-photo="true">
+          <div className={styles.headCopy}>
+            <p className={kit.kicker}>{post.frontmatter.category ?? "Sweezy field note"}</p>
+            <DisplayTitle as="h1" size="page" title={getPostDisplayTitle(post.frontmatter.title)} className={styles.headTitle} />
+            <p className={kit.sub}>{post.frontmatter.description}</p>
+            <p className={styles.metaChips}>
+              <time dateTime={post.frontmatter.publishedAt}>
+                {formatDate(locale, post.frontmatter.publishedAt)}
+              </time>
+              <span>
+                {post.readingTimeMinutes}{" "}
+                {locale === "uk" ? "хв читання" : locale === "de" ? "Min. Lesezeit" : "min read"}
+              </span>
+            </p>
+            <dl className={styles.byline}>
               <div>
-                <span className={styles.eyebrow}>By</span>
-                <Link href={`/${locale}/authors/sweezy-team`} className="mt-2 block font-semibold text-white">
-                  {post.frontmatter.author}
-                </Link>
+                <dt>By</dt>
+                <dd>
+                  <Link href={`/${locale}/authors/sweezy-team`}>{post.frontmatter.author}</Link>
+                </dd>
               </div>
-              <div className="text-right">
-                <span className={styles.eyebrow}>{articleCopy.updated}</span>
-                <strong className="mt-2 block text-white">
-                  {formatDate(locale, post.frontmatter.updatedAt ?? post.frontmatter.publishedAt)}
-                </strong>
+              <div>
+                <dt>{articleCopy.updated}</dt>
+                <dd>{formatDate(locale, post.frontmatter.updatedAt ?? post.frontmatter.publishedAt)}</dd>
               </div>
-            </div>
+            </dl>
           </div>
-          <div className={journal.articleVisual}>
+          <div className={styles.headPhoto}>
             <Image
               src={getPostImage(locale, post.slug)}
               alt={getPostImageAlt(locale, post.frontmatter.title, post.slug)}
               fill
               priority
-              sizes="(max-width: 1100px) 100vw, 50vw"
+              sizes="(max-width: 900px) 100vw, 46vw"
             />
           </div>
         </header>
 
         {post.frontmatter.summaryAnswer ? (
-          <section className={styles.answerPanel} aria-labelledby="article-short-answer">
+          <section className={styles.answer} data-single={hasEvidence ? undefined : "true"} aria-labelledby="article-short-answer">
             <div className={styles.answerMain}>
-              <span className={styles.eyebrow}>{articleCopy.answer}</span>
+              <p className={kit.kicker}>{articleCopy.answer}</p>
               <h2 id="article-short-answer">{post.frontmatter.summaryAnswer}</h2>
-              <dl className={styles.answerFacts}>
+              <dl className={styles.facts}>
                 {post.frontmatter.appliesTo ? (
                   <div>
                     <dt>{articleCopy.appliesTo}</dt>
@@ -358,60 +343,57 @@ export default async function BlogPostPage({
                 <div>
                   <dt>{articleCopy.updated}</dt>
                   <dd>
-                    <time dateTime={post.frontmatter.reviewedAt ?? post.frontmatter.updatedAt ?? post.frontmatter.publishedAt}>
-                      {formatDate(
-                        locale,
-                        post.frontmatter.reviewedAt ??
-                          post.frontmatter.updatedAt ??
-                          post.frontmatter.publishedAt,
-                      )}
-                    </time>
+                    <time dateTime={reviewedAt}>{formatDate(locale, reviewedAt)}</time>
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <div className={styles.answerEvidence}>
-              {post.frontmatter.officialSources?.length ? (
-                <div>
-                  <span className={styles.eyebrow}>{articleCopy.sources}</span>
-                  <ol className={styles.sourceList}>
-                    {post.frontmatter.officialSources.map((source) => (
-                      <li key={source.url}>
-                        <a href={source.url} target="_blank" rel="noreferrer noopener">
-                          {source.name} <span aria-hidden>↗</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : null}
+            {hasEvidence ? (
+              <div className={styles.answerSide}>
+                {post.frontmatter.officialSources?.length ? (
+                  <div>
+                    <p className={kit.kicker}>{articleCopy.sources}</p>
+                    <ol className={styles.sourceList}>
+                      {post.frontmatter.officialSources.map((source) => (
+                        <li key={source.url}>
+                          <a href={source.url} target="_blank" rel="noreferrer noopener">
+                            {source.name} <span aria-hidden>↗</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null}
 
-              {post.frontmatter.changeLog?.length ? (
-                <div className={styles.changeLog}>
-                  <span className={styles.eyebrow}>{articleCopy.changes}</span>
-                  <ol>
-                    {post.frontmatter.changeLog.map((entry) => (
-                      <li key={`${entry.date}-${entry.note}`}>
-                        <time dateTime={entry.date}>{formatDate(locale, entry.date)}</time>
-                        <p>{entry.note}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : null}
-            </div>
+                {post.frontmatter.changeLog?.length ? (
+                  <div className={styles.changeLog}>
+                    <p className={kit.kicker}>{articleCopy.changes}</p>
+                    <ol>
+                      {post.frontmatter.changeLog.map((entry) => (
+                        <li key={`${entry.date}-${entry.note}`}>
+                          <time dateTime={entry.date}>{formatDate(locale, entry.date)}</time>
+                          <p>{entry.note}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </section>
         ) : null}
 
         {authorityRoute ? (
-          <nav className={styles.authorityRoute} aria-labelledby="ukrainian-authority-route-title">
-            <div className={styles.authorityRouteHead}>
-              <span className={styles.eyebrow}>Sweezy · перевірений маршрут</span>
-              <h2 id="ukrainian-authority-route-title">Від статусу до життя у Швейцарії</h2>
+          <nav className={styles.route} aria-labelledby="ukrainian-authority-route-title">
+            <div className={styles.routeHead}>
+              <div>
+                <p className={styles.routeKicker}>Sweezy · перевірений маршрут</p>
+                <DisplayTitle title="Від статусу до життя у Швейцарії" id="ukrainian-authority-route-title" className={styles.routeTitle} />
+              </div>
               <p>Оберіть свій наступний крок: документи, реєстрація, робота, страхування або підтримка спільноти.</p>
             </div>
-            <ol>
+            <ol className={styles.routeSteps}>
               {authorityRoute.map((step, index) => {
                 const current = step.href === `/${locale}/blog/${post.slug}`;
                 return (
@@ -426,77 +408,87 @@ export default async function BlogPostPage({
           </nav>
         ) : null}
 
-        <div className={styles.articleLayout}>
-          <aside className={styles.articleRail}>
-            <div className={styles.articleRailBlock}>
-              <span className={styles.eyebrow}>{COPY[locale].blog}</span>
-              <strong>{post.frontmatter.category ?? "Relocation guide"}</strong>
-            </div>
-            <div className={styles.articleRailBlock}>
-              <span className={styles.eyebrow}>{articleCopy.updated}</span>
-              <strong>{formatDate(locale, post.frontmatter.updatedAt ?? post.frontmatter.publishedAt)}</strong>
-            </div>
-            <div className={styles.articleRailBlock}>
-              <Link href={`/${locale}/blog`} className="text-sm font-semibold">← {COPY[locale].blog}</Link>
+        <div className={styles.layout}>
+          <aside className={styles.rail}>
+            <div className={styles.railCard}>
+              <div className={styles.railItem}>
+                <span className={styles.label}>{COPY[locale].blog}</span>
+                <strong>{post.frontmatter.category ?? "Relocation guide"}</strong>
+              </div>
+              <div className={styles.railItem}>
+                <span className={styles.label}>{articleCopy.updated}</span>
+                <strong>{formatDate(locale, post.frontmatter.updatedAt ?? post.frontmatter.publishedAt)}</strong>
+              </div>
+              <Link href={`/${locale}/blog`} className={styles.railBack}>← {COPY[locale].blog}</Link>
             </div>
           </aside>
 
-          <div className={styles.articleBody}>{content}</div>
+          <div className={styles.prose}>{content}</div>
 
-          <aside className={styles.articleAside}>
-            <span className={styles.index}>✓</span>
+          <aside className={`${styles.side} ${styles.sideCard}`}>
+            <span className={styles.sideIcon} aria-hidden="true">✓</span>
             <h2>{articleCopy.editorial}</h2>
-            <Link href={`/${locale}/editorial`} className="mt-8 inline-flex text-sm font-bold">
+            <Link href={`/${locale}/editorial`} className={kit.btnLime}>
               {articleCopy.editorialLink} →
             </Link>
           </aside>
         </div>
 
-        {/biznes|samozaynyatist|einzelfirma|gmbh/.test(post.slug) ? <LeadMagnetBanner locale={locale} asset="business-ch" placement="business-article" /> : <StarterKitBanner locale={locale} />}
+        {isBusiness ? (
+          <div className={styles.block}><LeadMagnetBanner locale={locale} asset="business-ch" placement="business-article" /></div>
+        ) : (
+          <div className={styles.bleed}><StarterKitBanner locale={locale} /></div>
+        )}
 
-        <CommunityInvite locale={locale} placement="blog-community" context={/biznes|samozaynyatist|einzelfirma|gmbh/.test(post.slug) ? "business" : /posluhy|avtoservis/.test(post.slug) ? "services" : "general"} />
+        <div className={styles.block}>
+          <CommunityInvite locale={locale} placement="blog-community" context={isBusiness ? "business" : /posluhy|avtoservis/.test(post.slug) ? "services" : "general"} />
+        </div>
 
         {relatedPosts.length > 0 ? (
-          <section className="mt-24 border-t border-black/15 pt-8" aria-labelledby="related-articles-title">
-            <div className={styles.sectionHead}>
-              <h2 id="related-articles-title">{articleCopy.related}</h2>
-              <span className={styles.eyebrow}>Next route</span>
-            </div>
-            <div className={journal.relatedGrid}>
+          <section className={styles.section} aria-labelledby="related-articles-title">
+            <SectionHead kicker="Next route" title={articleCopy.related} id="related-articles-title" />
+            <ul className={`${blog.grid} ${blog.trio}`}>
               {relatedPosts.map((relatedPost, index) => (
-                <Link
-                  key={relatedPost.slug}
-                  href={`/${locale}/blog/${relatedPost.slug}`}
-                  className={journal.relatedCard}
-                >
-                  <div className={journal.relatedImage}>
-                    <Image src={getPostImage(locale, relatedPost.slug)} alt={getPostImageAlt(locale, relatedPost.frontmatter.title, relatedPost.slug)} fill sizes="(max-width: 620px) 100vw, 33vw" />
-                  </div>
-                  <div className={journal.relatedCopy}>
-                    <span className={styles.eyebrow}>{String(index + 1).padStart(2, "0")}</span>
-                    <h3>{getPostDisplayTitle(relatedPost.frontmatter.title)}</h3>
-                    <span>{articleCopy.read} <span aria-hidden>↗</span></span>
-                  </div>
-                </Link>
+                <li key={relatedPost.slug}>
+                  <PostCard
+                    as="h3"
+                    cta={articleCopy.read}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                    post={{
+                      href: `/${locale}/blog/${relatedPost.slug}`,
+                      image: getPostImage(locale, relatedPost.slug),
+                      alt: getPostImageAlt(locale, relatedPost.frontmatter.title, relatedPost.slug),
+                      title: getPostDisplayTitle(relatedPost.frontmatter.title),
+                      badge: String(index + 1).padStart(2, "0"),
+                    }}
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ) : null}
 
-        <div className={`${styles.cta} ${styles.companionCta}`}>
-          <div>
-            <p className={styles.eyebrow}>26 cantons · local detail</p>
-            <h2>
-              {locale === "uk"
-                ? "Знайдіть свій кантон."
-                : locale === "de"
-                  ? "Finden Sie Ihren Kanton."
-                  : "Find your canton."}
-            </h2>
+        <section className={styles.section} aria-labelledby="find-canton-title">
+          <div className={styles.cta}>
+            <div className={styles.ctaCopy}>
+              <p className={kit.kicker}>26 cantons · local detail</p>
+              <DisplayTitle
+                id="find-canton-title"
+                title={
+                  locale === "uk"
+                    ? "Знайдіть свій кантон."
+                    : locale === "de"
+                      ? "Finden Sie Ihren Kanton."
+                      : "Find your canton."
+                }
+              />
+              <div className={kit.actions}>
+                <Link href={`/${locale}/guides`} className={kit.btnDark}>{locale === "uk" ? "Гіди" : "Guides"} →</Link>
+              </div>
+            </div>
+            <SweezyCompanion locale={locale} pose="article-reader" className={styles.ctaCompanion} />
           </div>
-          <Link href={`/${locale}/guides`}>{locale === "uk" ? "Гіди" : "Guides"} →</Link>
-          <SweezyCompanion locale={locale} pose="article-reader" className={styles.ctaCompanion} />
-        </div>
+        </section>
       </article>
     </main>
   );

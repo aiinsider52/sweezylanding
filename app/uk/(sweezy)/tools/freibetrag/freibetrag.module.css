@@ -1,53 +1,65 @@
+/* Calculator: inputs in a soft card, the result on a dark card with a lime total. */
 .calc {
   display: grid;
-  gap: 28px;
+  gap: 14px;
 }
 
 .form {
   display: grid;
   gap: 18px;
   align-content: start;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 28px;
+  background: var(--theme-raised);
 }
 
 .field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .label {
+  color: var(--theme-text);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .hint {
+  color: var(--theme-muted);
   font-size: 13px;
-  color: var(--muted);
+  line-height: 1.45;
 }
 
 .input {
   width: 100%;
-  min-height: 56px;
-  padding: 10px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--surface);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 24px;
+  min-height: 64px;
+  padding: 10px 20px;
+  border: 1px solid var(--theme-line);
+  border-radius: 18px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.input:hover {
+  border-color: var(--theme-line-strong);
 }
 
 .input::placeholder {
-  font-family: var(--font-body);
-  font-weight: 400;
+  color: var(--theme-muted);
   font-size: 17px;
-  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .input:focus {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
-  border-color: var(--ink);
+  outline: none;
+  border-color: var(--theme-text);
+  box-shadow: 0 0 0 3px rgba(var(--theme-ink-rgb), .12);
 }
 
 .toggle {
@@ -55,7 +67,11 @@
   align-items: flex-start;
   gap: 12px;
   min-height: 44px;
-  font-size: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--theme-surface);
+  font-size: 15px;
+  line-height: 1.45;
   cursor: pointer;
 }
 
@@ -63,46 +79,50 @@
   flex-shrink: 0;
   width: 22px;
   height: 22px;
-  margin: 2px 0 0;
-  accent-color: var(--ink);
+  margin: 0;
+  accent-color: #111110;
+}
+
+html:global(.dark) .toggle input {
+  accent-color: var(--theme-lime);
 }
 
 .warning {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
   background: var(--warn-bg);
   font-size: 14px;
 }
 
 .result {
-  padding: clamp(20px, 4vw, 32px);
-  border-radius: var(--radius);
-  background: var(--inverse);
-  color: var(--on-inverse);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: #111110;
+  color: #fff;
 }
 
 .resultLabel {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  margin: 0;
+  color: var(--theme-lime);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--lime);
 }
 
 .total {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(44px, 9vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  margin-top: 10px;
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }
 
 .breakdown,
 .summary {
   display: grid;
-  margin: 20px 0 0;
+  margin: 24px 0 0;
 }
 
 .breakdown div,
@@ -110,14 +130,14 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 0;
-  border-top: 1px solid color-mix(in srgb, var(--on-inverse) 18%, transparent);
+  padding: 12px 0;
+  border-top: 1px solid rgb(255 255 255 / .12);
   font-size: 15px;
 }
 
 .breakdown dt,
 .summary dt {
-  color: color-mix(in srgb, var(--on-inverse) 78%, transparent);
+  color: rgb(255 255 255 / .66);
 }
 
 .breakdown dd,
@@ -128,24 +148,65 @@
   white-space: nowrap;
 }
 
+.summary {
+  margin-top: 8px;
+}
+
 .summary div {
   font-size: 16px;
 }
 
+.summary dt {
+  color: #fff;
+  font-weight: 600;
+}
+
 .summary dd {
-  color: var(--lime);
+  color: var(--theme-lime);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+html:global(.dark) .summary dd {
+  color: var(--theme-lime);
 }
 
 .explain {
-  margin-top: 14px;
+  margin-top: 16px;
+  color: rgb(255 255 255 / .6);
   font-size: 14px;
-  color: color-mix(in srgb, var(--on-inverse) 72%, transparent);
+  line-height: 1.55;
+}
+
+html:global(.dark) .result {
+  background: var(--theme-raised);
+  color: var(--theme-text);
+}
+
+html:global(.dark) .breakdown div,
+html:global(.dark) .summary div {
+  border-top-color: var(--theme-line);
+}
+
+html:global(.dark) .breakdown dt,
+html:global(.dark) .explain {
+  color: var(--theme-body);
+}
+
+html:global(.dark) .summary dt {
+  color: var(--theme-text);
 }
 
 @media (min-width: 900px) {
   .calc {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 48px;
     align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .form,
+  .result {
+    border-radius: 24px;
   }
 }

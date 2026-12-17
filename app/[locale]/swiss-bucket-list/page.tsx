@@ -8,6 +8,7 @@ import { getTravelKitPlaces, travelKitCopy } from "../../../data/travel-kit";
 import { DownloadLink } from "../../components/DownloadLink";
 import { TravelKitBanner } from "../../components/TravelKitBanner";
 import { JsonLd } from "../../components/seo/JsonLd";
+import { DisplayTitle, SectionHead, kit } from "../../components/kit/Kit";
 import { TravelChecklist } from "./TravelChecklist";
 import styles from "../../components/TravelKit.module.css";
 
@@ -27,11 +28,19 @@ export default function TravelKitPage({ params }: { params: { locale: string } }
     <TravelKitBanner locale={locale} headingAs="h1" />
     <div className={styles.shell}>
       <section id="travel-checklist" className={styles.selection} aria-labelledby="travel-list-title">
-        <header className={styles.sectionHeader}><p className={styles.eyebrow}>THE SWEEZY LIST / 01—08</p><h2 id="travel-list-title">{copy.listTitle}</h2><p>{copy.listBody}</p></header>
+        <SectionHead kicker="THE SWEEZY LIST / 01—08" title={copy.listTitle} sub={copy.listBody} id="travel-list-title" />
         <TravelChecklist places={places} copy={{ selected: copy.selected, select: copy.select, reset: copy.reset, saved: copy.saved, unavailable: copy.unavailable, season: copy.season, duration: copy.duration, read: copy.read, official: copy.official }} />
       </section>
-      <section className={styles.planner}><div><p className={styles.eyebrow}>NEXT / YOUR DAY OUT</p><h2>{copy.planner}</h2><p>{copy.plannerBody}</p><Link href={`/${locale}/planning`}>{locale === "uk" ? "Спланувати поїздку" : locale === "de" ? "Ausflug planen" : "Plan your trip"} ↗</Link></div><ol>{copy.tasks.map((task) => <li key={task}>{task}</li>)}</ol></section>
-      <p className={styles.note}>{copy.note}</p>
+      <section className={styles.planner}>
+        <div>
+          <p className={styles.eyebrow}>NEXT / YOUR DAY OUT</p>
+          <DisplayTitle title={copy.planner} />
+          <p>{copy.plannerBody}</p>
+          <Link href={`/${locale}/planning`} className={kit.btnDark}>{locale === "uk" ? "Спланувати поїздку" : locale === "de" ? "Ausflug planen" : "Plan your trip"} ↗</Link>
+        </div>
+        <ol>{copy.tasks.map((task) => <li key={task}>{task}</li>)}</ol>
+      </section>
+      <p className={styles.note}><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.6" /><path d="M10 9v4.5M10 6.5h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>{copy.note}</p>
       <section className={styles.sources}><h2>{copy.sources}</h2><ul>{places.map((place) => <li key={place.slug}><a href={place.source.url} target="_blank" rel="noreferrer noopener">{place.title} · {place.source.name} ↗</a></li>)}</ul><p>{copy.reviewed}</p></section>
       <div className={styles.bottomLinks}><DownloadLink asset="travel-kit" locale={locale} placement="travel-kit-page">{copy.download} ↓</DownloadLink><Link href={`/${locale}/places`}>{copy.all} ↗</Link><Link href={`/${locale}/starter-kit`}>{copy.firstWeek} ↗</Link></div>
     </div>

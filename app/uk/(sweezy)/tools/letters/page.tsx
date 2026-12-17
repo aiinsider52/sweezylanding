@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, Disclaimer, JsonLd, PageHero, SectionHead } from "../../_components/ui";
+import { ArrowUpRight } from "../../../../components/kit/Kit";
+import { Breadcrumbs, Disclaimer, JsonLd, PageHero, SectionHead, kit } from "../../_components/ui";
 import { LETTER_TEMPLATES } from "../../../../../lib/site/letters";
 import { ToolCta } from "../_components/ToolCta";
 import { webAppJsonLd } from "../_lib/jsonld";
@@ -30,19 +31,22 @@ export default function LettersPage() {
 
       <PageHero
         kicker="Інструменти · CH · DE · AT"
-        title={<>Лист <span className="mark">німецькою</span></>}
+        title={["Лист", "німецькою"]}
         lead="Оберіть тип листа й країну, заповніть поля з українськими підказками — і отримаєте готовий текст німецькою. Скопіюйте його або збережіть як PDF для друку."
       />
 
       <LetterGenerator />
 
       <section className={tools.section} aria-labelledby="letter-types">
-        <SectionHead title={<span id="letter-types">Окремо про кожен лист</span>} />
+        <SectionHead id="letter-types" title="Окремо про кожен лист" />
         <ul role="list" className={styles.typeList}>
-          {LETTER_TEMPLATES.map((template) => (
+          {LETTER_TEMPLATES.map((template, index) => (
             <li key={template.id}>
-              <Link href={`/uk/tools/letters/${template.slug}`} className={styles.typeLink}>
-                <span className={styles.typeGerman} lang="de">{template.german}</span>
+              <Link href={`/uk/tools/letters/${template.slug}`} className={`${kit.tile} ${styles.typeLink}`} data-tone={index === 0 ? "dark" : "soft"}>
+                <span className={kit.tileTop}>
+                  <span className={styles.typeGerman} lang="de">{template.german}</span>
+                  <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
+                </span>
                 <span className={styles.typeTitle}>{template.label}</span>
                 <span className={styles.typeText}>{template.intro}</span>
               </Link>

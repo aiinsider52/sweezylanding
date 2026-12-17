@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/seo/JsonLd";
+import { ArrowUpRight, DisplayTitle, kit } from "../../components/kit/Kit";
+import styles from "./status.module.css";
 
 const BASE_URL = "https://www.sweezy.world";
 const URL = `${BASE_URL}/uk/status-s-updates`;
@@ -78,46 +80,44 @@ export default function StatusSUpdatesPage() {
   };
 
   return (
-    <main lang="uk" className="min-h-screen bg-dark-900 text-white">
+    <main lang="uk" className={styles.page}>
       <JsonLd data={schema} />
-      <article className="site-shell site-content">
-        <Link href="/uk/blog" className="text-sm text-white/45 transition-colors hover:text-white">
+      <article className={styles.wrap}>
+        <Link href="/uk/blog" className={styles.back}>
           ← Усі гіди
         </Link>
 
-        <header className="site-page-header">
-          <p className="text-xs font-semibold tracking-[.22em] text-accent-green">STATUS S · LIVE TRACKER</p>
-          <h1 className="mt-5 font-bold tracking-tight type-page-title">
-            Статус S: що змінилося і що діє зараз
-          </h1>
-          <p className="mt-7 text-lg leading-8 text-white/65">
+        <header className={styles.head}>
+          <p className={kit.kicker}>STATUS S · LIVE TRACKER</p>
+          <DisplayTitle as="h1" size="page" title={["Статус S: що змінилося", "і що діє зараз"]} />
+          <p className={`${kit.sub} ${styles.lead}`}>
             Коротка відповідь: статус S чинний до 4 березня 2027 року. Рішення про період після цієї дати ще не остаточне. Нижче — тільки перевірені події, першоджерела й конкретні наступні кроки.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3 text-sm">
-            <span className="rounded-full bg-accent-green px-4 py-2 font-semibold text-black">Оновлено 3 серпня 2026</span>
-            <span className="rounded-full border border-white/15 px-4 py-2 text-white/65">Юрисдикція: Швейцарія</span>
-            <span className="rounded-full border border-white/15 px-4 py-2 text-white/65">Для людей з України</span>
+          <div className={styles.chips}>
+            <span className={styles.chipLime}>Оновлено 3 серпня 2026</span>
+            <span className={styles.chip}>Юрисдикція: Швейцарія</span>
+            <span className={styles.chip}>Для людей з України</span>
           </div>
         </header>
 
-        <section className="py-12" aria-labelledby="updates-heading">
-          <h2 id="updates-heading" className="font-semibold tracking-tight type-section-title">Хронологія</h2>
-          <div className="mt-7 space-y-4">
+        <section className={styles.section} aria-labelledby="updates-heading">
+          <DisplayTitle id="updates-heading" title="Хронологія" />
+          <div className={styles.timeline}>
             {updates.map((update, index) => (
-              <article key={`${update.date}-${update.title}`} className="grid gap-6 rounded-3xl border border-white/10 bg-white/[.035] p-6 md:grid-cols-[9rem_1fr] md:p-8">
-                <div>
-                  <span className="text-xs font-bold tracking-[.16em] text-accent-green">{update.label}</span>
-                  <time dateTime={update.date} className="mt-3 block text-sm text-white/45">{update.date.split("-").reverse().join(".")}</time>
-                  <span className="mt-5 block text-xs text-white/25">0{index + 1}</span>
+              <article key={`${update.date}-${update.title}`} className={styles.update} data-tone={index === 0 ? "dark" : undefined}>
+                <div className={styles.updateSide}>
+                  <span className={styles.label}>{update.label}</span>
+                  <time dateTime={update.date} className={styles.date}>{update.date.split("-").reverse().join(".")}</time>
+                  <span className={styles.index}>0{index + 1}</span>
                 </div>
-                <div>
-                  <h3 className="font-semibold tracking-tight type-card-title">{update.title}</h3>
-                  <p className="mt-4 leading-7 text-white/65">{update.summary}</p>
-                  <div className="mt-5 rounded-2xl bg-accent-green/10 p-4">
-                    <p className="text-xs font-bold tracking-[.14em] text-accent-green">ЩО РОБИТИ</p>
-                    <p className="mt-2 leading-7 text-white/75">{update.action}</p>
+                <div className={styles.updateBody}>
+                  <h3 className={styles.updateTitle}>{update.title}</h3>
+                  <p className={styles.summary}>{update.summary}</p>
+                  <div className={styles.action}>
+                    <p className={styles.actionLabel}>ЩО РОБИТИ</p>
+                    <p className={styles.actionText}>{update.action}</p>
                   </div>
-                  <a href={update.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-5 inline-flex text-sm font-semibold text-accent-green underline underline-offset-4">
+                  <a href={update.sourceUrl} target="_blank" rel="noreferrer noopener" className={styles.source}>
                     {update.sourceName} →
                   </a>
                 </div>
@@ -126,18 +126,24 @@ export default function StatusSUpdatesPage() {
           </div>
         </section>
 
-        <section className="grid gap-4 border-t border-white/10 py-12 md:grid-cols-2">
-          <Link href="/uk/blog/status-s-shveytcariya-povnyy-gid" className="rounded-3xl bg-accent-green p-7 text-black transition-transform hover:-translate-y-1">
-            <span className="text-xs font-bold tracking-[.16em]">ПОВНИЙ ГІД</span>
-            <h2 className="mt-8 font-bold type-section-title">Статус S: права, документи, робота й страхування</h2>
+        <section className={styles.links}>
+          <Link href="/uk/blog/status-s-shveytcariya-povnyy-gid" className={`${kit.tile} ${styles.linkTile}`} data-tone="dark">
+            <span className={kit.tileTop}>
+              <span className={styles.linkLabel}>ПОВНИЙ ГІД</span>
+              <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
+            </span>
+            <h2 className={styles.linkTitle}>Статус S: права, документи, робота й страхування</h2>
           </Link>
-          <Link href="/uk/blog/status-s-pislya-bereznya-2027" className="rounded-3xl border border-white/10 bg-white/[.035] p-7 transition-transform hover:-translate-y-1">
-            <span className="text-xs font-bold tracking-[.16em] text-white/45">ПІСЛЯ 2027</span>
-            <h2 className="mt-8 font-bold type-section-title">Що відомо про сценарії після березня 2027</h2>
+          <Link href="/uk/blog/status-s-pislya-bereznya-2027" className={`${kit.tile} ${styles.linkTile}`}>
+            <span className={kit.tileTop}>
+              <span className={styles.linkLabel}>ПІСЛЯ 2027</span>
+              <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
+            </span>
+            <h2 className={styles.linkTitle}>Що відомо про сценарії після березня 2027</h2>
           </Link>
         </section>
 
-        <p className="pb-10 text-sm leading-6 text-white/40">
+        <p className={styles.disclaimer}>
           Sweezy — практичний путівник, не державний орган і не персональна юридична консультація. Для рішення у вашій справі перевіряйте відповідальний кантон та SEM.
         </p>
       </article>

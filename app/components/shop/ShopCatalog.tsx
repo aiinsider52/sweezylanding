@@ -11,6 +11,7 @@ import { useShopSelection } from "./useShopSelection";
 import { CheckoutButton } from "./CheckoutButton";
 import { CHECKOUT_COPY } from "../../../data/shop-checkout-copy";
 import { formatShopPrice, shopPrice } from "../../../data/shop-prices";
+import { DisplayTitle } from "../kit/Kit";
 import styles from "../../[locale]/shop/shop.module.css";
 
 // One everyday scene per category for the mood tiles.
@@ -37,7 +38,7 @@ export function ShopCatalog({ locale, checkoutEnabled = false }: { locale: Local
   };
   return <>
     <section className={styles.moods} aria-labelledby="mood-heading">
-      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>THE SWISS EDIT / 01</p><h2 id="mood-heading">{c.moodTitle}</h2><p>{c.moodBody}</p></div></div>
+      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>{SHOP_CATEGORIES.length} {c.stats[1][1]}</p><DisplayTitle id="mood-heading" title={c.moodTitle} /><p>{c.moodBody}</p></div></div>
       <div className={styles.moodGrid}>
         {SHOP_CATEGORIES.map(key => {
           const cover = shopProduct(MOOD_COVERS[key]) ?? SHOP_PRODUCTS.find(p => p.category === key)!;
@@ -49,7 +50,7 @@ export function ShopCatalog({ locale, checkoutEnabled = false }: { locale: Local
       </div>
     </section>
     <section id="collection" className={styles.collection} aria-labelledby="collection-heading">
-      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>THE SWISS EDIT / 02</p><h2 id="collection-heading">{c.collection}</h2><p>{c.collectionNote}</p></div><a href="#my-selection" className={styles.selectionLink}>{c.selectionLink}<span>{selected.length}</span></a></div>
+      <div className={styles.sectionHead}><div><p className={styles.eyebrow}>{SHOP_PRODUCTS.length} {c.stats[0][1]}</p><DisplayTitle id="collection-heading" title={c.collection} /><p>{c.collectionNote}</p></div><a href="#my-selection" className={styles.selectionLink}>{c.selectionLink}<span>{selected.length}</span></a></div>
       <div className={styles.toolbar}>
         <div className={styles.filters} role="group" aria-label={c.collection}>
           {(["all", ...SHOP_CATEGORIES] as const).map(key => <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === "all" ? c.all : c.categories[key]}<small>{key === "all" ? SHOP_PRODUCTS.length : count(key)}</small></button>)}
@@ -64,7 +65,7 @@ export function ShopCatalog({ locale, checkoutEnabled = false }: { locale: Local
       <p className={styles.imageNote}>{c.imageNote}</p>
     </section>
     <section id="my-selection" className={styles.selection} aria-labelledby="selection-heading">
-      <div className={styles.selectionIntro}><p className={styles.eyebrow}>YOUR SWISS EDIT</p><h2 id="selection-heading">{c.selection}</h2><p>{c.selectionBody}</p><p className={styles.selectionStatus} role="status">{c.selectionLink}: {selection.length}</p></div>
+      <div className={styles.selectionIntro}><p className={styles.eyebrow}>YOUR SWISS EDIT</p><h2 id="selection-heading" className={styles.selectionTitle}>{c.selection}</h2><p>{c.selectionBody}</p><p className={styles.selectionStatus} role="status">{c.selectionLink}: {selection.length}</p></div>
       <div className={styles.selectionContents}>
         {selection.length ? <>
           <ul>{selection.map(product => <li key={product.slug}>

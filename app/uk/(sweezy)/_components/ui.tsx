@@ -1,8 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { AppleLogo, ArrowRight, Info } from "@phosphor-icons/react/dist/ssr";
+import { AppleLogo, Info } from "@phosphor-icons/react/dist/ssr";
 import { APP_STORE_URL, absoluteUrl } from "../../../../lib/site/config";
+import { DisplayTitle, kit, splitTitle, type TitleParts } from "../../../components/kit/Kit";
 import styles from "./ui.module.css";
+
+export { kit };
+export type { TitleParts };
 
 export function JsonLd({ data }: { data: unknown }) {
   return (
@@ -26,7 +31,7 @@ export function AppStoreButton({
 }) {
   return (
     <a href={href} className={`${styles.appButton} ${styles[variant]}`} data-cta={cta}>
-      <AppleLogo size={20} weight="fill" aria-hidden="true" />
+      <AppleLogo size={18} weight="fill" aria-hidden="true" />
       <span>{label}</span>
     </a>
   );
@@ -40,30 +45,39 @@ export function ButtonLink({ href, children, variant = "dark" }: { href: string;
   );
 }
 
+/** Section heading like the home page: optional kicker, heavy uppercase title
+ *  with a lime-marked second line, optional "all" pill on the right. */
 export function SectionHead({
   title,
+  id,
+  kicker,
+  sub,
   href,
   linkLabel = "Усі",
-  as: Tag = "h2",
+  as = "h2",
   hardLink = false,
 }: {
-  title: ReactNode;
+  title: TitleParts;
+  id?: string;
+  kicker?: ReactNode;
+  sub?: ReactNode;
   href?: string;
   linkLabel?: string;
   as?: "h2" | "h3";
   /** Use a plain anchor for links into the legacy site (separate root layout). */
   hardLink?: boolean;
 }) {
+  const inner = <>{linkLabel} <span aria-hidden="true">→</span></>;
   const link = href ? (
-    hardLink ? (
-      <a href={href} className={styles.sectionLink}>{linkLabel}<ArrowRight size={16} weight="bold" aria-hidden="true" /></a>
-    ) : (
-      <Link href={href} className={styles.sectionLink}>{linkLabel}<ArrowRight size={16} weight="bold" aria-hidden="true" /></Link>
-    )
+    hardLink ? <a href={href} className={kit.more}>{inner}</a> : <Link href={href} className={kit.more}>{inner}</Link>
   ) : null;
   return (
-    <div className={styles.sectionHead}>
-      <Tag className={styles.sectionTitle}>{title}</Tag>
+    <div className={`${kit.sectionHead} ${styles.sectionHead}`}>
+      <div>
+        {kicker ? <p className={kit.kicker}>{kicker}</p> : null}
+        <DisplayTitle title={title} id={id} as={as} />
+        {sub ? <p className={kit.sub}>{sub}</p> : null}
+      </div>
       {link}
     </div>
   );
@@ -101,14 +115,65 @@ export function breadcrumbJsonLd(items: Crumb[]) {
   };
 }
 
-export function PageHero({ kicker, title, lead, children }: { kicker?: ReactNode; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
+/** Page opening: blue kicker, uppercase h1 with a lime second line, muted lead,
+ *  then actions or other extras; optional aside on the right. */
+export function PageHero({ kicker, title, lead, children, aside }: { kicker?: ReactNode; title: TitleParts; lead?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
   return (
-    <header className={styles.pageHero}>
-      {kicker ? <p className="kicker">{kicker}</p> : null}
-      <h1 className={`display ${styles.pageTitle}`}>{title}</h1>
-      {lead ? <p className={styles.pageLead}>{lead}</p> : null}
-      {children}
+    <header className={`${kit.pageHead} ${styles.pageHero}`} data-aside={aside ? "true" : undefined}>
+      <div className={styles.pageHeroText}>
+        {kicker ? <p className={kit.kicker}>{kicker}</p> : null}
+        <DisplayTitle title={title} as="h1" size="page" />
+        {lead ? <p className={`${kit.sub} ${styles.pageLead}`}>{lead}</p> : null}
+        {children ? <div className={styles.pageExtra}>{children}</div> : null}
+      </div>
+      {aside ?? null}
     </header>
+  );
+}
+
+/** Splits a CTA title at its dash ("… — у застосунку"), else near the middle. */
+function ctaParts(title: string): [string, string] {
+  const at = title.indexOf(" — ");
+  if (at > 0) return [title.slice(0, at + 2), title.slice(at + 3)];
+  return splitTitle(title);
+}
+
+/** The dark "in the app" card that closes a page, shaped like the home page's closing card. */
+export function AppBand({
+  kicker,
+  title,
+  text,
+  children,
+  phone = false,
+  label,
+  compact = false,
+}: {
+  kicker?: ReactNode;
+  title: TitleParts;
+  text?: ReactNode;
+  children?: ReactNode;
+  phone?: boolean;
+  label?: string;
+  compact?: boolean;
+}) {
+  const [first, second] = typeof title === "string" ? ctaParts(title) : title;
+  return (
+    <aside className={`${styles.band} no-print`} data-phone={phone ? "true" : undefined} data-compact={compact ? "true" : undefined} aria-label={label}>
+      <div className={styles.bandCopy}>
+        {kicker ? <p className={styles.bandKicker}>{kicker}</p> : null}
+        <p className={styles.bandTitle}>
+          {first}
+          {second ? <><br /><span className={kit.mark}>{second}</span></> : null}
+        </p>
+        {text ? <p className={styles.bandText}>{text}</p> : null}
+        {children ? <div className={styles.bandActions}>{children}</div> : null}
+      </div>
+      {phone ? (
+        <div className={styles.bandPhone} aria-hidden="true">
+          <Image src="/site/screens/app-home.webp" alt="" fill sizes="240px" />
+        </div>
+      ) : null}
+    </aside>
   );
 }
 

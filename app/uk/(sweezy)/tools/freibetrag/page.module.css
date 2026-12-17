@@ -1,27 +1,81 @@
-.steps {
+/* "Як рахується": numbered rows in one soft card, notes as a muted list beside it. */
+.how {
   display: grid;
-  gap: 12px;
-  margin: 0;
-  padding-left: 22px;
-  max-width: 72ch;
+  gap: 14px;
 }
 
-.steps li::marker {
-  font-weight: 800;
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 4px clamp(16px, 2vw, 26px);
+  border-radius: 26px;
+  background: var(--theme-raised);
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  min-height: 70px;
+  padding: 16px 0 16px 58px;
+  border-bottom: 1px solid var(--theme-line);
+  color: var(--theme-body);
+  font-size: 16px;
+  line-height: 1.55;
+  counter-increment: step;
+}
+
+.steps li:last-child {
+  border-bottom: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 14px;
+  left: 0;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.steps strong {
+  color: var(--theme-text);
+  font-weight: 900;
 }
 
 .notes {
   display: grid;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 16px 18px 16px 34px;
-  border-left: 4px solid var(--lime);
-  background: var(--surface);
-  font-size: 15px;
-  color: var(--ink-2);
-  max-width: 76ch;
+  gap: 12px;
+  margin: 0;
+  padding: clamp(18px, 2vw, 26px) clamp(18px, 2vw, 26px) clamp(18px, 2vw, 26px) calc(clamp(18px, 2vw, 26px) + 16px);
+  border-radius: 26px;
+  box-shadow: 0 0 0 1.5px var(--theme-line) inset;
+  color: var(--theme-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  list-style: disc;
+}
+
+.notes li::marker {
+  color: var(--theme-kicker);
 }
 
 .notes a {
-  color: var(--ink);
+  color: var(--theme-text);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1000px) {
+  .how {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+  }
 }

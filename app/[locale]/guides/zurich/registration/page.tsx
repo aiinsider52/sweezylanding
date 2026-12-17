@@ -6,6 +6,7 @@ import { Breadcrumb } from "../../../../components/Breadcrumb";
 import { JsonLd } from "../../../../components/seo/JsonLd";
 import { BASE_URL } from "../../../../../lib/alternates";
 import styles from "../../../editorial.module.css";
+import { DisplayTitle, kit } from "../../../../components/kit/Kit";
 import { RegistrationChecklist } from "./RegistrationChecklist";
 
 const PATH = "/en/guides/zurich/registration";
@@ -91,7 +92,7 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
   return (
     <main lang="en" className={styles.page} data-registration-guide>
       <JsonLd data={schema} />
-      <article className={styles.articleShell}>
+      <article>
         <Breadcrumb items={[
           { name: "Home", url: "/en" },
           { name: "Guides", url: "/en/guides" },
@@ -99,62 +100,64 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
           { name: "Registration", url: URL },
         ]} />
 
-        <header className={styles.articleHero}>
-          <div className={styles.articleIntro}>
-            <div>
-              <span className={styles.eyebrow}>ZURICH / REGISTRATION</span>
-              <p className={styles.meta}>Official-source guide · Reviewed October 22, 2026</p>
-              <h1>Register in Zurich: appointment, deadline and documents</h1>
-              <p>Choose the correct city process before booking. Arrival from abroad, arrival from another Swiss municipality and an address change inside Zurich follow different routes.</p>
-            </div>
-            <div className="mt-10 border-t border-white/15 pt-5 text-sm text-white/60">
-              Narrow guide for city registration. For housing, insurance and permits, use the full <Link href="/en/guides/zurich" className="font-semibold text-white underline underline-offset-4">moving-to-Zurich guide</Link>.
-            </div>
+        <header className={styles.head} data-photo="true">
+          <div className={styles.headCopy}>
+            <p className={kit.kicker}>ZURICH / REGISTRATION</p>
+            <DisplayTitle as="h1" size="page" className={styles.headTitle} title="Register in Zurich: appointment, deadline and documents" />
+            <p className={kit.sub}>Choose the correct city process before booking. Arrival from abroad, arrival from another Swiss municipality and an address change inside Zurich follow different routes.</p>
+            <p className={styles.metaChips}><span>Official-source guide · Reviewed October 22, 2026</span></p>
+            <p className={styles.headNote}>
+              Narrow guide for city registration. For housing, insurance and permits, use the full <Link href="/en/guides/zurich">moving-to-Zurich guide</Link>.
+            </p>
           </div>
-          <div className={styles.articleVisual}>
-            <Image src="/images/canton-zurich.jpg" alt="Zurich city and lake" fill priority sizes="(max-width: 800px) 100vw, 40vw" className="object-cover" />
+          <div className={styles.headPhoto}>
+            <Image src="/images/canton-zurich.jpg" alt="Zurich city and lake" fill priority sizes="(max-width: 900px) 100vw, 46vw" />
           </div>
         </header>
 
-        <section className={styles.answerPanel} aria-labelledby="registration-short-answer">
+        <section className={styles.answer} aria-labelledby="registration-short-answer">
           <div className={styles.answerMain}>
-            <span className={styles.eyebrow}>Short answer</span>
+            <p className={kit.kicker}>Short answer</p>
             <h2 id="registration-short-answer">Register within 14 days after your effective move. Arriving from abroad requires an in-person appointment at Personenmeldeamt Zurich South.</h2>
-            <dl className={styles.answerFacts}>
+            <dl className={styles.facts}>
               <div><dt>Deadline</dt><dd>Within 14 days</dd></div>
               <div><dt>From abroad</dt><dd>In person, by appointment</dd></div>
               <div><dt>Last reviewed</dt><dd><time dateTime={REVIEWED_AT}>September 17, 2026</time></dd></div>
             </dl>
           </div>
-          <div className={styles.answerEvidence}>
-            <span className={styles.eyebrow}>Official sources</span>
-            <ol className={styles.sourceList}>
-              <li><a href={CITY_ARRIVAL_URL} target="_blank" rel="noreferrer noopener">City of Zurich: arrival registration <span aria-hidden>↗</span></a></li>
-              <li><a href={CITY_MOVE_URL} target="_blank" rel="noreferrer noopener">City of Zurich: move within city <span aria-hidden>↗</span></a></li>
-              <li><a href={CANTON_MIGRATION_URL} target="_blank" rel="noreferrer noopener">Canton Zurich Migration Office <span aria-hidden>↗</span></a></li>
-            </ol>
+          <div className={styles.answerSide}>
+            <div>
+              <p className={kit.kicker}>Official sources</p>
+              <ol className={styles.sourceList}>
+                <li><a href={CITY_ARRIVAL_URL} target="_blank" rel="noreferrer noopener">City of Zurich: arrival registration <span aria-hidden>↗</span></a></li>
+                <li><a href={CITY_MOVE_URL} target="_blank" rel="noreferrer noopener">City of Zurich: move within city <span aria-hidden>↗</span></a></li>
+                <li><a href={CANTON_MIGRATION_URL} target="_blank" rel="noreferrer noopener">Canton Zurich Migration Office <span aria-hidden>↗</span></a></li>
+              </ol>
+            </div>
           </div>
         </section>
 
-        <div className={styles.articleLayout} data-registration-content>
-          <nav className={styles.articleRail} aria-label="On this page">
-            <div className={styles.articleRailBlock}><span className={styles.eyebrow}>01</span><strong><a href="#route">Choose route</a></strong></div>
-            <div className={styles.articleRailBlock}><span className={styles.eyebrow}>02</span><strong><a href="#documents">Documents</a></strong></div>
-            <div className={styles.articleRailBlock}><span className={styles.eyebrow}>03</span><strong><a href="#offices">City vs canton</a></strong></div>
-            <div className={styles.articleRailBlock}><span className={styles.eyebrow}>04</span><strong><a href="#faq">FAQ</a></strong></div>
+        <div className={styles.layout} data-registration-content>
+          <nav className={styles.rail} aria-label="On this page">
+            <div className={styles.railCard}>
+              <div className={styles.railItem}><span className={styles.label}>01</span><strong><a href="#route">Choose route</a></strong></div>
+              <div className={styles.railItem}><span className={styles.label}>02</span><strong><a href="#documents">Documents</a></strong></div>
+              <div className={styles.railItem}><span className={styles.label}>03</span><strong><a href="#offices">City vs canton</a></strong></div>
+              <div className={styles.railItem}><span className={styles.label}>04</span><strong><a href="#faq">FAQ</a></strong></div>
+            </div>
           </nav>
 
-          <div className={styles.articleBody}>
+          <div className={styles.prose}>
             <section id="route" className="scroll-mt-24">
               <h2>Which Zurich registration route applies?</h2>
               <p>Use the route that matches where you moved from. Similar names in the booking system do not mean the procedures are interchangeable.</p>
-              <div className="mt-6 overflow-x-auto rounded-lg border border-[var(--theme-line)] bg-[var(--theme-surface)]">
-                <table className="min-w-[620px] w-full border-collapse text-left text-sm">
-                  <thead><tr><th className="p-4">Situation</th><th className="p-4">Route</th><th className="p-4">Important detail</th></tr></thead>
+              <div className={styles.tableWrap}>
+                <table className="min-w-[620px]">
+                  <thead><tr><th>Situation</th><th>Route</th><th>Important detail</th></tr></thead>
                   <tbody>
-                    <tr><td className="border-t border-[var(--theme-line)] p-4 font-semibold">Arriving from abroad</td><td className="border-t border-[var(--theme-line)] p-4">Book the arrival-from-abroad appointment</td><td className="border-t border-[var(--theme-line)] p-4">Attend in person at Zurich South. All family members attend a family registration.</td></tr>
-                    <tr><td className="border-t border-[var(--theme-line)] p-4 font-semibold">Moving from another Swiss municipality</td><td className="border-t border-[var(--theme-line)] p-4">Check eUmzugCH or book an in-person appointment</td><td className="border-t border-[var(--theme-line)] p-4">Complete the previous municipality&apos;s departure requirement first.</td></tr>
-                    <tr><td className="border-t border-[var(--theme-line)] p-4 font-semibold">Changing address inside Zurich city</td><td className="border-t border-[var(--theme-line)] p-4">Report online or book an appointment</td><td className="border-t border-[var(--theme-line)] p-4">The city&apos;s online address-change form is only for existing Zurich residents.</td></tr>
+                    <tr><td>Arriving from abroad</td><td>Book the arrival-from-abroad appointment</td><td>Attend in person at Zurich South. All family members attend a family registration.</td></tr>
+                    <tr><td>Moving from another Swiss municipality</td><td>Check eUmzugCH or book an in-person appointment</td><td>Complete the previous municipality&apos;s departure requirement first.</td></tr>
+                    <tr><td>Changing address inside Zurich city</td><td>Report online or book an appointment</td><td>The city&apos;s online address-change form is only for existing Zurich residents.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -186,11 +189,11 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
             </section>
           </div>
 
-          <aside className={styles.articleAside}>
-            <span className={styles.eyebrow}>NEXT STEP</span>
+          <aside className={`${styles.side} ${styles.sideCard}`}>
+            <span className={styles.sideKicker}>NEXT STEP</span>
             <h2>Finish the full Zurich checklist</h2>
-            <p className="mt-4 text-sm leading-6 text-black/65">Registration is one step. Keep housing, permit follow-up, insurance and local contacts in one route.</p>
-            <Link href="/en/guides/zurich" className="mt-5 inline-flex font-semibold underline underline-offset-4">Open Zurich guide →</Link>
+            <p>Registration is one step. Keep housing, permit follow-up, insurance and local contacts in one route.</p>
+            <Link href="/en/guides/zurich" className={kit.btnLime}>Open Zurich guide →</Link>
           </aside>
         </div>
       </article>

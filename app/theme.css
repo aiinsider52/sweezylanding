@@ -111,6 +111,6 @@ select option { background: var(--theme-surface); color: var(--theme-text); }
 
 /* Fixed header space is part of the page surface, never a separate black strip.
    Cinematic landing scenes opt into an overlay and draw behind the navigation. */
-body > main:not([data-header-overlay]) { border-top:64px solid transparent; }
-@media(max-width:600px){body > main:not([data-header-overlay]){border-top-width:58px}}
+body > main:not([data-header-overlay]) { border-top:80px solid transparent; }
+@media(max-width:600px){body > main:not([data-header-overlay]){border-top-width:72px}}
 @media print{body > main:not([data-header-overlay]){border-top:0!important}}

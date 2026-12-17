@@ -59,7 +59,7 @@ function Arrow() {
 }
 
 export function DisplayTitle({ id, title, as: Tag = "h2" }: { id?: string; title: Title; as?: "h2" | "h3" }) {
-  return <Tag id={id} className={styles.display}>{title[0]}<br /><span className={styles.mark}>{title[1]}</span></Tag>;
+  return <Tag id={id} className={styles.display}>{title[0]}{" "}<br /><span className={styles.mark}>{title[1]}</span></Tag>;
 }
 
 export function LandingPage({ locale, extraSections }: { locale: Locale; extraSections?: ReactNode }) {

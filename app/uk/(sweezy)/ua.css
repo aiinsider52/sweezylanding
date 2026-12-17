@@ -4,6 +4,9 @@
 .ua {
   --bg: var(--theme-bg);
   --surface: var(--theme-surface);
+  /* Soft card surface (#f5f5f1) and the field colour that sits on it. */
+  --raised: var(--theme-raised);
+  --field: var(--theme-surface);
   --inset: var(--theme-inset);
   --ink: var(--theme-text);
   --ink-2: var(--theme-body);
@@ -14,7 +17,7 @@
   --lime-ink: #0b100c;
   --focus: var(--theme-focus);
   /* Dark blocks and buttons: near-black in the light theme, flipped in the dark one. */
-  --inverse: #0b100c;
+  --inverse: #111110;
   --on-inverse: #ffffff;
   --warn-bg: #fff4d6;
   --error: #b3261e;
@@ -23,10 +26,12 @@
   --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  /* Full-width layout like the home page: the gutter pads, nothing caps the width.
+     --wrap is kept only as a reading measure for prose blocks. */
   --wrap: 1370px;
-  --gutter: clamp(18px, 2.5vw, 35px);
-  --header-h: 64px;
-  --radius: 14px;
+  --gutter: var(--layout-gutter, clamp(16px, 2.4vw, 40px));
+  --header-h: 80px;
+  --radius: 28px;
   --radius-pill: 999px;
 
   display: block;
@@ -72,8 +77,8 @@ html.dark .ua {
 
 .ua .wrap {
   width: 100%;
-  max-width: calc(var(--wrap) + var(--gutter) * 2);
-  margin-inline: auto;
+  max-width: none;
+  margin-inline: 0;
   padding-inline: var(--gutter);
 }
 
@@ -122,7 +127,7 @@ html.dark .ua {
   }
 }
 
-/* App 2.5 type: in-app screen titles are heavy sentence case, kickers are blue. */
-.ua .display { font-weight: 900; letter-spacing: -0.025em; }
+/* Home page type: heavy uppercase display titles, blue kickers, lime marker. */
+.ua .display { font-weight: 900; letter-spacing: -0.025em; line-height: .98; text-transform: uppercase; text-wrap: balance; }
 .ua .kicker { font-size: 11px; letter-spacing: 0.08em; color: var(--theme-kicker); }
-.ua .mark, .ua-mark { border-radius: 6px; color: #060806; }
+.ua .mark, .ua-mark { padding: 0 0.14em; margin: 0; border-radius: 6px; color: #060806; }

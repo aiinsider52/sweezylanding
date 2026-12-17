@@ -34,7 +34,7 @@ export function TravelChecklist({ copy, places }: { copy: ChecklistCopy; places:
         <Link className={styles.cardImage} href={place.href}><Image src={place.image} alt={place.alt} fill sizes="(max-width: 700px) 100vw, 50vw" /><span>{String(index + 1).padStart(2, "0")}</span></Link>
         <div className={styles.cardCopy}><p className={styles.region}>{place.region}</p><h3><Link href={place.href}>{place.title}</Link></h3><p>{place.summary}</p>
           <dl><div><dt>{copy.season}</dt><dd>{place.season}</dd></div><div><dt>{copy.duration}</dt><dd>{place.duration}</dd></div></dl>
-          <div className={styles.cardActions}><label><input type="checkbox" checked={selected.includes(place.slug)} onChange={() => save(selected.includes(place.slug) ? selected.filter((item) => item !== place.slug) : [...selected, place.slug])} aria-label={`${copy.select}: ${place.title}`} />{copy.select}</label><Link href={place.href}>{copy.read} ↗</Link></div>
+          <div className={styles.cardActions}><label><input type="checkbox" checked={selected.includes(place.slug)} onChange={() => save(selected.includes(place.slug) ? selected.filter((item) => item !== place.slug) : [...selected, place.slug])} aria-label={`${copy.select}: ${place.title}`} /><span>{copy.select}</span></label><Link href={place.href}>{copy.read} ↗</Link></div>
           <a className={styles.sourceLink} href={place.source.url} target="_blank" rel="noreferrer noopener">{copy.official} ↗</a>
         </div>
       </article>)}

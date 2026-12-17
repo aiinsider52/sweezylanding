@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DisplayTitle } from "../../../../components/kit/Kit";
 import { Breadcrumbs, JsonLd, PageHero } from "../../_components/ui";
 import { PromotionForm } from "./PromotionForm";
 import styles from "../events.module.css";
@@ -47,7 +48,7 @@ export default function PromotePage() {
       />
       <PageHero
         kicker="Для організаторів"
-        title={<>Більше людей <span className="mark">на вашій події</span></>}
+        title={["Більше людей", "на вашій події"]}
         lead="Покажіть подію першою українцям у Швейцарії, Німеччині та Австрії. Заявка за дві хвилини, оплата за рахунком."
       />
 
@@ -97,13 +98,15 @@ export default function PromotePage() {
       </div>
 
       <section className={styles.faq} aria-labelledby="promote-faq">
-        <h2 id="promote-faq" className={styles.ctaTitle} style={{ marginBottom: 12 }}>Питання</h2>
-        {FAQ.map((item) => (
-          <details key={item.q} className={styles.faqItem}>
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
+        <DisplayTitle id="promote-faq" title="Питання" />
+        <div className={styles.faqList}>
+          {FAQ.map((item) => (
+            <details key={item.q} className={styles.faqItem}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <JsonLd

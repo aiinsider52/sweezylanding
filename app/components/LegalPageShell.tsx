@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLocale } from "../../lib/locale-context";
 import { localeLabels, type Locale } from "../../lib/i18n";
+import { DisplayTitle } from "./kit/Kit";
 import styles from "./LegalPageShell.module.css";
 
 type LegalDocument = "privacy" | "terms" | "cookies";
@@ -33,22 +34,12 @@ export function LegalPageShell({
   const activeIndex = DOCUMENTS.findIndex((item) => item.key === document);
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang={locale}>
       <article className={styles.frame}>
         <header className={styles.hero}>
-          <div className={styles.heroTopline}>
-            <span>{label}</span>
-            <span>LEGAL / {String(activeIndex + 1).padStart(2, "0")}</span>
-          </div>
-          <div className={styles.heroMain}>
-            <h1>{title}</h1>
-            <p>{lastUpdated}</p>
-          </div>
-          <div className={styles.route} aria-hidden="true">
-            {DOCUMENTS.map((item, index) => (
-              <span key={item.key} data-active={index <= activeIndex} />
-            ))}
-          </div>
+          <p className={styles.kicker}>{label} / {String(activeIndex + 1).padStart(2, "0")}</p>
+          <DisplayTitle as="h1" size="page" title={title} className={styles.title} />
+          <p className={styles.updated}>{lastUpdated}</p>
         </header>
 
         <div className={styles.workspace}>

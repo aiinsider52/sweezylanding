@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { AppleLogo, ArrowUpRight, Article, BookOpenText, CalendarBlank, GlobeHemisphereWest, MapPin, ShoppingBagOpen, Toolbox, type Icon } from "@phosphor-icons/react";
 import { APP_STORE_URL } from "../../lib/links";
 import type { Locale } from "../../lib/i18n";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./SiteHeader.module.css";
 
-type NavLink = { href: string; label: string };
+type NavLink = { href: string; label: string; icon?: Icon };
 
 const LABELS = {
   uk: { home: "Sweezy — на головну", app: "Завантажити", menu: "Відкрити меню", close: "Закрити меню", navigation: "Головна навігація", language: "Мова сайту", light: "Увімкнути світлу тему", dark: "Увімкнути темну тему", more: "Ще на сайті" },
@@ -20,25 +21,25 @@ const LABELS = {
 // Five top-level items, like the app's tab bar; everything else lives in the menu and footer.
 const MAIN: Record<Locale, NavLink[]> = {
   uk: [
-    { href: "/uk/guide", label: "Гайди" },
-    { href: "/uk/tools", label: "Інструменти" },
-    { href: "/uk/events", label: "Події" },
-    { href: "/uk/blog", label: "Блог" },
-    { href: "/uk/shop", label: "Магазин" },
+    { href: "/uk/guide", label: "Гайди", icon: BookOpenText },
+    { href: "/uk/tools", label: "Інструменти", icon: Toolbox },
+    { href: "/uk/events", label: "Події", icon: CalendarBlank },
+    { href: "/uk/blog", label: "Блог", icon: Article },
+    { href: "/uk/shop", label: "Магазин", icon: ShoppingBagOpen },
   ],
   en: [
-    { href: "/en/countries", label: "Countries" },
-    { href: "/en/guides", label: "Guides" },
-    { href: "/en/places", label: "Places" },
-    { href: "/en/blog", label: "Journal" },
-    { href: "/en/shop", label: "Shop" },
+    { href: "/en/countries", label: "Countries", icon: GlobeHemisphereWest },
+    { href: "/en/guides", label: "Guides", icon: BookOpenText },
+    { href: "/en/places", label: "Places", icon: MapPin },
+    { href: "/en/blog", label: "Journal", icon: Article },
+    { href: "/en/shop", label: "Shop", icon: ShoppingBagOpen },
   ],
   de: [
-    { href: "/de/countries", label: "Länder" },
-    { href: "/de/guides", label: "Ratgeber" },
-    { href: "/de/places", label: "Orte" },
-    { href: "/de/blog", label: "Journal" },
-    { href: "/de/shop", label: "Shop" },
+    { href: "/de/countries", label: "Länder", icon: GlobeHemisphereWest },
+    { href: "/de/guides", label: "Ratgeber", icon: BookOpenText },
+    { href: "/de/places", label: "Orte", icon: MapPin },
+    { href: "/de/blog", label: "Journal", icon: Article },
+    { href: "/de/shop", label: "Shop", icon: ShoppingBagOpen },
   ],
 };
 
@@ -96,7 +97,9 @@ export function SiteHeader() {
   const [compact, setCompact] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
-  const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // The UA "Гайди" tab covers both the API guides (/uk/guide) and the canton guides (/uk/guides).
+  const active = (href: string) => under(href) || (href === "/uk/guide" && under("/uk/guides"));
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -141,25 +144,32 @@ export function SiteHeader() {
         <strong>Sweezy</strong>
       </Link>
       <nav className={styles.nav} aria-label={c.navigation}>
-        {MAIN[locale].map(item => <Link key={item.href} href={item.href} className={styles.navLink} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}
+        {MAIN[locale].map(item => {
+          const ItemIcon = item.icon;
+          const current = active(item.href);
+          return <Link key={item.href} href={item.href} className={styles.navLink} aria-current={current ? "page" : undefined}>{ItemIcon && <ItemIcon aria-hidden="true" size={17} weight={current ? "fill" : "regular"} />}{item.label}</Link>;
+        })}
       </nav>
       <div className={styles.actions}>
         <nav className={styles.languages} aria-label={c.language}>
           {(["uk", "en", "de"] as const).map(item => <Link key={item} href={localizedPath(pathname, item)} hrefLang={item} lang={item} data-selected={item === locale} aria-label={item === "uk" ? "Українська" : item === "de" ? "Deutsch" : "English"} onClick={close}>{item === "uk" ? "UA" : item.toUpperCase()}</Link>)}
         </nav>
         <ThemeToggle className={styles.themeToggle} labels={{ light: c.light, dark: c.dark }} />
-        <a className={styles.app} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener">{c.app}</a>
+        <a className={styles.app} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={17} weight="fill" /><span>{c.app}</span><i aria-hidden="true"><ArrowUpRight size={14} weight="bold" /></i></a>
         <button ref={buttonRef} className={styles.menuButton} type="button" onClick={() => setOpen(value => !value)} aria-label={open ? c.close : c.menu} aria-expanded={open} aria-controls="site-mobile-menu"><span data-open={open}><i /><i /></span></button>
       </div>
       <nav id="site-mobile-menu" className={styles.mobile} hidden={!open} aria-label={c.navigation}>
         <ul className={styles.mobileMain}>
-          {MAIN[locale].map(item => <li key={item.href}><Link href={item.href} onClick={close} aria-current={active(item.href) ? "page" : undefined}>{item.label}<Chevron /></Link></li>)}
+          {MAIN[locale].map(item => {
+            const ItemIcon = item.icon;
+            return <li key={item.href}><Link href={item.href} onClick={close} aria-current={active(item.href) ? "page" : undefined}><span className={styles.mobileIcon}>{ItemIcon && <ItemIcon aria-hidden="true" size={19} />}</span><span className={styles.mobileText}>{item.label}</span><Chevron /></Link></li>;
+          })}
         </ul>
         <p className={styles.mobileLabel}>{c.more}</p>
         <ul className={styles.mobileMore}>
           {MORE[locale].map(item => <li key={item.href}><Link href={item.href} onClick={close}>{item.label}</Link></li>)}
         </ul>
-        <a className={styles.mobileApp} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener">{c.app}</a>
+        <a className={styles.mobileApp} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={19} weight="fill" />{c.app}</a>
       </nav>
     </div>
   </header>;

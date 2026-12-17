@@ -8,7 +8,7 @@ import { isLocale } from "../../../lib/blog";
 import type { Locale } from "../../../lib/i18n";
 import { getCantonImage, getCantonImageAlt } from "../../../lib/editorial";
 import styles from "../editorial.module.css";
-import { SweezyCompanion } from "../../components/SweezyCompanion";
+import { ArrowUpRight, DisplayTitle, PageHead, SectionHead, kit } from "../../components/kit/Kit";
 
 import { DEFAULT_OG_IMAGE } from "../../../lib/social";
 
@@ -147,77 +147,86 @@ export default function GuidesIndexPage({
 
   const locale = params.locale;
   const copy = COPY[locale];
+  const numberLocale = locale === "uk" ? "uk-UA" : locale === "de" ? "de-CH" : "en-US";
+  const indexed = cantons.map((canton, index) => ({ canton, index, image: getCantonImage(canton.slug) }));
+  const withPhoto = indexed.filter((item) => item.image);
+  const withoutPhoto = indexed.filter((item) => !item.image);
+
+  const facts = (canton: (typeof cantons)[number]) => (
+    <span className={styles.cantonFacts}>
+      <span>{copy.capital}: {canton.capital}</span>
+      <span>{new Intl.NumberFormat(numberLocale).format(canton.population)}</span>
+    </span>
+  );
+
   return (
     <main lang={locale} className={styles.page}>
-      <div className={styles.shell}>
-        <div className={`${styles.hero} ${styles.guidesHero}`}>
-          <div>
-            <p className={styles.eyebrow}>{copy.eyebrow}</p>
-            <h1 className={styles.heroTitle}>{copy.title}</h1>
+      <PageHead
+        kicker={copy.eyebrow}
+        title={copy.title}
+        sub={copy.description}
+        aside={
+          <div className={styles.hubCount}>
+            <strong>26</strong>
+            <span>{copy.routes}</span>
           </div>
-          <SweezyCompanion locale={locale} pose="guides" className={styles.guideCompanion} priority />
-          <div className={styles.heroAside}>
-            <div className={styles.heroCount}>
-              26 <span>{copy.routes}</span>
-            </div>
-            <p>{copy.description}</p>
-          </div>
-        </div>
+        }
+      />
 
-        <div className={styles.sectionHead}>
-          <h2>{copy.allCantons}</h2>
-          <span className={styles.eyebrow}>01 — 26</span>
-        </div>
+      <section className={styles.section} aria-labelledby="cantons-title">
+        <SectionHead kicker="01 — 26" title={copy.allCantons} id="cantons-title" />
 
-        <div className={styles.cantonGrid}>
-          {cantons.map((canton, index) => {
-            const image = getCantonImage(canton.slug);
-            return (
-              <Link
-                key={canton.slug}
-                href={`/${locale}/guides/${canton.slug}`}
-                className={styles.cantonCard}
-              >
-                {image ? (
-                  <div className={styles.cardMedia}>
-                    <Image
-                      src={image}
-                      alt={getCantonImageAlt(locale, getCantonName(locale, canton))}
-                      fill
-                      sizes="(max-width: 560px) 100vw, (max-width: 1050px) 50vw, 25vw"
-                    />
-                  </div>
-                ) : null}
-                <div className={styles.cardCopy}>
-                  <div className="flex items-center justify-between">
-                    <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
-                    <span className={styles.eyebrow}>{getLanguageRegion(locale, canton)}</span>
-                  </div>
+        <ul className={styles.cantonPhotos}>
+          {withPhoto.map(({ canton, index, image }) => (
+            <li key={canton.slug}>
+              <Link href={`/${locale}/guides/${canton.slug}`} className={styles.cantonPhoto}>
+                <Image
+                  src={image as string}
+                  alt={getCantonImageAlt(locale, getCantonName(locale, canton))}
+                  fill
+                  sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                />
+                <span className={styles.cantonTop}>
+                  <span className={styles.cantonBadge}><b>{String(index + 1).padStart(2, "0")}</b>{getLanguageRegion(locale, canton)}</span>
+                  <span className={styles.cantonArrow} aria-hidden="true"><ArrowUpRight /></span>
+                </span>
+                <div>
                   <h2>{getCantonName(locale, canton)}</h2>
-                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm opacity-60">
-                    <span>{copy.capital}: {canton.capital}</span>
-                    <span>
-                      {new Intl.NumberFormat(locale === "uk" ? "uk-UA" : locale === "de" ? "de-CH" : "en-US").format(canton.population)}
-                    </span>
-                  </div>
-                  <span className={styles.cardLink}>
-                    {copy.openGuide} <span aria-hidden>↗</span>
-                  </span>
+                  {facts(canton)}
+                  <span className={styles.cantonOpen}>{copy.openGuide} →</span>
                 </div>
               </Link>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
 
-        <div className={styles.cta}>
+        <ul className={styles.cantonTiles}>
+          {withoutPhoto.map(({ canton, index }) => (
+            <li key={canton.slug}>
+              <Link href={`/${locale}/guides/${canton.slug}`} className={styles.cantonTile}>
+                <span className={styles.cantonTop}>
+                  <span className={styles.cantonBadge}><b>{String(index + 1).padStart(2, "0")}</b>{getLanguageRegion(locale, canton)}</span>
+                  <span className={styles.cantonArrow} aria-hidden="true"><ArrowUpRight /></span>
+                </span>
+                <h2>{getCantonName(locale, canton)}</h2>
+                {facts(canton)}
+                <span className={styles.cantonOpen}>{copy.openGuide} →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.section} aria-labelledby="read-blog-title">
+        <div className={styles.hubCta}>
           <div>
-            <p className={styles.eyebrow}>Sweezy editorial</p>
-            <h2>{copy.readBlog}</h2>
-            <p className="mt-5 max-w-xl text-white/55">{copy.readBlogDesc}</p>
+            <p className={kit.kicker}>Sweezy editorial</p>
+            <DisplayTitle title={copy.readBlog} id="read-blog-title" />
+            <p className={kit.sub}>{copy.readBlogDesc}</p>
           </div>
-          <Link href={`/${locale}/blog`}>{copy.readBlog} →</Link>
+          <Link href={`/${locale}/blog`} className={kit.btnDark}>{copy.readBlog} →</Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

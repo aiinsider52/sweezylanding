@@ -93,7 +93,7 @@ export default function RegionHolidaysPage({ params }: { params: { country: stri
 
       <PageHero
         kicker={<>{countryInfo.name} · {country.code === "CH" ? "кантон" : "земля"} <span lang="de">{region.de}</span></>}
-        title={<>Свята {country.code === "CH" ? "кантону" : "землі"} <span className="mark">{region.uk}</span></>}
+        title={[`Свята ${country.code === "CH" ? "кантону" : "землі"}`, region.uk]}
         lead={`Офіційні вихідні на ${year} і ${year + 1} рік: дата, день тижня, назва німецькою й українською. Позначки показують, де свято діє не для всіх.`}
       />
 
@@ -129,7 +129,7 @@ export default function RegionHolidaysPage({ params }: { params: { country: stri
       </section>
 
       <section className={tools.section} aria-labelledby="legend">
-        <SectionHead title={<span id="legend">Що означають позначки</span>} />
+        <SectionHead id="legend" title="Що означають позначки" />
         <ScopeLegend country={country.code} />
         <p className={`${styles.footnote} ${tools.sources}`}>
           {country.code === "CH"
@@ -143,7 +143,8 @@ export default function RegionHolidaysPage({ params }: { params: { country: stri
 
       <section className={tools.section} aria-labelledby="siblings">
         <SectionHead
-          title={<span id="siblings">{country.code === "CH" ? "Інші кантони" : "Інші землі"}</span>}
+          id="siblings"
+          title={country.code === "CH" ? "Інші кантони" : "Інші землі"}
           href={`/uk/tools/holidays#${country.slug}`}
           linkLabel="Усі регіони"
         />
@@ -165,7 +166,7 @@ export default function RegionHolidaysPage({ params }: { params: { country: stri
       </section>
 
       <section className={tools.section} aria-labelledby="sources">
-        <SectionHead title={<span id="sources">Джерела</span>} />
+        <SectionHead id="sources" title="Джерела" />
         <div className={tools.sources}>
           <p className={styles.footnote}>Станом на 17.12.2026.</p>
           <ul>

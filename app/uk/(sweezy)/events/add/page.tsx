@@ -28,7 +28,7 @@ export default function AddEventPage() {
       />
       <PageHero
         kicker="Афіша · безкоштовно"
-        title={<>Додати <span className="mark">подію</span></>}
+        title={["Додати", "подію"]}
         lead="Зустріч громади, курс, консультація, концерт чи свято для дітей — заповніть форму, і ми опублікуємо подію після перевірки."
       />
       <div className={styles.formLayout}>

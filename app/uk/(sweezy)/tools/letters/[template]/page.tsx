@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs, Disclaimer, JsonLd, PageHero, SectionHead } from "../../../_components/ui";
+import { ArrowUpRight } from "../../../../../components/kit/Kit";
+import { Breadcrumbs, Disclaimer, JsonLd, PageHero, SectionHead, kit } from "../../../_components/ui";
 import { LETTER_TEMPLATES, getTemplate } from "../../../../../../lib/site/letters";
 import { COUNTRIES } from "../../../../../../lib/site/config";
 import { ToolCta } from "../../_components/ToolCta";
@@ -52,19 +53,21 @@ export default function LetterTemplatePage({ params }: { params: { template: str
 
       <PageHero
         kicker={<span lang="de">{template.german}</span>}
-        title={<>{template.label} <span className="mark">німецькою</span></>}
+        title={[template.label, "німецькою"]}
         lead={template.intro}
       />
 
       <LetterGenerator initialTemplate={template.id} />
 
       <section className={tools.section} aria-labelledby="rules">
-        <SectionHead title={<span id="rules">Що варто знати</span>} />
+        <SectionHead id="rules" title="Що варто знати" />
         <div className={styles.typeList}>
           {COUNTRIES.map((country) => (
-            <div key={country.code} className={styles.typeLink}>
-              <span className={styles.typeGerman}>{country.code}</span>
-              <span className={styles.typeTitle}>{country.name}</span>
+            <div key={country.code} className={`${kit.tile} ${styles.typeLink} ${styles.tipCard}`}>
+              <span className={styles.tipHead}>
+                <span className={styles.typeCode}>{country.code}</span>
+                <span className={styles.typeTitle}>{country.name}</span>
+              </span>
               <ul className={styles.typeText}>
                 {template.tips[country.code].map((tip) => <li key={tip}>{tip}</li>)}
               </ul>
@@ -74,12 +77,15 @@ export default function LetterTemplatePage({ params }: { params: { template: str
       </section>
 
       <section className={tools.section} aria-labelledby="other-letters">
-        <SectionHead title={<span id="other-letters">Інші листи</span>} href="/uk/tools/letters" linkLabel="Усі листи" />
+        <SectionHead id="other-letters" title="Інші листи" href="/uk/tools/letters" linkLabel="Усі листи" />
         <ul role="list" className={styles.typeList}>
           {others.map((item) => (
             <li key={item.id}>
-              <Link href={`/uk/tools/letters/${item.slug}`} className={styles.typeLink}>
-                <span className={styles.typeGerman} lang="de">{item.german}</span>
+              <Link href={`/uk/tools/letters/${item.slug}`} className={`${kit.tile} ${styles.typeLink} ${styles.typeShort}`}>
+                <span className={kit.tileTop}>
+                  <span className={styles.typeGerman} lang="de">{item.german}</span>
+                  <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>
+                </span>
                 <span className={styles.typeTitle}>{item.label}</span>
               </Link>
             </li>

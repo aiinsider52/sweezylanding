@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { Breadcrumbs, Disclaimer, JsonLd, PageHero, SectionHead } from "../_components/ui";
+import type { ReactNode } from "react";
+import { Calculator, CalendarBlank, Envelope, Receipt } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Chevron } from "../../../components/kit/Kit";
+import { Breadcrumbs, Disclaimer, JsonLd, PageHero, SectionHead, kit } from "../_components/ui";
 import { ToolCta } from "./_components/ToolCta";
 import { webAppJsonLd } from "./_lib/jsonld";
 import styles from "./tools.module.css";
@@ -47,6 +49,14 @@ const TOOLS: Tool[] = [
   },
 ];
 
+/** Same glyph for a tool everywhere on the page. */
+function toolIcon(href: string | undefined, size: number): ReactNode {
+  if (!href) return <Receipt size={size} weight="bold" />;
+  if (href.includes("/letters")) return <Envelope size={size} weight="bold" />;
+  if (href.includes("/holidays")) return <CalendarBlank size={size} weight="bold" />;
+  return <Calculator size={size} weight="bold" />;
+}
+
 const BY_COUNTRY = [
   {
     code: "CH",
@@ -85,7 +95,7 @@ export default function ToolsPage() {
 
       <PageHero
         kicker="Швейцарія · Німеччина · Австрія"
-        title={<>Інструменти <span className="mark">для щоденних справ</span></>}
+        title={["Інструменти", "для щоденних справ"]}
         lead="Працюють у браузері й безкоштовно. Дані, які ви вводите, нікуди не надсилаються."
       />
 
@@ -93,25 +103,28 @@ export default function ToolsPage() {
         {TOOLS.map((tool, index) => {
           const body = (
             <>
-              <span className={styles.toolNum} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <span className={styles.toolBody}>
-                <span className={styles.toolTitle}>{tool.soon ? `Скоро: ${tool.title}` : tool.title}</span>
-                <span className={styles.toolText}>{tool.text}</span>
+              <span className={kit.tileTop}>
+                <span className={kit.tileIcon} aria-hidden="true">{toolIcon(tool.href, 22)}</span>
+                <span className={kit.tileIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              </span>
+              <span className={kit.tileTitle}>{tool.soon ? `Скоро: ${tool.title}` : tool.title}</span>
+              <span className={kit.tileText}>{tool.text}</span>
+              <span className={styles.toolFoot}>
                 <span className={styles.chips}>
                   {tool.countries.map((code) => (
-                    <span key={code} className={`${styles.chip} ${tool.soon ? styles.chipSoon : ""}`}>{code}</span>
+                    <span key={code} className={styles.chip}>{code}</span>
                   ))}
                 </span>
+                {tool.soon ? null : <span className={kit.tileArrow} aria-hidden="true"><ArrowUpRight /></span>}
               </span>
-              {tool.soon ? <span /> : <ArrowRight className={styles.toolArrow} size={24} weight="bold" aria-hidden="true" />}
             </>
           );
           return (
             <li key={tool.title} className={styles.toolRow}>
               {tool.href ? (
-                <Link href={tool.href} className={styles.toolLink}>{body}</Link>
+                <Link href={tool.href} className={`${kit.tile} ${styles.toolTile}`} data-tone={index === 0 ? "dark" : "soft"}>{body}</Link>
               ) : (
-                <div className={styles.toolSoon}>{body}</div>
+                <div className={`${kit.tile} ${styles.toolTile} ${styles.toolSoon}`}>{body}</div>
               )}
             </li>
           );
@@ -119,14 +132,20 @@ export default function ToolsPage() {
       </ol>
 
       <section className={styles.section} aria-labelledby="by-country">
-        <SectionHead title={<span id="by-country">За країною</span>} />
+        <SectionHead id="by-country" title="За країною" />
         <div className={styles.byCountry}>
           {BY_COUNTRY.map((country) => (
             <div key={country.code} className={styles.countryCol}>
               <h3><span className={styles.countryCode}>{country.code}</span>{country.name}</h3>
               <ul role="list">
                 {country.links.map((link) => (
-                  <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                  <li key={link.href}>
+                    <Link href={link.href} className={styles.countryLink}>
+                      <span className={kit.rowIcon} aria-hidden="true">{toolIcon(link.href, 18)}</span>
+                      <span className={styles.countryLinkText}>{link.label}</span>
+                      <Chevron />
+                    </Link>
+                  </li>
                 ))}
               </ul>
             </div>
