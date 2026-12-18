@@ -27,6 +27,10 @@ const nextConfig = {
       "/**/opengraph-image": ["./public/fonts/NotoSans-*.ttf", "./public/editorial/posts/social/*.jpg"],
       "/**/twitter-image": ["./public/fonts/NotoSans-*.ttf", "./public/editorial/posts/social/*.jpg"],
       "/api/download/**": ["./public/downloads/*.pdf"],
+      // Agent search reads the journal MDX at request time.
+      "/search.json": ["./content/blog/**/*"],
+      "/fetch.json": ["./content/blog/**/*"],
+      "/mcp": ["./content/blog/**/*"],
     },
   },
   async redirects() {
