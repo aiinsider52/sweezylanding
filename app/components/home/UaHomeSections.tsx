@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpenText, CalendarBlank, Calculator, EnvelopeSimple, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import { COUNTRIES, type CountryCode } from "../../../lib/site/config";
-import { getUpcomingEvents } from "../../../lib/site/events";
+import { eventDateParts, eventRangeLabel, findCity, getUpcomingEvents, isMultiDay, isRunning, type SiteEvent } from "../../../lib/site/events";
 import { categoryLabel, getListedGuides, sortByFreshness, type Guide } from "../../../lib/site/guides";
 import { dayMonthUk, getNextDayOff, todayIso } from "../../../lib/site/holidays";
 import { LETTER_TEMPLATES } from "../../../lib/site/letters";
@@ -25,6 +25,37 @@ function pickGuides(guides: Guide[]) {
   return picked.slice(0, 5);
 }
 
+/** Up to three community events first (the reason people come), then markets that are open now. */
+function pickHomeEvents(events: SiteEvent[]) {
+  const singles = events.filter((event) => !isMultiDay(event)).slice(0, 3);
+  const markets = events.filter((event) => isMultiDay(event));
+  return [...singles, ...markets].slice(0, 6);
+}
+
+function HomeEventCard({ event }: { event: SiteEvent }) {
+  const running = isRunning(event);
+  const leaf = eventDateParts(running && event.ends_at ? event.ends_at : event.starts_at);
+  const city = findCity(event.city);
+  const when = isMultiDay(event) ? eventRangeLabel(event) : `${eventDateParts(event.starts_at).weekday}, ${eventDateParts(event.starts_at).time}`;
+  return (
+    <li>
+      <Link href={`/uk/events#event-${event.id}`} className={styles.eventCard}>
+        <span className={styles.eventLeaf} data-running={running ? "true" : undefined} aria-hidden="true">
+          <small>{running ? "до" : leaf.month}</small>
+          <b>{leaf.day}</b>
+          <small>{running ? leaf.month : leaf.weekday}</small>
+        </span>
+        <span className={styles.eventText}>
+          {running ? <em className={styles.eventLive}>Вже триває</em> : null}
+          <strong>{event.title}</strong>
+          <small>{[city ? city.uk : event.city, when].filter(Boolean).join(" · ")}</small>
+        </span>
+        <ArrowUpRight className={styles.eventArrow} size={16} weight="bold" aria-hidden="true" />
+      </Link>
+    </li>
+  );
+}
+
 /** Ukrainian noun form for a count: 1 гайд, 2 гайди, 5 гайдів. */
 function plural(count: number, one: string, few: string, many: string) {
   const mod10 = count % 10;
@@ -38,6 +69,7 @@ function plural(count: number, one: string, few: string, many: string) {
 export async function UaHomeSections() {
   const [guides, events] = await Promise.all([getListedGuides(), getUpcomingEvents({ limit: 500 })]);
   const featured = pickGuides(guides);
+  const homeEvents = pickHomeEvents(events);
   const dayOff = getNextDayOff("CH", "ZH", todayIso());
   const letters = LETTER_TEMPLATES.length;
 
@@ -145,6 +177,18 @@ export async function UaHomeSections() {
           ))}
         </ul>
       </div>
+
+      {homeEvents.length ? (
+        <div className={styles.eventsBlock}>
+          <header className={styles.eventsHead}>
+            <h3>Найближчі події</h3>
+            <Link href="/uk/events" className={styles.pill}>Уся афіша <ArrowRight size={14} weight="bold" aria-hidden="true" /></Link>
+          </header>
+          <ul className={styles.eventsGrid}>
+            {homeEvents.map((event) => <HomeEventCard key={event.id} event={event} />)}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }

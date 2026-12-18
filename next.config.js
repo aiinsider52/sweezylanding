@@ -11,8 +11,10 @@ const ASSET_CACHE = [{ key: "Cache-Control", value: "public, max-age=86400, stal
 
 const nextConfig = {
   images: {
-    // Optimised variants are cheap to keep; a revised source image appears within a week at most.
-    minimumCacheTTL: 604800,
+    // Vercel's image optimiser answers 402 once the plan's quota is used up, which blanked
+    // every picture on the site. Sources in /public are already web-sized (webp or
+    // compressed jpg/png under ~650 KB), so they are served as they are.
+    unoptimized: true,
   },
   async headers() {
     return [

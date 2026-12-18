@@ -227,6 +227,78 @@ html:global(.dark) .houseText {
   line-height: 1;
 }
 
+.leafHead {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* A market that is already open: lime leaf with "до 23 груд". */
+.dateRunning {
+  background: var(--theme-lime);
+  color: #060806;
+}
+
+.dateRunning .weekday {
+  color: #060806;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.liveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #060806;
+  color: var(--theme-lime);
+  letter-spacing: .04em;
+}
+
+.liveTag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-lime);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 16px;
+  margin-top: 2px;
+}
+
+.siteLink {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--theme-text);
+  color: var(--theme-bg, #fff);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.siteLink:hover {
+  background: #060806;
+  color: var(--theme-lime);
+}
+
+.siteLink:focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 3px;
+}
+
 .day {
   font-size: 28px;
   font-weight: 900;
