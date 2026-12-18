@@ -36,6 +36,11 @@ export type SiteEvent = {
   contact_type: string;
   organizer_name: string;
   is_verified: boolean;
+  /** Official page of a curated event (markets, festivals); absent for community posts. */
+  website_url?: string | null;
+  /** Freely licensed cover photo (hosted under /event-photos) and its author/license line. */
+  image_url?: string | null;
+  image_credit?: string | null;
 };
 
 export const EVENT_CATEGORIES: { value: EventCategory; label: string }[] = [
@@ -285,6 +290,46 @@ export function eventDateParts(value: string) {
   };
 }
 
+/** Markets and festivals span days or weeks; a one-evening meetup does not. */
+export function isMultiDay(event: Pick<SiteEvent, "starts_at" | "ends_at">) {
+  if (!event.ends_at) return false;
+  const day = (value: string) => new Intl.DateTimeFormat("en-CA", { timeZone: EVENT_TZ }).format(new Date(value));
+  return day(event.starts_at) !== day(event.ends_at);
+}
+
+/** Already open and not over yet. */
+export function isRunning(event: Pick<SiteEvent, "starts_at" | "ends_at">, now = Date.now()) {
+  if (!event.ends_at) return false;
+  return new Date(event.starts_at).getTime() <= now && new Date(event.ends_at).getTime() >= now;
+}
+
+/** Running events sort as "now", so a market that opened in November is not listed as past. */
+export function eventSortTime(event: Pick<SiteEvent, "starts_at" | "ends_at">, now = Date.now()) {
+  return isRunning(event, now) ? now : new Date(event.starts_at).getTime();
+}
+
+/** "19 лист. – 23 груд." for multi-day events. */
+export function eventRangeLabel(event: Pick<SiteEvent, "starts_at" | "ends_at">) {
+  if (!event.ends_at) return eventDateParts(event.starts_at).full;
+  const format = (value: string) =>
+    new Intl.DateTimeFormat("uk-UA", { timeZone: EVENT_TZ, day: "numeric", month: "short" }).format(new Date(value));
+  return `${format(event.starts_at)} – ${format(event.ends_at)}`;
+}
+
+/** Our own cover photos only: an absolute sweezy.world URL becomes a local /event-photos path. */
+export function eventPhoto(event: Pick<SiteEvent, "image_url">) {
+  const url = event.image_url?.trim();
+  if (!url) return null;
+  const match = url.match(/^https:\/\/(?:www\.)?sweezy\.world(\/event-photos\/[a-z0-9-]+\.webp)$/);
+  return match ? match[1] : null;
+}
+
+/** Only https links from the API are shown. */
+export function safeWebsite(event: Pick<SiteEvent, "website_url">) {
+  const url = event.website_url?.trim();
+  return url && url.startsWith("https://") ? url : null;
+}
+
 /**
  * Paid placements are booked by request and invoice (see /events/promote).
  * After payment, add the event id here; entries expire automatically after `until`.
@@ -320,7 +365,12 @@ async function fetchCountryEvents(code: CountryCode): Promise<SiteEvent[]> {
 /** All upcoming public events in CH, DE and AT, soonest first. Never throws. */
 export async function getAllEvents(): Promise<SiteEvent[]> {
   const lists = await Promise.all(COUNTRY_CODES.map(fetchCountryEvents));
-  return lists.flat().sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime());
+  const now = Date.now();
+  return lists
+    .flat()
+    .filter((event) => new Date(event.ends_at ?? event.starts_at).getTime() >= now)
+    // Among markets that are open now, the one closing soonest comes first.
+    .sort((a, b) => eventSortTime(a, now) - eventSortTime(b, now) || new Date(a.ends_at ?? a.starts_at).getTime() - new Date(b.ends_at ?? b.starts_at).getTime());
 }
 
 /** For the home page and country hubs. */
