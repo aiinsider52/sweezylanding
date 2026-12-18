@@ -6,16 +6,25 @@ import { cantons } from "../../data/cantons";
 import { SHOP_PRODUCTS } from "../../data/shop";
 import { shopPrice } from "../../data/shop-prices";
 import { APP_STORE_URL } from "../../lib/links";
+import { getListedGuides, categoryLabel } from "../../lib/site/guides";
+import { TOOLS } from "../../lib/site/tools-list";
 
 export const dynamic = "force-static";
 
-const content = `# Sweezy
+const staticContent = `# Sweezy
 
 > Sweezy provides practical, source-backed guidance for newcomers and Ukrainians in Switzerland, Germany and Austria (DACH). Website languages are Ukrainian, English and German; language does not determine country. Existing canton and Swiss Status S articles apply to Switzerland only.
 
 ## Sweezy app
 
 - [Sweezy for iPhone on the App Store](${APP_STORE_URL}) — free download, App Store ID 6759244315. Personal relocation plan, guides and checklists, map of real places, jobs and CV tools, local services and community. Interface in Ukrainian, English and German.
+
+## Search for agents
+
+- [Search API](${BASE_URL}/search.json?q=Status%20S) — \`GET /search.json?q=...&type=&country=CH|DE|AT&lang=uk|en|de&limit=\`; ranked JSON over articles, Ukrainian guides, canton guides, places, tools, Ukrainian services and upcoming events. Queries in Ukrainian, English or German. No key.
+- [Fetch API](${BASE_URL}/fetch.json?id=tool:letters) — \`GET /fetch.json?id=<id from search>\`; full Markdown text with url, language, country and update date.
+- MCP server: \`${BASE_URL}/mcp\` (Streamable HTTP, read-only, no auth). Tools: \`search\` and \`fetch\`.
+- [OpenAPI 3.1 description](${BASE_URL}/openapi.json)
 
 ## Machine-readable endpoints for agents
 
@@ -119,7 +128,33 @@ Service profiles distinguish a published Ukrainian language, Ukrainian origin, U
 Sweezy is a secondary practical guide, not a government authority. Time-sensitive pages identify official federal, cantonal or municipal sources. Important personal decisions should be confirmed with the responsible authority or a qualified professional.
 `;
 
-export function GET() {
+const COUNTRY_NAMES = { CH: "Switzerland", DE: "Germany", AT: "Austria" } as const;
+
+async function ukrainianSections() {
+  const guides = await getListedGuides();
+  const byCountry = (["CH", "DE", "AT"] as const).map((code) => {
+    const list = guides.filter((guide) => guide.country_code === code);
+    if (!list.length) return "";
+    return `### ${COUNTRY_NAMES[code]} (${list.length})\n\n${list.map((guide) => `- [${guide.title}](${BASE_URL}/uk/guide/${guide.slug}) — ${categoryLabel(guide.category)}`).join("\n")}`;
+  }).filter(Boolean).join("\n\n");
+  return `
+
+## Ukrainian practical guides (довідник)
+
+Step-by-step guides in Ukrainian for Switzerland, Germany and Austria, with an official source and a verification date on each page. Index: ${BASE_URL}/uk/guide
+
+${byCountry}
+
+## Ukrainian tools and events
+
+${TOOLS.map((tool) => `- [${tool.title}](${BASE_URL}${tool.href}) — ${tool.text} Countries: ${tool.countries.join(", ")}.`).join("\n")}
+- [All tools](${BASE_URL}/uk/tools)
+- [Events for Ukrainians in Switzerland, Germany and Austria](${BASE_URL}/uk/events) — community, education, career, legal and culture events; filter by country, city and date.
+`;
+}
+
+export async function GET() {
+  const content = staticContent + (await ukrainianSections().catch(() => ""));
   return new Response(content, {
     headers: {
       "content-type": "text/plain; charset=utf-8",

@@ -1,5 +1,6 @@
 import { indexablePosts, mdxToMarkdown, postUrl } from "../../lib/agent-content";
 import { BASE_URL } from "../../lib/alternates";
+import { getListedGuides, categoryLabel } from "../../lib/site/guides";
 
 export const dynamic = "force-static";
 
@@ -11,7 +12,7 @@ export async function GET() {
 
 > Practical, source-backed guides for newcomers in Switzerland, Germany and Austria, in English (en), Ukrainian (uk) and German (de). Index: ${BASE_URL}/llms.txt. Sweezy is a secondary guide, not an authority; confirm personal decisions with the official sources listed per article. Cite the canonical URL of each article.
 
-Articles: ${posts.length}
+Articles: ${posts.length}\nSearch API: ${BASE_URL}/search.json?q=... · MCP server: ${BASE_URL}/mcp
 `;
   const body = posts.map((post) => {
     const f = post.frontmatter;
@@ -26,7 +27,20 @@ Articles: ${posts.length}
     ].filter(Boolean).join("\n");
     return `\n---\n\n## ${f.title}\n\n${meta}\n\n${f.description}\n\n${mdxToMarkdown(post.content)}\n`;
   }).join("");
-  return new Response(header + body, {
+  const guides = await getListedGuides().catch(() => []);
+  const guideBody = guides.map((guide) => {
+    const meta = [
+      `URL: ${BASE_URL}/uk/guide/${guide.slug}`,
+      "Language: uk",
+      `Country: ${guide.country_code}`,
+      `Category: ${categoryLabel(guide.category)}`,
+      guide.verified_at ? `Verified: ${guide.verified_at.slice(0, 10)}` : "",
+      guide.source_url ? `Official source: ${guide.source_title ?? guide.source_url} <${guide.source_url}>` : "",
+    ].filter(Boolean).join("\n");
+    return `\n---\n\n## ${guide.title}\n\n${meta}\n\n${guide.description ?? ""}\n\n${guide.content.trim()}\n`;
+  }).join("");
+  const guidesHeader = guides.length ? `\n\n# Ukrainian practical guides (${guides.length})\n` : "";
+  return new Response(header + body + guidesHeader + guideBody, {
     headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600, s-maxage=86400" },
   });
 }
