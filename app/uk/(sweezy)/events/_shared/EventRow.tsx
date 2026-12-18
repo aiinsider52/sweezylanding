@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { ArrowUpRight, CalendarBlank, Clock, MapPin, SealCheck } from "@phosphor-icons/react/dist/ssr";
 import {
   categoryLabel,
   eventDateParts,
+  eventPhoto,
   eventRangeLabel,
   findCity,
   isMultiDay,
@@ -22,6 +24,7 @@ export function EventRow({ event, promoted }: { event: SiteEvent; promoted?: "fe
   const place = [cityLabel, event.venue_name].filter(Boolean).join(" · ");
   const price = event.is_free ? "Безкоштовно" : event.price_info;
   const website = safeWebsite(event);
+  const photo = eventPhoto(event);
   // Curated markets are listed by Sweezy, not organised by it.
   const organizer = event.organizer_name?.trim().toLowerCase() === "sweezy" ? "" : event.organizer_name;
 
@@ -37,6 +40,12 @@ export function EventRow({ event, promoted }: { event: SiteEvent; promoted?: "fe
         <span className={styles.weekday}>{running ? leafDate.month : leafDate.weekday}</span>
       </time>
       <div className={styles.body}>
+        {photo ? (
+          <figure className={styles.photo}>
+            <Image src={photo} alt="" width={1600} height={1000} sizes="(max-width: 760px) 100vw, 640px" loading="lazy" />
+            {event.image_credit ? <figcaption>Фото: {event.image_credit}</figcaption> : null}
+          </figure>
+        ) : null}
         <p className={styles.tags}>
           {promoted ? <span className={styles.promoTag}>{promoted === "featured" ? "Рекомендуємо" : "Закріплено"}</span> : null}
           {running ? <span className={styles.liveTag} suppressHydrationWarning>Вже триває</span> : null}

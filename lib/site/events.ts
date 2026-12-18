@@ -38,6 +38,9 @@ export type SiteEvent = {
   is_verified: boolean;
   /** Official page of a curated event (markets, festivals); absent for community posts. */
   website_url?: string | null;
+  /** Freely licensed cover photo (hosted under /event-photos) and its author/license line. */
+  image_url?: string | null;
+  image_credit?: string | null;
 };
 
 export const EVENT_CATEGORIES: { value: EventCategory; label: string }[] = [
@@ -311,6 +314,14 @@ export function eventRangeLabel(event: Pick<SiteEvent, "starts_at" | "ends_at">)
   const format = (value: string) =>
     new Intl.DateTimeFormat("uk-UA", { timeZone: EVENT_TZ, day: "numeric", month: "short" }).format(new Date(value));
   return `${format(event.starts_at)} – ${format(event.ends_at)}`;
+}
+
+/** Our own cover photos only: an absolute sweezy.world URL becomes a local /event-photos path. */
+export function eventPhoto(event: Pick<SiteEvent, "image_url">) {
+  const url = event.image_url?.trim();
+  if (!url) return null;
+  const match = url.match(/^https:\/\/(?:www\.)?sweezy\.world(\/event-photos\/[a-z0-9-]+\.webp)$/);
+  return match ? match[1] : null;
 }
 
 /** Only https links from the API are shown. */

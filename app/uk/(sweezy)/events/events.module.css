@@ -1085,3 +1085,42 @@ html:global(.dark) .plan:first-child .planPrice span {
     border-radius: 22px;
   }
 }
+
+/* Cover photo of a curated event (Wikimedia Commons, credited underneath). */
+.photo {
+  position: relative;
+  margin: 0 0 6px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--theme-surface);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(6, 8, 6, .6);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 860px) {
+  .photo img {
+    aspect-ratio: 21 / 9;
+  }
+}
