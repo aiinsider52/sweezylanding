@@ -4,6 +4,7 @@ import { buildRootAlternates } from "../lib/alternates";
 import { LocaleProvider } from "../lib/locale-context";
 import { ThemeProvider } from "../lib/theme-context";
 import { THEME_BOOTSTRAP } from "../lib/theme";
+import { SEASON_BOOTSTRAP } from "../lib/site/season";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { Telemetry } from "./components/Telemetry";
@@ -94,10 +95,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`antialiased ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Prevent flash of wrong theme: apply the stored theme synchronously before paint */}
+        {/* Prevent flash of wrong theme and decide the festive season synchronously before paint */}
         <script
           dangerouslySetInnerHTML={{
-            __html: THEME_BOOTSTRAP,
+            __html: THEME_BOOTSTRAP + SEASON_BOOTSTRAP,
           }}
         />
         <link rel="alternate" type="application/rss+xml" title="Sweezy Journal" href="/feed.xml" />

@@ -1,0 +1,495 @@
+/* Festive season: everything here is hidden unless <html data-season="on">,
+   which an inline script sets before first paint (1 December – 7 January). */
+:global(html:not([data-season="on"])) .gate {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- garland */
+
+.garland {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 30px;
+  right: 30px;
+  height: 46px;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.garland[data-hidden="true"] {
+  opacity: 0;
+}
+
+.strand {
+  position: absolute;
+  inset: 0;
+}
+
+.strand svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.strand path {
+  fill: none;
+  stroke: rgba(120, 122, 114, .7);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.narrow {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .garland {
+    left: 22px;
+    right: 22px;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}
+
+.bulb {
+  position: absolute;
+  width: 8px;
+  margin-left: -4px;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.bulb::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 3px;
+  margin: 0 auto;
+  border-radius: 1px;
+  background: #2a2d28;
+}
+
+.bulb::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: #c7ff05;
+  box-shadow: 0 0 10px 2px rgba(199, 255, 5, .75);
+}
+
+.bulb:nth-child(even)::after {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(17, 17, 16, .18), 0 0 10px 2px rgba(255, 255, 255, .7);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .38; }
+}
+
+/* ---------------------------------------------------------------- snow */
+
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowLayer {
+  position: absolute;
+  inset: 0;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.flake {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .flake:nth-child(even) {
+    display: none;
+  }
+}
+
+@keyframes fall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb,
+  .snowLayer {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- ribbon */
+
+.ribbon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  margin: -10px calc(-1 * var(--layout-gutter)) 10px;
+  padding: 0 44px;
+  overflow: hidden;
+  background: #111110;
+  color: #ffffff;
+  pointer-events: auto;
+  transition: height .25s ease, margin .25s ease;
+}
+
+.ribbon[data-collapsed="true"] {
+  height: 0;
+}
+
+:global(html[data-season="on"] body):has(.ribbon) {
+  padding-top: 36px;
+}
+
+.ribbonLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ribbonLink:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ribbonLink strong {
+  color: #c7ff05;
+  font-weight: 800;
+}
+
+.ribbonLink svg {
+  flex-shrink: 0;
+  color: #c7ff05;
+}
+
+.ribbonClose {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, .7);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.ribbonClose:hover {
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------- holidays block */
+
+.switch {
+  display: flex;
+  gap: 4px;
+  max-width: 460px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--theme-raised);
+}
+
+.switch button {
+  flex: 1 1 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switch button[aria-pressed="true"] {
+  background: #111110;
+  color: #ffffff;
+}
+
+:global(html.dark) .switch button[aria-pressed="true"] {
+  background: #c7ff05;
+  color: #0b100c;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  column-gap: clamp(24px, 4vw, 56px);
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--theme-line);
+}
+
+.dayDate {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.dayDate span + span {
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.dayDate strong {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.dayDate span {
+  margin-top: 4px;
+  color: var(--theme-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dayBody {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.dayHead h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.dayBody p {
+  margin: 0;
+  color: var(--theme-body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.status {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status[data-status="off"] {
+  background: #111110;
+  color: #ffffff;
+}
+
+.status[data-status="short"] {
+  background: var(--theme-lime-soft);
+  color: var(--theme-success-text);
+}
+
+.status[data-status="partial"] {
+  border-color: var(--theme-line-strong);
+  color: var(--theme-text);
+}
+
+:global(html.dark) .status[data-status="off"] {
+  background: #edf2e7;
+  color: #0b100c;
+}
+
+.holidayFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid var(--theme-line);
+}
+
+.calendarButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--theme-text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendarButton:hover {
+  background: var(--theme-text);
+  color: var(--theme-bg);
+}
+
+.footNote {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.footNote a {
+  color: var(--theme-link);
+}
+
+/* ---------------------------------------------------------------- New Year block */
+
+.newYear {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: clamp(28px, 5vw, 64px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #111110;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+@media (min-width: 900px) {
+  .newYear {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(32px, 6vw, 96px);
+  }
+}
+
+.newYear .snow {
+  z-index: -1;
+}
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 1px;
+}
+
+.countdown p {
+  margin: 0;
+  color: #c7ff05;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.countdownValue {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 1em;
+  font-size: clamp(96px, 16vw, 180px);
+  font-weight: 900;
+  line-height: .85;
+  letter-spacing: -.04em;
+}
+
+.countdownValue small {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.newYearTitle {
+  margin: 0;
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.newYearTitle span {
+  padding: 0 .12em;
+  background: #c7ff05;
+  color: #0b100c;
+}
+
+.newYearText {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, .8);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.newYearCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  margin-top: 24px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #c7ff05;
+  color: #0b100c;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.newYearCta:hover {
+  background: #b8f000;
+}
+
+@media (max-width: 560px) {
+  .newYearCta {
+    display: flex;
+  }
+}
