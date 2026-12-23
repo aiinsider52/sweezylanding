@@ -456,6 +456,7 @@
 
 .newYearTitle span {
   padding: 0 .12em;
+  border-radius: 10px;
   background: #c7ff05;
   color: #0b100c;
 }
