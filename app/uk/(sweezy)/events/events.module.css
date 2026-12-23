@@ -1124,3 +1124,50 @@ html:global(.dark) .plan:first-child .planPrice span {
     aspect-ratio: 21 / 9;
   }
 }
+
+/* Festive season chips above the filters (hidden outside 1 Dec – 7 Jan). */
+.seasonBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.seasonLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.seasonChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seasonChip {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seasonChip span {
+  opacity: .6;
+}
+
+.seasonChip[aria-pressed="true"] {
+  background: var(--inverse);
+  color: var(--on-inverse);
+}

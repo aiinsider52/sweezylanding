@@ -15,6 +15,8 @@ import {
   type DateRange,
   type SiteEvent,
 } from "../../../../lib/site/events";
+import { isChristmasMarket, isUkrainianChristmas, matchesSeason, type SeasonFilter } from "../../../../lib/site/season";
+import season from "../../../components/season/season.module.css";
 import { EventRow } from "./_shared/EventRow";
 import styles from "./events.module.css";
 
@@ -25,9 +27,10 @@ type Filters = {
   category: string;
   range: DateRange;
   free: boolean;
+  season: SeasonFilter;
 };
 
-const DEFAULTS: Filters = { country: "", city: "", radius: 0, category: "", range: "all", free: false };
+const DEFAULTS: Filters = { country: "", city: "", radius: 0, category: "", range: "all", free: false, season: "" };
 const RADII = [0, 10, 25, 50, 100];
 
 function readQuery(search: string): Filters {
@@ -36,6 +39,7 @@ function readQuery(search: string): Filters {
   const radius = Number(params.get("radius"));
   const range = params.get("date") ?? "all";
   const category = params.get("category") ?? "";
+  const seasonParam = params.get("season") ?? "";
   return {
     country: COUNTRIES.some((item) => item.code === country) ? (country as CountryCode) : "",
     city: (params.get("city") ?? "").slice(0, 80),
@@ -43,6 +47,7 @@ function readQuery(search: string): Filters {
     category: EVENT_CATEGORIES.some((item) => item.value === category) ? category : "",
     range: DATE_RANGES.some((item) => item.value === range) ? (range as DateRange) : "all",
     free: params.get("free") === "1",
+    season: seasonParam === "markets" || seasonParam === "ukr" ? seasonParam : "",
   };
 }
 
@@ -54,6 +59,7 @@ function writeQuery(filters: Filters) {
   if (filters.category) params.set("category", filters.category);
   if (filters.range !== "all") params.set("date", filters.range);
   if (filters.free) params.set("free", "1");
+  if (filters.season) params.set("season", filters.season);
   const query = params.toString();
   const url = `${window.location.pathname}${query ? `?${query}` : ""}`;
   window.history.replaceState(window.history.state, "", url);
@@ -99,6 +105,7 @@ export function EventsBrowser({ events, pinnedIds }: { events: SiteEvent[]; pinn
         (!filters.country || event.country_code === filters.country) &&
         (!filters.category || event.category === filters.category) &&
         (!filters.free || event.is_free) &&
+        matchesSeason(event, filters.season) &&
         eventInWindow(event, range) &&
         matchesCity(event, filters),
     );
@@ -106,6 +113,16 @@ export function EventsBrowser({ events, pinnedIds }: { events: SiteEvent[]; pinn
     const pinned = list.filter((event) => pinnedIds.includes(event.id));
     return [...pinned, ...list.filter((event) => !pinnedIds.includes(event.id))];
   }, [events, filters, pinnedIds]);
+
+  const festive = useMemo(
+    () => ({ markets: events.filter(isChristmasMarket).length, ukr: events.filter(isUkrainianChristmas).length }),
+    [events],
+  );
+  const seasonChips: { value: SeasonFilter; label: string; count: number }[] = [
+    { value: "", label: "Усі", count: events.length },
+    { value: "markets", label: "Ярмарки", count: festive.markets },
+    { value: "ukr", label: "Українське Різдво", count: festive.ukr },
+  ].filter((chip) => chip.value === "" || chip.count > 0) as { value: SeasonFilter; label: string; count: number }[];
 
   const knownCity = findCity(filters.city);
   const isFiltered = JSON.stringify(filters) !== JSON.stringify(DEFAULTS);
@@ -128,6 +145,24 @@ export function EventsBrowser({ events, pinnedIds }: { events: SiteEvent[]; pinn
 
   return (
     <section aria-label="Список подій">
+      {festive.markets + festive.ukr > 0 ? (
+        <div className={`${styles.seasonBar} ${season.gate}`}>
+          <p className={styles.seasonLabel} id="season-filter-label">Святковий сезон</p>
+          <div className={styles.seasonChips} role="group" aria-labelledby="season-filter-label">
+            {seasonChips.map((chip) => (
+              <button
+                key={chip.value || "all"}
+                type="button"
+                className={styles.seasonChip}
+                aria-pressed={filters.season === chip.value}
+                onClick={() => update("season", chip.value)}
+              >
+                {chip.label} <span>{chip.count}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
       <form className={styles.filters} role="search" aria-label="Фільтри подій" onSubmit={(event) => event.preventDefault()}>
         <div className={styles.filterGrid}>
           <div className={styles.field}>

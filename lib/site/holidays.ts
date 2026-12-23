@@ -308,6 +308,45 @@ export function getNextDayOff(country: CountryCode, regionCode: string, fromIso:
   return all.find((holiday) => holiday.date >= fromIso && (holiday.scope === "national" || holiday.scope === "regional" || holiday.scope === "customary"));
 }
 
+export type SeasonHoliday = {
+  id: string;
+  date: string;
+  uk: string;
+  de: string;
+  /** Regions where this is a real day off (national, regional or customary). */
+  daysOff: number;
+  totalRegions: number;
+  /** Ukrainian names of the regions with the day off. */
+  regions: string[];
+};
+
+/**
+ * Holidays between two dates (inclusive) with how many cantons / Länder actually get the day off.
+ * Used by the festive "що зачинено на свята" block; partial, half-day and observance-only days don't count.
+ */
+export function getHolidaysInWindow(country: CountryCode, fromIso: string, toIsoDate: string): SeasonHoliday[] {
+  const regions = REGIONS[country];
+  const years = Array.from(new Set([Number(fromIso.slice(0, 4)), Number(toIsoDate.slice(0, 4))]));
+  const byKey = new Map<string, SeasonHoliday>();
+  for (const year of years) {
+    for (const region of regions) {
+      for (const holiday of getHolidays(country, region.code, year)) {
+        if (holiday.date < fromIso || holiday.date > toIsoDate) continue;
+        const key = `${holiday.id}:${holiday.date}`;
+        const entry = byKey.get(key) ?? { id: holiday.id, date: holiday.date, uk: holiday.uk, de: holiday.de, daysOff: 0, totalRegions: regions.length, regions: [] };
+        if (holiday.scope === "national" || holiday.scope === "regional" || holiday.scope === "customary") {
+          entry.daysOff += 1;
+          entry.regions.push(region.uk);
+        }
+        byKey.set(key, entry);
+      }
+    }
+  }
+  return Array.from(byKey.values())
+    .filter((holiday) => holiday.daysOff > 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
 export function daysBetween(fromIso: string, toIsoDate: string) {
   return Math.round((Date.parse(`${toIsoDate}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / 86_400_000);
 }

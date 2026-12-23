@@ -90,6 +90,11 @@ html:global(.dark) .dark {
   line-height: 1.5;
 }
 
+/* Room for the festive garland that hangs under the header */
+:global(html[data-season="on"]) .crumbs {
+  padding-top: 26px;
+}
+
 .crumbs li {
   min-width: 0;
 }

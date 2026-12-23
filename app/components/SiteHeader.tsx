@@ -8,6 +8,8 @@ import { AppleLogo, ArrowUpRight, Article, BookOpenText, CalendarBlank, GlobeHem
 import { APP_STORE_URL } from "../../lib/links";
 import type { Locale } from "../../lib/i18n";
 import { ThemeToggle } from "./ThemeToggle";
+import { FestiveGarland } from "./season/FestiveGarland";
+import { SeasonRibbon } from "./season/SeasonRibbon";
 import styles from "./SiteHeader.module.css";
 
 type NavLink = { href: string; label: string; icon?: Icon };
@@ -138,6 +140,7 @@ export function SiteHeader() {
 
   return <header id="site-header" className={styles.header} data-compact={compact}>
     {open && <button type="button" className={styles.scrim} onClick={close} tabIndex={-1} aria-label={c.close} />}
+    {locale === "uk" ? <SeasonRibbon collapsed={compact} /> : null}
     <div className={styles.bar}>
       <Link href={home} className={styles.brand} aria-label={c.home} onClick={close}>
         <Image src="/brand/sweezy-mark.svg" alt="" width={32} height={32} priority />
@@ -171,6 +174,7 @@ export function SiteHeader() {
         </ul>
         <a className={styles.mobileApp} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={19} weight="fill" />{c.app}</a>
       </nav>
+      <FestiveGarland hidden={compact || open} />
     </div>
   </header>;
 }

@@ -5,6 +5,7 @@ import type { LandingCopy } from "../../../lib/landing-copy";
 import type { Locale } from "../../../lib/i18n";
 import { APP_STORE_URL } from "../../../lib/links";
 import styles from "./landing.module.css";
+import { FestiveSnow } from "../season/FestiveSnow";
 import { useReducedMotionPreference } from "./useReducedMotionPreference";
 
 const CLIP_OVERLAP = 0.25;
@@ -216,6 +217,7 @@ export function CinematicJourney({ locale, hero }: CinematicJourneyProps) {
           ))}
           <div className={styles.cinematicShade} />
           <div className={styles.cinematicGrain} />
+          <FestiveSnow />
         </div>
 
         <div className={styles.cinematicRoute} aria-hidden="true">
