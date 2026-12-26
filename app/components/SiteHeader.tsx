@@ -79,7 +79,7 @@ function localizedPath(pathname: string, target: Locale) {
   const rest = match[2] ?? "";
   if (match[1] === target) return pathname;
   if (/^\/services(\/|$)/.test(rest)) return `/${target}`;
-  if (/^\/(guide|tools|events|app)(\/|$)/.test(rest)) return `/${target}`;
+  if (/^\/(guide|tools|events|app|status-s-updates)(\/|$)/.test(rest)) return `/${target}`;
   if (/^\/blog\/[^/]+/.test(rest)) return `/${target}/blog`;
   if (/^\/guides\/zurich\/registration/.test(rest)) return `/${target}/guides`;
   return `/${target}${rest}`;

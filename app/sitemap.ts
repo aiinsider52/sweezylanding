@@ -23,18 +23,8 @@ const LOCALIZED_PAGES = ["about", "community", "planning", "editorial", "authors
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
-async function pathExists(targetPath: string) {
-  try {
-    await fs.access(targetPath);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
+// A missing content folder must throw: Next then keeps serving the last good sitemap instead of a shorter one.
 async function collectMdxFiles(dir: string): Promise<string[]> {
-  if (!(await pathExists(dir))) return [];
-
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const files = await Promise.all(
     entries.map(async (entry) => {
@@ -86,81 +76,25 @@ function reviewedDate(page: string): string | undefined {
   return undefined;
 }
 
-async function getStaticEntries(): Promise<SitemapEntry[]> {
-  const appDir = path.join(process.cwd(), "app");
-  const pages: string[] = [...LOCALES.map((locale) => `/${locale}`)];
-  const zurichRegistration = path.join(appDir, "[locale]", "guides", "zurich", "registration", "page.tsx");
-  const ukrainianStatusUpdates = path.join(appDir, "uk", "status-s-updates", "page.tsx");
-  const localizedBlogIndex = path.join(appDir, "[locale]", "blog", "page.tsx");
-  const localizedGuidesIndex = path.join(appDir, "[locale]", "guides", "page.tsx");
-  const localizedCantonGuide = path.join(appDir, "[locale]", "guides", "[canton]", "page.tsx");
-  const localizedPlacesIndex = path.join(appDir, "[locale]", "places", "page.tsx");
-  const localizedPlace = path.join(appDir, "[locale]", "places", "[slug]", "page.tsx");
-  const localizedJobsIndex = path.join(appDir, "[locale]", "jobs", "page.tsx");
-  const localizedJobsPost = path.join(appDir, "[locale]", "jobs", "post", "page.tsx");
-
-  if (await pathExists(localizedBlogIndex)) {
-    pages.push(...LOCALES.map((locale) => `/${locale}/blog`));
-  }
-
-  if (await pathExists(ukrainianStatusUpdates)) {
-    pages.push("/uk/status-s-updates");
-  }
-
-  if (await pathExists(localizedGuidesIndex)) {
-    pages.push(...LOCALES.map((locale) => `/${locale}/guides`));
-  }
-
-  if (await pathExists(localizedCantonGuide)) {
-    pages.push(
-      ...LOCALES.flatMap((locale) =>
-        cantons.map((canton) => `/${locale}/guides/${canton.slug}`),
-      ),
-    );
-  }
-
-  if (await pathExists(zurichRegistration)) {
-    pages.push("/en/guides/zurich/registration");
-  }
-
-  if (await pathExists(localizedPlacesIndex)) {
-    pages.push(...LOCALES.map((locale) => `/${locale}/places`));
-    pages.push(...LOCALES.flatMap((locale) => PLACE_CATEGORIES.map((category) => `/${locale}/places/category/${category}`)));
-    pages.push(...LOCALES.flatMap((locale) => placeRegions().map((region) => `/${locale}/places/region/${region}`)));
-  }
-
-  if (await pathExists(localizedPlace)) {
-    pages.push(...LOCALES.flatMap((locale) => travelDestinations.map((place) => `/${locale}/places/${place.slug}`)));
-  }
-
-  if (await pathExists(localizedJobsIndex)) {
-    pages.push(...LOCALES.map((locale) => `/${locale}/jobs`));
-  }
-
-  if (await pathExists(localizedJobsPost)) {
-    pages.push(...LOCALES.map((locale) => `/${locale}/jobs/post`));
-  }
-
-  for (const slug of LOCALIZED_PAGES) {
-    const localizedPage = path.join(appDir, "[locale]", slug, "page.tsx");
-    if (await pathExists(localizedPage)) {
-      pages.push(...LOCALES.map((locale) => `/${locale}/${slug}`));
-    }
-  }
-
-  for (const slug of STATIC_PAGES) {
-    const rootPage = path.join(appDir, slug, "page.tsx");
-    if (await pathExists(rootPage)) {
-      pages.push(`/${slug}`);
-    }
-
-    for (const locale of LOCALES) {
-      const localizedPage = path.join(appDir, locale, slug, "page.tsx");
-      if (await pathExists(localizedPage)) {
-        pages.push(`/${locale}/${slug}`);
-      }
-    }
-  }
+// Routes are listed explicitly, never discovered from app/ on disk: the sitemap is regenerated at
+// runtime (ISR), where the page sources are not deployed and every file check would fail.
+function getStaticEntries(): SitemapEntry[] {
+  const pages: string[] = [
+    ...LOCALES.map((locale) => `/${locale}`),
+    ...LOCALES.map((locale) => `/${locale}/blog`),
+    "/uk/status-s-updates",
+    ...LOCALES.map((locale) => `/${locale}/guides`),
+    ...LOCALES.flatMap((locale) => cantons.map((canton) => `/${locale}/guides/${canton.slug}`)),
+    "/en/guides/zurich/registration",
+    ...LOCALES.map((locale) => `/${locale}/places`),
+    ...LOCALES.flatMap((locale) => PLACE_CATEGORIES.map((category) => `/${locale}/places/category/${category}`)),
+    ...LOCALES.flatMap((locale) => placeRegions().map((region) => `/${locale}/places/region/${region}`)),
+    ...LOCALES.flatMap((locale) => travelDestinations.map((place) => `/${locale}/places/${place.slug}`)),
+    ...LOCALES.map((locale) => `/${locale}/jobs`),
+    ...LOCALES.map((locale) => `/${locale}/jobs/post`),
+    ...LOCALIZED_PAGES.flatMap((slug) => LOCALES.map((locale) => `/${locale}/${slug}`)),
+    ...STATIC_PAGES.map((slug) => `/${slug}`),
+  ];
 
   return pages.map((page) => {
     const lastModified = reviewedDate(page);
@@ -169,8 +103,8 @@ async function getStaticEntries(): Promise<SitemapEntry[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [staticEntries, blogEntries, uaEntries] = await Promise.all([
-    getStaticEntries(),
+  const staticEntries = getStaticEntries();
+  const [blogEntries, uaEntries] = await Promise.all([
     getBlogEntries(),
     getUaSectionEntries(),
   ]);
