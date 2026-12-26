@@ -162,6 +162,8 @@ type OfficeCopy = {
   heading: string;
   body: string;
   registrationLead?: string;
+  /** Short FAQ answer, so the FAQ does not repeat registrationLead word for word. */
+  registrationAnswer?: string;
   registrationSource?: { label: string; url: string };
   faq?: { question: string; answer: string }[];
 };
@@ -177,46 +179,247 @@ type OfficeSpotlight = {
   email?: string;
   verifiedAt: string;
   website: string;
-  copy: Record<Locale, OfficeCopy>;
+  hours?: {
+    label: Record<Locale, string>;
+    spec: { days: string[]; opens: string; closes: string }[];
+  };
+  /** A locale can be left out where another block on the page already covers the office. */
+  copy: Partial<Record<Locale, OfficeCopy>>;
 };
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
 const OFFICE_SPOTLIGHTS: Record<string, OfficeSpotlight> = {
   "appenzell-ausserrhoden": {
     name: "Abteilung Migration Appenzell Ausserrhoden",
     regionName: "Appenzell Ausserrhoden",
-    location: "9102 Herisau",
-    postalCode: "9102",
-    addressLocality: "Herisau",
+    location: "Landsgemeindeplatz 2, 9043 Trogen",
+    streetAddress: "Landsgemeindeplatz 2",
+    postalCode: "9043",
+    addressLocality: "Trogen",
     phone: "+41 71 343 63 33",
     email: "migration@ar.ch",
-    verifiedAt: "2026-10-22",
-    website:
-      "https://staatskalender.ar.ch/organization/kantonale-behoerden/kantonale-verwaltung/departement-inneres-und-sicherheit/amt-fuer-inneres/abteilung-migration",
+    verifiedAt: "2026-12-26",
+    website: "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/amt-fuer-inneres/abteilung-migration/",
+    hours: {
+      label: {
+        en: "Monday to Friday, 08:00–11:30 and 14:00–17:00",
+        uk: "понеділок – п’ятниця, 08:00–11:30 і 14:00–17:00",
+        de: "Montag bis Freitag, 8.00–11.30 und 14.00–17.00 Uhr",
+      },
+      spec: [
+        { days: WEEKDAYS, opens: "08:00", closes: "11:30" },
+        { days: WEEKDAYS, opens: "14:00", closes: "17:00" },
+      ],
+    },
     copy: {
       en: {
-        metaTitle: "Herisau Migration Office: Contact & Registration Guide",
-        metaDescription:
-          "Official contact details for the Appenzell Ausserrhoden Migration Office in Herisau, plus registration and permit steps for newcomers.",
-        heading: "Herisau Migration Office: official contact",
-        body: "The Migration Division of Appenzell Ausserrhoden handles cantonal migration and residence-permit matters. For municipal address registration, contact your local residents' office first; for migration questions, use the official cantonal contact below.",
+        metaTitle: "Herisau Migration Office (Appenzell AR): It Is in Trogen",
+        heroTitle: "Appenzell Ausserrhoden Migration Office: in Trogen, not Herisau",
+        heroIntro: "The migration office for Appenzell Ausserrhoden is in Trogen, not in Herisau. The address is Landsgemeindeplatz 2, 9043 Trogen. Check first whether you need to go there: many applications are handed in at your commune’s residents’ office. Sweezy is an independent guide.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "The migration office people look for in Herisau is at Landsgemeindeplatz 2, 9043 Trogen. Phone, email, opening hours and what your commune handles.",
+        heading: "Address, phone and opening hours",
+        body: "The office is called Abteilung Migration and sits at Landsgemeindeplatz 2 in Trogen, not in Herisau. It grants and renews residence permits; many application files go in through your commune.",
+        registrationLead: "Start at the residents’ office (Einwohnerkontrolle) of the commune you live in. EU/EFTA citizens who move here to work as employees hand in their permit file there when they register and before the job starts. If you move in from another canton, the file also goes to the residents’ office of your new commune. With an EU/EFTA permit you report the move within 14 days; other foreign nationals have to apply for the change of canton. When an employer hires someone from outside the EU/EFTA who still lives abroad, the employer files the application with the migration authority, and the person may enter only once the permit is granted.",
+        registrationAnswer: "At the residents’ office (Einwohnerkontrolle) of your commune, not at the migration office in Trogen.",
+        registrationSource: { label: "Canton AR: entry and residence, forms and leaflets (German)", url: "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/amt-fuer-inneres/abteilung-migration/einreise-und-aufenthalt/" },
+        faq: [
+          { question: "Is the migration office in Herisau or in Trogen?", answer: "In Trogen, at Landsgemeindeplatz 2. It is part of the Amt für Inneres, which has the same address, and it serves the whole canton, Herisau included." },
+          { question: "Who issues and renews permits N, F and S?", answer: "The Abteilung Migration in Trogen. The cantonal form for this is Formular 5. It has a section for the residents’ office to complete, so ask your commune before you send it." },
+        ],
       },
       uk: {
-        metaTitle: "Міграційний офіс у Герізау: контакти та реєстрація",
-        metaDescription:
-          "Офіційні контакти міграційного відділу Appenzell Ausserrhoden у Герізау та основні кроки для реєстрації й дозволу на проживання.",
-        heading: "Міграційний офіс у Герізау: офіційні контакти",
-        body: "Міграційний відділ Appenzell Ausserrhoden відповідає за кантональні міграційні питання та дозволи на проживання. Реєстрацію адреси починайте у місцевому Einwohneramt, а щодо міграційних питань використовуйте офіційні контакти кантону.",
+        metaTitle: "Міграційний офіс Герізау (Appenzell AR): адреса в Трогені",
+        heroTitle: "Міграційний офіс Appenzell Ausserrhoden: у Трогені, не в Герізау",
+        heroIntro: "Міграційний офіс кантону Appenzell Ausserrhoden розташований у Трогені (Trogen), а не в Герізау (Herisau). Адреса: Landsgemeindeplatz 2, 9043 Trogen. Спершу перевірте, чи треба туди їхати: багато заяв подають у своїй громаді. Sweezy — незалежний гід.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "Міграційний офіс, який шукають у Герізау, працює в Трогені: Landsgemeindeplatz 2, 9043 Trogen. Телефон, email, години роботи та що вирішує громада.",
+        heading: "Адреса, телефон і години роботи",
+        body: "Офіс називається Abteilung Migration і розташований на Landsgemeindeplatz 2 у Трогені, а не в Герізау. Він видає та продовжує дозволи на проживання, але багато документів подають через громаду.",
+        registrationLead: "Почніть з Einwohnerkontrolle громади, у якій живете. Громадяни ЄС/ЄАВТ, які переїжджають на роботу за наймом, подають там документи на дозвіл під час реєстрації та до початку роботи. Якщо ви переїжджаєте з іншого кантону, документи теж подають в Einwohnerkontrolle нової громади. З дозволом EU/EFTA про переїзд повідомляють протягом 14 днів; іншим іноземцям потрібно подати заяву на зміну кантону. Якщо роботодавець наймає людину з третьої країни, яка ще живе за кордоном, заяву до міграційного органу подає він, а в’їжджати можна лише після отримання дозволу.",
+        registrationAnswer: "В Einwohnerkontrolle вашої громади, а не в міграційному офісі в Трогені.",
+        registrationSource: { label: "Кантон AR: в’їзд і проживання, бланки та пам’ятки (німецькою)", url: "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/amt-fuer-inneres/abteilung-migration/einreise-und-aufenthalt/" },
+        faq: [
+          { question: "Міграційний офіс у Герізау чи в Трогені?", answer: "У Трогені, Landsgemeindeplatz 2. Він належить до Amt für Inneres за тією самою адресою та обслуговує весь кантон, зокрема й Герізау." },
+          { question: "Хто видає та продовжує посвідчення S?", answer: "Посвідчення N, F і S видає та продовжує Abteilung Migration у Трогені. Для цього є кантональний бланк Formular 5. У ньому є частина, яку заповнює Einwohnerkontrolle, тому перед відправленням запитайте у своїй громаді." },
+        ],
       },
       de: {
-        metaTitle: "Migrationsamt Herisau (Appenzell AR): Kontakt & Anmeldung",
-        heroTitle: "Migrationsamt Herisau: Kontakt und Ankommen in Appenzell AR",
-        heroIntro: "Sie suchen das Migrationsamt Herisau? Die zuständige kantonale Stelle heisst Abteilung Migration Appenzell Ausserrhoden. Hier finden Sie den offiziellen Kontakt und eine Orientierung für Ihre nächsten Schritte im Kanton. Sweezy ist ein unabhängiger Guide.",
+        metaTitle: "Migrationsamt Herisau, Appenzell Ausserrhoden: in Trogen",
+        heroTitle: "Migrationsamt Herisau (Appenzell Ausserrhoden): Adresse in Trogen",
+        heroIntro: "Das Migrationsamt von Appenzell Ausserrhoden ist in Trogen, nicht in Herisau. Die Adresse lautet Landsgemeindeplatz 2, 9043 Trogen. Prüfen Sie zuerst, ob Sie überhaupt hinfahren müssen: Viele Gesuche geben Sie bei der Einwohnerkontrolle Ihrer Gemeinde ab. Sweezy ist ein unabhängiger Ratgeber.",
         contactFirst: true,
-        updatedAt: "2026-10-22",
-        metaDescription:
-          "Migrationsamt Herisau: offizieller Kontakt der Abteilung Migration Appenzell Ausserrhoden plus Hinweise zu Anmeldung und Aufenthaltsbewilligung.",
-        heading: "Migrationsamt Herisau und Appenzell Ausserrhoden: offizieller Kontakt",
-        body: "Die Abteilung Migration Appenzell Ausserrhoden bearbeitet kantonale Migrations- und Bewilligungsfragen. Die Wohnsitzanmeldung beginnt bei der zuständigen Einwohnerkontrolle Ihrer Gemeinde; für ausländerrechtliche Fragen nutzen Sie den offiziellen Kantonskontakt.",
+        updatedAt: "2026-12-26",
+        metaDescription: "Das Migrationsamt für Herisau und ganz Appenzell Ausserrhoden ist in Trogen: Landsgemeindeplatz 2. Telefon, E-Mail, Öffnungszeiten und was die Gemeinde macht.",
+        heading: "Migrationsamt Herisau und Appenzell Ausserrhoden: Adresse, Telefon, Öffnungszeiten",
+        body: "Die Stelle heisst Abteilung Migration und befindet sich am Landsgemeindeplatz 2 in Trogen, nicht in Herisau. Sie erteilt und verlängert Bewilligungen; viele Gesuche laufen aber über die Einwohnerkontrolle Ihrer Gemeinde.",
+        registrationLead: "Gehen Sie zuerst zur Einwohnerkontrolle Ihrer Wohngemeinde. Wer als EU/EFTA-Bürgerin oder EU/EFTA-Bürger für eine Anstellung zuzieht, gibt die Gesuchsunterlagen dort bei der Anmeldung und vor dem Stellenantritt ab. Auch beim Zuzug aus einem anderen Kanton gehören die Unterlagen zur Einwohnerkontrolle des neuen Wohnortes. Mit einer EU/EFTA-Bewilligung melden Sie den Wechsel innert 14 Tagen; andere ausländische Personen brauchen ein Gesuch um Kantonswechsel. Stellt ein Betrieb jemanden aus einem Drittstaat an, reicht der Arbeitgeber das Gesuch bei der Migrationsbehörde ein. Einreisen darf die Person erst, wenn die Bewilligung vorliegt.",
+        registrationAnswer: "Bei der Einwohnerkontrolle Ihrer Wohngemeinde, nicht beim Migrationsamt in Trogen.",
+        registrationSource: { label: "Kanton AR: Einreise und Aufenthalt, Formulare und Merkblätter", url: "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/amt-fuer-inneres/abteilung-migration/einreise-und-aufenthalt/" },
+        faq: [
+          { question: "Ist das Migrationsamt in Herisau oder in Trogen?", answer: "In Trogen, am Landsgemeindeplatz 2. Die Abteilung gehört zum Amt für Inneres an derselben Adresse und ist für den ganzen Kanton zuständig, auch für Herisau." },
+          { question: "Wer verlängert die Ausweise N, F und S?", answer: "Die Abteilung Migration in Trogen stellt sie aus und verlängert sie. Das kantonale Gesuch ist das Formular 5. Es enthält einen Teil, den die Einwohnerkontrolle ausfüllt; fragen Sie deshalb vor dem Einsenden bei Ihrer Gemeinde nach." },
+        ],
+      },
+    },
+  },
+  "appenzell-innerrhoden": {
+    name: "Bevölkerungsdienste Appenzell Innerrhoden",
+    regionName: "Appenzell Innerrhoden",
+    location: "Marktgasse 2, 9050 Appenzell",
+    streetAddress: "Marktgasse 2",
+    postalCode: "9050",
+    addressLocality: "Appenzell",
+    phone: "+41 71 788 95 21",
+    email: "bevoelkerungsdienste@ai.ch",
+    verifiedAt: "2026-12-26",
+    website: "https://www.ai.ch/themen/auslaender/migration",
+    hours: {
+      label: {
+        en: "Monday to Friday 08:00–11:30; Tuesday, Wednesday and Friday also 14:00–17:00",
+        uk: "понеділок – п’ятниця 08:00–11:30; у вівторок, середу та п’ятницю також 14:00–17:00",
+        de: "Montag bis Freitag 8.00–11.30 Uhr; Dienstag, Mittwoch und Freitag auch 14.00–17.00 Uhr",
+      },
+      spec: [
+        { days: WEEKDAYS, opens: "08:00", closes: "11:30" },
+        { days: ["Tuesday", "Wednesday", "Friday"], opens: "14:00", closes: "17:00" },
+      ],
+    },
+    copy: {
+      en: {
+        metaTitle: "Appenzell Innerrhoden Migration Office: Address & Hours",
+        heroTitle: "Appenzell Innerrhoden Migration Office: address and registration",
+        heroIntro: "The migration authority of Appenzell Innerrhoden is the Bevölkerungsdienste at Marktgasse 2 in Appenzell. It decides on entry, residence and work for foreign nationals in the canton. Sweezy is an independent guide.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "The migration authority of Appenzell Innerrhoden is the Bevölkerungsdienste, Marktgasse 2, 9050 Appenzell. Phone, opening hours and where to apply.",
+        heading: "Address, phone and opening hours",
+        body: "Appenzell Innerrhoden’s migration office is called Bevölkerungsdienste and is at Marktgasse 2, 9050 Appenzell. Apply there directly if you are still abroad; if you already live in Switzerland, apply through the residents’ office.",
+        registrationLead: "Register within 14 days of moving in, either in person at the residents’ office (Einwohnerkontrolle) or online through eUmzug. Foreign nationals bring the canton’s application form, a valid passport, their foreign national’s permit, AHV card and lease, plus the current health insurance policy if they come from another canton. The office in Appenzell shares its address with the Bevölkerungsdienste; Oberegg has its own residents’ office.",
+        registrationAnswer: "At the residents’ office (Einwohnerkontrolle) within 14 days, in person or online through eUmzug.",
+        registrationSource: { label: "Canton AI: registering, deregistering and moving (German)", url: "https://www.ai.ch/themen/persoenliches/wohnen-und-umziehen/an-und-abmelden" },
+      },
+      uk: {
+        metaTitle: "Міграційний офіс Appenzell Innerrhoden: адреса, години",
+        heroTitle: "Міграційний офіс Appenzell Innerrhoden: адреса та реєстрація",
+        heroIntro: "Міграційний орган кантону Appenzell Innerrhoden — це Bevölkerungsdienste за адресою Marktgasse 2 в Аппенцеллі. Він відповідає за в’їзд, проживання та роботу іноземців у кантоні. Sweezy — незалежний гід.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "Міграційний орган Appenzell Innerrhoden: Bevölkerungsdienste, Marktgasse 2, 9050 Appenzell. Телефон, години роботи та куди подавати заяву.",
+        heading: "Адреса, телефон і години роботи",
+        body: "Міграційний офіс Appenzell Innerrhoden називається Bevölkerungsdienste, адреса: Marktgasse 2, 9050 Appenzell. Якщо ви ще за кордоном, подавайте заяву прямо туди; якщо вже живете у Швейцарії — через Einwohnerkontrolle.",
+        registrationLead: "Зареєструйтеся протягом 14 днів після переїзду: особисто в Einwohnerkontrolle або онлайн через eUmzug. Іноземці приносять кантональний бланк заяви, чинний паспорт, посвідчення іноземця, картку AHV і договір оренди, а при переїзді з іншого кантону ще й чинний поліс медичного страхування. Einwohnerkontrolle в Аппенцеллі має ту саму адресу, що й Bevölkerungsdienste; у громаді Oberegg є власна.",
+        registrationAnswer: "В Einwohnerkontrolle протягом 14 днів, особисто або онлайн через eUmzug.",
+        registrationSource: { label: "Кантон AI: реєстрація, зняття з реєстрації та переїзд (німецькою)", url: "https://www.ai.ch/themen/persoenliches/wohnen-und-umziehen/an-und-abmelden" },
+      },
+      de: {
+        metaTitle: "Migrationsamt Appenzell Innerrhoden: Adresse & Zeiten",
+        heroTitle: "Migrationsamt Appenzell Innerrhoden: Adresse und Anmeldung",
+        heroIntro: "Das Migrationsamt von Appenzell Innerrhoden heisst Bevölkerungsdienste und ist an der Marktgasse 2 in Appenzell. Es regelt Einreise, Aufenthalt und Erwerbstätigkeit ausländischer Personen im Kanton. Sweezy ist ein unabhängiger Ratgeber.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "Das Migrationsamt Appenzell Innerrhoden sind die Bevölkerungsdienste, Marktgasse 2, 9050 Appenzell. Telefon, Öffnungszeiten und wo Sie Gesuche einreichen.",
+        heading: "Adresse, Telefon und Öffnungszeiten",
+        body: "Zuständig sind die Bevölkerungsdienste an der Marktgasse 2, 9050 Appenzell. Wer noch im Ausland ist, reicht das Gesuch direkt dort ein; wer schon in der Schweiz lebt, bei der zuständigen Einwohnerkontrolle.",
+        registrationLead: "Melden Sie sich innert 14 Tagen nach dem Zuzug an, persönlich bei der Einwohnerkontrolle oder online über eUmzug. Ausländische Personen brauchen das kantonale Gesuchsformular, einen gültigen Reisepass, den Ausländerausweis, den AHV-Ausweis und den Mietvertrag, beim Zuzug aus einem anderen Kanton auch die aktuelle Krankenkassenpolice. Die Einwohnerkontrolle Appenzell hat dieselbe Adresse wie die Bevölkerungsdienste; Oberegg führt eine eigene.",
+        registrationAnswer: "Bei der Einwohnerkontrolle, innert 14 Tagen, persönlich oder online über eUmzug.",
+        registrationSource: { label: "Kanton AI: An-, Ab- und Ummelden", url: "https://www.ai.ch/themen/persoenliches/wohnen-und-umziehen/an-und-abmelden" },
+      },
+    },
+  },
+  "basel-stadt": {
+    name: "Migrationsamt Basel-Stadt",
+    regionName: "Basel-Stadt",
+    location: "Schwarzwaldallee (Provisorium, Gebäude 1008), 4058 Basel",
+    streetAddress: "Schwarzwaldallee, Provisorium Gebäude 1008",
+    postalCode: "4058",
+    addressLocality: "Basel",
+    phone: "+41 61 267 70 70",
+    verifiedAt: "2026-12-26",
+    website: "https://www.bs.ch/jsd/bdm/migrationsamt",
+    hours: {
+      label: {
+        en: "Monday, Tuesday, Wednesday and Friday 09:00–16:00; Thursday 13:00–16:00. Phone: Monday to Friday 09:00–12:00",
+        uk: "понеділок, вівторок, середа та п’ятниця 09:00–16:00; четвер 13:00–16:00. Телефон: понеділок – п’ятниця 09:00–12:00",
+        de: "Montag, Dienstag, Mittwoch und Freitag 9.00–16.00 Uhr; Donnerstag 13.00–16.00 Uhr. Telefon: Montag bis Freitag 9.00–12.00 Uhr",
+      },
+      spec: [
+        { days: ["Monday", "Tuesday", "Wednesday", "Friday"], opens: "09:00", closes: "16:00" },
+        { days: ["Thursday"], opens: "13:00", closes: "16:00" },
+      ],
+    },
+    copy: {
+      en: {
+        metaTitle: "Basel-Stadt Migration Office: Temporary Address & Hours",
+        metaDescription: "The Basel-Stadt migration office counters have moved to Schwarzwaldallee, opposite Badischer Bahnhof. Opening hours and phone.",
+        heading: "Address, phone and opening hours",
+        body: "The counters of the Basel-Stadt migration office and residents’ office are no longer at Spiegelgasse. Since 2 November 2026 they have been in a temporary building on Schwarzwaldallee, opposite the main entrance of Badischer Bahnhof. The canton plans to move back in 2028.",
+        registrationSource: { label: "Canton Basel-Stadt: temporary counters (German)", url: "https://www.bs.ch/jsd/bdm/provisorische-schalter-bevoelkerungsamt-und-migrationsamt" },
+      },
+      uk: {
+        metaTitle: "Міграційний офіс Базеля: тимчасова адреса та години",
+        metaDescription: "Міграційний офіс Basel-Stadt тимчасово працює на Schwarzwaldallee, навпроти Badischer Bahnhof. Години роботи й телефон.",
+        heading: "Адреса, телефон і години роботи",
+        body: "Міграційний офіс і Einwohneramt кантону Basel-Stadt більше не приймають на Spiegelgasse. З 2 листопада 2026 року вони працюють у тимчасовій будівлі на Schwarzwaldallee, навпроти головного входу Badischer Bahnhof. Повернення кантон планує на 2028 рік.",
+        registrationSource: { label: "Кантон Basel-Stadt: тимчасове приміщення (німецькою)", url: "https://www.bs.ch/jsd/bdm/provisorische-schalter-bevoelkerungsamt-und-migrationsamt" },
+      },
+      de: {
+        metaTitle: "Umzug nach Basel-Stadt: Migrationsamt & Anmeldung",
+        heroTitle: "Umzug nach Basel-Stadt: Migrationsamt und Anmeldung",
+        heroIntro: "Das Migrationsamt und das Einwohneramt Basel-Stadt sind umgezogen. Seit dem 2. November 2026 finden Sie die Schalter in einem Provisorium an der Schwarzwaldallee, gegenüber dem Badischen Bahnhof. Sweezy ist ein unabhängiger Ratgeber.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "Migrationsamt und Einwohneramt Basel-Stadt sind im Provisorium an der Schwarzwaldallee, gegenüber dem Badischen Bahnhof. Öffnungszeiten, Telefon und Anmeldung innert 14 Tagen.",
+        heading: "Migrationsamt Basel-Stadt: Adresse, Telefon, Öffnungszeiten",
+        body: "Die Schalter sind nicht mehr an der Spiegelgasse, sondern im Provisorium an der Schwarzwaldallee, gegenüber dem Haupteingang des Badischen Bahnhofs. Die Rückkehr in den Spiegelhof ist für 2028 vorgesehen.",
+        registrationLead: "Melden Sie sich innert 14 Tagen beim Einwohneramt an, wenn Sie nach Basel ziehen. Beginnen Sie mit dem Online-Formular des Kantons: Es zeigt, welche Unterlagen Sie brauchen und ob Sie persönlich erscheinen müssen. Vor Ort geht die Anmeldung nur mit Termin, und den buchen Sie im selben Formular. Sie kostet 25 Franken pro Person; den Ausländerausweis stellt das Migrationsamt separat in Rechnung. Wer nach Riehen oder Bettingen zieht, kann sich auch bei der dortigen Gemeindeverwaltung anmelden.",
+        registrationAnswer: "Beim Einwohneramt Basel-Stadt, innert 14 Tagen, am besten über das Online-Formular des Kantons. In Riehen und Bettingen geht es auch bei der Gemeindeverwaltung.",
+        registrationSource: { label: "Kanton Basel-Stadt: Zuzug in den Kanton", url: "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt" },
+        faq: [
+          { question: "Wie komme ich zum Provisorium?", answer: "Mit Tram 1, 2, 6 oder 21 oder mit dem Bus bis Badischer Bahnhof. Der ausgeschilderte Weg führt links der Sekundarschule Rosental durch den Park zum Gebäude 1008. Die Schalterhalle ist barrierefrei zugänglich." },
+        ],
+      },
+    },
+  },
+  zurich: {
+    name: "Migrationsamt des Kantons Zürich",
+    regionName: "Zürich",
+    location: "Berninastrasse 45, 8090 Zürich",
+    streetAddress: "Berninastrasse 45",
+    postalCode: "8090",
+    addressLocality: "Zürich",
+    phone: "+41 43 259 88 00",
+    verifiedAt: "2026-12-26",
+    website: "https://www.zh.ch/de/sicherheitsdirektion/migrationsamt.html",
+    hours: {
+      label: {
+        en: "Monday to Friday 08:00–16:30",
+        uk: "понеділок – п’ятниця 08:00–16:30",
+        de: "Montag bis Freitag 8.00–16.30 Uhr. Telefon: Montag bis Freitag 8.00–11.45 und 13.00–16.30 Uhr",
+      },
+      spec: [{ days: WEEKDAYS, opens: "08:00", closes: "16:30" }],
+    },
+    // English and Ukrainian already have the full Zurich guide with this contact.
+    copy: {
+      de: {
+        metaTitle: "Umzug nach Zürich: Migrationsamt, Adresse & Anmeldung",
+        heroTitle: "Umzug nach Zürich: Migrationsamt und Anmeldung",
+        heroIntro: "Nach dem Umzug in den Kanton Zürich gehen Sie zuerst zur Einwohnerkontrolle Ihrer Gemeinde, nicht zum Migrationsamt. Dort melden Sie sich innert 14 Tagen an und beantragen auch die Aufenthaltsbewilligung. Sweezy ist ein unabhängiger Ratgeber.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "Migrationsamt Zürich: Berninastrasse 45, Öffnungszeiten, Telefon. Das Gesuch für die Aufenthaltsbewilligung geben Sie bei Ihrer Gemeinde ab.",
+        heading: "Migrationsamt Zürich: Adresse, Telefon, Öffnungszeiten",
+        body: "Das Migrationsamt des Kantons Zürich ist an der Berninastrasse 45. Gesuche um eine Aufenthaltsbewilligung oder deren Verlängerung geben Sie persönlich bei der Einwohnerkontrolle Ihrer Gemeinde ab.",
+        registrationLead: "Sie haben 14 Tage Zeit, um sich bei Ihrer neuen Wohngemeinde anzumelden. In dieser Frist beantragen Sie dort auch die Aufenthaltsbewilligung, falls Sie noch keine haben. Welche Unterlagen nötig sind und was die Anmeldung kostet, sagt Ihnen die Gemeinde. Den Nachweis der Krankenversicherung können Sie innerhalb von drei Monaten nachreichen.",
+        registrationAnswer: "Bei der Einwohnerkontrolle Ihrer Wohngemeinde, innert 14 Tagen.",
+        registrationSource: { label: "Kanton Zürich: Ankommen", url: "https://www.zh.ch/de/migration-integration/willkommen/deutsch/ankommen.html" },
+        faq: [
+          { question: "Wann muss ich selbst zum Migrationsamt?", answer: "Für die Foto-, Unterschrift- und, bei Drittstaatsangehörigen, Fingerabdruckerfassung für den Ausländerausweis. Den Termin erhalten Sie, nachdem Sie das Gesuch bei der Einwohnerkontrolle abgegeben haben." },
+          { question: "Kann ich dem Migrationsamt Zürich eine E-Mail schreiben?", answer: "Nein, das Amt hat keine allgemeine E-Mail-Adresse. Verwenden Sie das Online-Kontaktformular auf zh.ch oder rufen Sie an." },
+        ],
       },
     },
   },
@@ -229,34 +432,56 @@ const OFFICE_SPOTLIGHTS: Record<string, OfficeSpotlight> = {
     addressLocality: "Zug",
     phone: "+41 41 594 40 00",
     email: "info.afm@zg.ch",
-    verifiedAt: "2026-09-02",
+    verifiedAt: "2026-12-26",
     website: "https://zg.ch/de/sicherheitsdirektion/amt-fuer-migration",
+    hours: {
+      label: {
+        en: "Monday 08:00–11:45 and 14:00–18:00; Tuesday to Thursday 08:00–11:45 and 14:00–17:00; Friday 08:00–16:00. Phone: Monday to Friday 08:00–11:00 and 14:00–16:00",
+        uk: "понеділок 08:00–11:45 і 14:00–18:00; вівторок – четвер 08:00–11:45 і 14:00–17:00; п’ятниця 08:00–16:00. Телефон: понеділок – п’ятниця 08:00–11:00 і 14:00–16:00",
+        de: "Montag 8.00–11.45 und 14.00–18.00 Uhr; Dienstag bis Donnerstag 8.00–11.45 und 14.00–17.00 Uhr; Freitag 8.00–16.00 Uhr. Telefon: Montag bis Freitag 8.00–11.00 und 14.00–16.00 Uhr",
+      },
+      spec: [
+        { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "11:45" },
+        { days: ["Monday"], opens: "14:00", closes: "18:00" },
+        { days: ["Tuesday", "Wednesday", "Thursday"], opens: "14:00", closes: "17:00" },
+        { days: ["Friday"], opens: "08:00", closes: "16:00" },
+      ],
+    },
     copy: {
       en: {
         metaTitle: "Zug Migration Office & Moving Guide | Sweezy",
         metaDescription: "Official Zug Migration Office contact details plus residence, work-permit and local registration guidance for newcomers moving to Canton Zug.",
         heading: "Zug Migration Office: official contact",
-        body: "The Canton Zug Migration Office handles entry, residence and employment matters for foreign nationals. For foreign nationals moving to the City of Zug from abroad or another canton, the city directs registration documents to the cantonal Migration Office, which passes the registration to the city.",
+        body: "The Canton Zug Migration Office is at Aabachstrasse 1, 6301 Zug. It handles entry, residence and work for foreign nationals in the whole canton.",
+        faq: [
+          { question: "How do I renew a B or C permit in Zug?", answer: "You receive an expiry notice by post about two months before the date. Fill it in, sign it and return it to the Migration Office at least 14 days before the permit or control period ends." },
+        ],
         registrationLead: "Check both your nationality and where you are moving from. Foreign nationals arriving in the City of Zug from abroad or another canton register through the Canton Zug Migration Office. For a move within the canton, the city says to deregister with the previous municipality; it receives registration from the Migration Office. Swiss citizens follow the separate city registration procedure. For another Zug municipality, check its own arrival instructions.",
-        updatedAt: "2026-10-22",
+        updatedAt: "2026-12-26",
         registrationSource: { label: "City of Zug: arrival routes by nationality and previous residence", url: "https://stadtzug.ch/de/leben/wohnen-umziehen/umziehen/zuzug" },
       },
       uk: {
         metaTitle: "Міграційний офіс Zug: контакти та гід | Sweezy",
         metaDescription: "Офіційні контакти міграційного офісу кантону Zug та пояснення щодо реєстрації адреси, проживання й дозволу на роботу.",
         heading: "Міграційний офіс Zug: офіційні контакти",
-        body: "Міграційний офіс кантону Zug відповідає за в’їзд, проживання та працевлаштування іноземців. Іноземців, які переїжджають до міста Zug з-за кордону чи іншого кантону, місто спрямовує для реєстрації до кантонального Amt für Migration; звідти дані передають місту.",
+        body: "Міграційний офіс кантону Zug розташований за адресою Aabachstrasse 1, 6301 Zug. Він відповідає за в’їзд, проживання та роботу іноземців у всьому кантоні.",
+        faq: [
+          { question: "Як продовжити дозвіл B або C у Цузі?", answer: "Приблизно за два місяці до закінчення строку поштою надходить повідомлення (Verfallsanzeige). Заповніть його, підпишіть і поверніть до Amt für Migration щонайменше за 14 днів до кінця строку дії дозволу або контрольного строку." },
+        ],
         registrationLead: "Для іноземців після переїзду до міста Zug з-за кордону чи іншого кантону реєстрація починається в Amt für Migration кантону. При переїзді в межах кантону місто вказує знятися з реєстрації у попередній громаді; дані нової реєстрації воно отримує від міграційного офісу. Для громадян Швейцарії є окрема міська процедура. Якщо живете в іншій громаді кантону, перевірте її власні інструкції.",
-        updatedAt: "2026-10-22",
+        updatedAt: "2026-12-26",
         registrationSource: { label: "Місто Zug: порядок реєстрації за громадянством і попередньою адресою", url: "https://stadtzug.ch/de/leben/wohnen-umziehen/umziehen/zuzug" },
       },
       de: {
         metaTitle: "Migrationsamt Zug: Kontakt & Umzugsratgeber | Sweezy",
         metaDescription: "Offizielle Kontaktdaten des Amts für Migration Zug sowie Hinweise zu Wohnsitzanmeldung, Aufenthalt und Arbeitsbewilligung.",
         heading: "Migrationsamt Zug: offizieller Kontakt",
-        body: "Das Amt für Migration des Kantons Zug regelt Einreise, Aufenthalt und Erwerbstätigkeit ausländischer Personen. Ausländische Personen, die aus dem Ausland oder einem anderen Kanton in die Stadt Zug ziehen, melden sich laut Stadt beim kantonalen Amt für Migration an; die Stadt erhält die Anmeldung von dort.",
+        body: "Das Amt für Migration des Kantons Zug ist an der Aabachstrasse 1, 6301 Zug. Es regelt Einreise, Aufenthalt und Erwerbstätigkeit ausländischer Personen im ganzen Kanton.",
+        faq: [
+          { question: "Wie verlängere ich einen Ausweis B oder C in Zug?", answer: "Rund zwei Monate vor Ablauf erhalten Sie per Post eine Verfallsanzeige. Senden Sie diese ausgefüllt und unterschrieben spätestens 14 Tage vor Ablauf der Bewilligung oder der Kontrollfrist an das Amt für Migration." },
+        ],
         registrationLead: "Ausländische Personen melden einen Zuzug aus dem Ausland oder einem anderen Kanton in die Stadt Zug beim kantonalen Amt für Migration an. Bei einem Umzug innerhalb des Kantons verlangt die Stadt die Abmeldung bei der bisherigen Gemeinde und erhält die Anmeldung vom Migrationsamt. Schweizer Staatsangehörige nutzen das separate städtische Verfahren. Für andere Zuger Gemeinden die jeweiligen Zuzugsinformationen prüfen.",
-        updatedAt: "2026-10-22",
+        updatedAt: "2026-12-26",
         registrationSource: { label: "Stadt Zug: Zuzug nach Staatsangehörigkeit und bisherigem Wohnort", url: "https://stadtzug.ch/de/leben/wohnen-umziehen/umziehen/zuzug" },
       },
     },
@@ -296,57 +521,81 @@ const OFFICE_SPOTLIGHTS: Record<string, OfficeSpotlight> = {
     },
   },
   fribourg: {
-    name: "Service de la population et des migrants (SPoMi)",
-    regionName: "Fribourg",
+    name: "Service de la population et des migrants (SPoMi) / Amt für Bevölkerung und Migration (BMA)",
+    regionName: "Fribourg / Freiburg",
     location: "Route d’Englisberg 11, 1763 Granges-Paccot",
     streetAddress: "Route d’Englisberg 11",
     postalCode: "1763",
     addressLocality: "Granges-Paccot",
     phone: "+41 26 305 14 92",
     email: "spomi@fr.ch",
-    verifiedAt: "2026-09-28",
+    verifiedAt: "2026-12-26",
     website: "https://www.fr.ch/de/sjsd/bma",
+    hours: {
+      label: {
+        en: "Monday to Friday 08:00–11:30 (general counters)",
+        uk: "понеділок – п’ятниця 08:00–11:30 (загальний прийом)",
+        de: "Montag bis Freitag 8.00–11.30 Uhr (allgemeine Schalter)",
+      },
+      spec: [{ days: WEEKDAYS, opens: "08:00", closes: "11:30" }],
+    },
     copy: {
       en: {
-        metaTitle: "Fribourg SPoMi: Contact, Registration & Appointments",
-        heroTitle: "Fribourg SPoMi: contact and appointments",
-        metaDescription: "Find Fribourg's SPoMi/BMA in Granges-Paccot: official contact, registration guidance, postal procedures and biometric appointments.",
-        heading: "Fribourg SPoMi: official contact",
-        body: "Fribourg’s Population and Migrants Service handles foreign-national, asylum and foreign-workforce procedures. Arrival requirements vary by municipality and nationality, so confirm your route with the municipality and SPoMi.",
-        registrationLead: "Municipal registration and a residence-permit application are separate tasks. For a move from abroad or another canton, confirm the documents and sequence with SPoMi/BMA and your actual municipality, not automatically the city of Fribourg. Use your official notice as the checklist for your case.",
+        metaTitle: "SPoMi Fribourg (BMA): Address, Opening Hours, Contact",
+        heroTitle: "SPoMi Fribourg (BMA): address, hours and permits by post",
+        heroIntro: "SPoMi is the migration office of the canton of Fribourg: Service de la population et des migrants in French, Amt für Bevölkerung und Migration (BMA) in German. You will find it at Route d’Englisberg 11 in Granges-Paccot, but most permit matters can be done by post or email. Sweezy is an independent guide.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "SPoMi/BMA, Fribourg’s migration office: Route d’Englisberg 11, Granges-Paccot, open weekday mornings 08:00–11:30. Phone numbers and what to send by post.",
+        heading: "SPoMi Fribourg: address, phone and opening hours",
+        body: "SPoMi (BMA in German) is at Route d’Englisberg 11, 1763 Granges-Paccot, open weekday mornings from 08:00 to 11:30. Permit applications and renewals can be sent by post or email.",
+        registrationLead: "For a stay of more than three months, the canton gives this order. First send the form “arrival declaration and application for a residence permit” with your documents to SPoMi, by post or as a PDF: europe@fr.ch for EU/EFTA citizens, spomi@fr.ch for everyone else. Then register in person at the residents’ office of your own commune within 14 days, with your passport or ID, proof of health insurance and lease. If you only move between communes in the canton, deregister at the old one and register at the new one within 14 days; the commune informs SPoMi.",
+        registrationAnswer: "In person at the residents’ office of your commune, within 14 days. The residence permit application goes separately to SPoMi by post or email.",
+        registrationSource: { label: "Canton of Fribourg: foreign nationals, who to contact (German/French)", url: "https://www.fr.ch/de/alltag/vorgehen-und-dokumente/auslaender/auslaendischer-staatsbuergerin-an-wen-muss-ich-mich-wenden" },
         faq: [
-          { question: "Do I have to visit SPoMi in person?", answer: "Many procedures accept post or email. Some cases require attendance; check the official instructions before travelling." },
-          { question: "How do I get a biometric appointment?", answer: "The invitation arrives by post. To reschedule, use the official link and code on your notice." },
-          { question: "Which opening hours apply?", answer: "Departments have different hours. Check the official contact page for your service, not a general map listing." },
+          { question: "Do I have to visit SPoMi in person?", answer: "Apart from a biometric appointment, only if you are leaving Switzerland for good, applying for a return visa, a refugee travel document or a passport for a foreign person, renewing an F or N permit, or have been summoned. Other permit matters can go by post or email." },
+          { question: "Which phone number or email do I need?", answer: "Europe section: 026 305 15 08 (French) or 026 305 50 05 (German), europe@fr.ch. Africa, America and Asia section: 026 305 15 07 (French) or 026 305 15 02 (German), afrique-amerique-asie@fr.ch. Permits N, F and S: 026 305 15 23, section.asile@fr.ch. Send documents as PDF files." },
+          { question: "Do all SPoMi counters have the same hours?", answer: "No. Swiss passports and biometrics: 08:00–11:30 and 14:00–17:00, Wednesday 07:30–18:00 without a break. Foreign workforce: Thursday only, 08:00–11:30 and 14:00–17:00." },
+          { question: "How do I get a biometric appointment?", answer: "It is sent to you automatically by post. To change it, use the reservation link on the SPoMi page and the access code printed at the bottom of your notice." },
         ],
       },
       uk: {
-        metaTitle: "SPoMi Fribourg: контакти, реєстрація та біометрія",
-        heroTitle: "SPoMi Fribourg: контакти та прийом",
-        metaDescription: "SPoMi/BMA у Granges-Paccot: офіційні контакти, реєстрація, документи поштою та запрошення на біометрію у кантоні Фрібур.",
-        heading: "Fribourg SPoMi: офіційні контакти",
-        body: "Служба населення та мігрантів Fribourg веде процедури для іноземців, притулку й іноземної робочої сили. Маршрут реєстрації залежить від громади та громадянства — перевірте його у своїй громаді та SPoMi.",
-        registrationLead: "Реєстрація у громаді та заява на дозвіл проживання — різні завдання. Після переїзду з-за кордону або іншого кантону уточніть документи й порядок у SPoMi/BMA та своїй громаді, не обов’язково у місті Fribourg. Використовуйте офіційний лист як перелік вимог саме для вашої справи.",
+        metaTitle: "SPoMi Fribourg (BMA): адреса, години роботи, контакти",
+        heroTitle: "SPoMi Fribourg (BMA): адреса, години та документи поштою",
+        heroIntro: "SPoMi — міграційний офіс кантону Фрібур: французькою Service de la population et des migrants, німецькою Amt für Bevölkerung und Migration (BMA). Він розташований на Route d’Englisberg 11 у Granges-Paccot, але більшість питань щодо дозволів можна вирішити поштою або через email. Sweezy — незалежний гід.",
+        contactFirst: true,
+        updatedAt: "2026-12-26",
+        metaDescription: "SPoMi/BMA, міграційний офіс Фрібура: Route d’Englisberg 11, Granges-Paccot, у будні 08:00–11:30. Телефони відділів і що можна надіслати поштою.",
+        heading: "SPoMi Fribourg: адреса, телефон і години роботи",
+        body: "SPoMi (німецькою BMA) працює на Route d’Englisberg 11, 1763 Granges-Paccot, у будні з 08:00 до 11:30. Заяви на дозвіл і його продовження можна надіслати поштою або через email.",
+        registrationLead: "Для проживання понад три місяці кантон вказує такий порядок. Спершу надішліть до SPoMi бланк «заява про прибуття та дозвіл на проживання» з документами, поштою або у PDF: europe@fr.ch для громадян ЄС/ЄАВТ, spomi@fr.ch для всіх інших. Потім протягом 14 днів особисто зареєструйтеся в Einwohnerkontrolle (contrôle des habitants) своєї громади: візьміть паспорт або ID, підтвердження медичного страхування та договір оренди. Якщо ви лише змінюєте громаду в межах кантону, зніміться з реєстрації у старій і протягом 14 днів зареєструйтеся в новій; SPoMi повідомить сама громада.",
+        registrationAnswer: "Особисто у своїй громаді, протягом 14 днів. Заяву на дозвіл проживання надсилають окремо до SPoMi поштою або через email.",
+        registrationSource: { label: "Кантон Фрібур: до кого звертатися іноземцям (німецькою/французькою)", url: "https://www.fr.ch/de/alltag/vorgehen-und-dokumente/auslaender/auslaendischer-staatsbuergerin-an-wen-muss-ich-mich-wenden" },
         faq: [
-          { question: "Чи треба особисто йти до SPoMi?", answer: "Багато процедур доступні поштою або email. Деякі справи вимагають присутності: перевірте офіційні вказівки до поїздки." },
-          { question: "Як отримати запис на біометрію?", answer: "Запрошення надходить поштою. Для перенесення використовуйте офіційне посилання й код із листа." },
-          { question: "Які години прийому перевіряти?", answer: "Відділи мають різні години. Звіряйте потрібну послугу на офіційній сторінці контактів, а не лише на карті." },
+          { question: "Чи треба особисто йти до SPoMi?", answer: "Крім запису на біометрію, лише якщо ви остаточно виїжджаєте зі Швейцарії, просите візу на повернення, проїзний документ біженця або паспорт для іноземця, продовжуєте посвідчення F чи N або отримали виклик. Решту питань вирішують поштою або через email." },
+          { question: "Куди звертатися зі статусом S?", answer: "До відділу посвідчень N, F і S: телефон 026 305 15 23, email section.asile@fr.ch. Документи надсилайте у форматі PDF." },
+          { question: "Що буде зі статусом S після п’яти років?", answer: "За інформацією SPoMi, після п’яти років у Швейцарії зі статусом S люди мають право на дозвіл на проживання. Його видають автоматично, якщо закон не зміниться, і він залишається прив’язаним до статусу захисту. Подробиці — у новинах на сторінці SPoMi." },
+          { question: "Чи однакові години в усіх відділах?", answer: "Ні. Швейцарські паспорти та біометрія: 08:00–11:30 і 14:00–17:00, у середу 07:30–18:00 без перерви. Іноземна робоча сила: лише четвер, 08:00–11:30 і 14:00–17:00." },
+          { question: "Як отримати запис на біометрію?", answer: "Запрошення автоматично надходить поштою. Щоб змінити дату, скористайтеся посиланням на сторінці SPoMi та кодом унизу вашого повідомлення." },
         ],
       },
       de: {
-        metaTitle: "Migrationsamt Freiburg: BMA/SPoMi Kontakt & Termine",
-        heroTitle: "Migrationsamt Freiburg Schweiz: BMA / SPoMi und erste Schritte",
-        heroIntro: "Sie suchen das Migrationsamt im Kanton Freiburg? Auf Deutsch heisst die Stelle Amt für Bevölkerung und Migration (BMA), auf Französisch Service de la population et des migrants (SPoMi). Dieser unabhängige Sweezy-Guide verbindet den offiziellen Kontakt mit einer Orientierung für den Start im Kanton.",
+        metaTitle: "Migrationsamt Fribourg (BMA/SPoMi): Adresse, Öffnungszeiten",
+        heroTitle: "Migrationsamt Freiburg / Fribourg: BMA (SPoMi)",
+        heroIntro: "Das Migrationsamt des Kantons Freiburg heisst Amt für Bevölkerung und Migration (BMA), auf Französisch Service de la population et des migrants (SPoMi). Es ist an der Route d’Englisberg 11 in Granges-Paccot; die meisten Anliegen können Sie aber per Post oder E-Mail erledigen. Sweezy ist ein unabhängiger Ratgeber.",
         contactFirst: true,
-        updatedAt: "2026-10-22",
-        metaDescription: "BMA/SPoMi in Granges-Paccot: offizieller Kontakt, Anmeldung, Verfahren per Post und Biometrietermin. Zuständige Stelle vor dem Besuch prüfen.",
-        heading: "Migrationsamt Freiburg: BMA / SPoMi",
-        body: "Das Amt für Bevölkerung und Migration Freiburg bearbeitet Verfahren für ausländische Personen, Asyl und ausländische Arbeitskräfte. Der Anmeldeweg hängt von Gemeinde und Staatsangehörigkeit ab; bestätigen Sie ihn bei Gemeinde und SPoMi.",
-        registrationLead: "Gemeindeanmeldung und Aufenthaltsgesuch sind getrennte Aufgaben. Bei Zuzug aus dem Ausland oder einem anderen Kanton Unterlagen und Reihenfolge mit BMA/SPoMi und der tatsächlichen Wohngemeinde klären, nicht automatisch mit der Stadt Freiburg. Die amtliche Mitteilung als Checkliste für den eigenen Fall verwenden.",
+        updatedAt: "2026-12-26",
+        metaDescription: "Amt für Bevölkerung und Migration Freiburg (BMA/SPoMi): Route d’Englisberg 11, Granges-Paccot, werktags 8.00–11.30 Uhr. Telefonnummern und Ablauf per Post.",
+        heading: "Amt für Bevölkerung und Migration Freiburg: Adresse, Telefon, Öffnungszeiten",
+        body: "Das BMA (SPoMi) ist an der Route d’Englisberg 11, 1763 Granges-Paccot, und hat werktags von 8.00 bis 11.30 Uhr offen. Bewilligungsgesuche und Verlängerungen können Sie per Post oder E-Mail einreichen.",
+        registrationLead: "Für einen Aufenthalt von mehr als drei Monaten nennt der Kanton diese Reihenfolge. Senden Sie zuerst das Formular «Ankunftserklärung und Aufenthaltsbewilligungsgesuch» mit den Unterlagen an das BMA, per Post oder als PDF: EU/EFTA-Angehörige an europe@fr.ch, alle anderen an spomi@fr.ch. Melden Sie sich danach innerhalb von 14 Tagen persönlich bei der Einwohnerkontrolle Ihrer Gemeinde, mit Pass oder Identitätskarte, Bestätigung der Krankenversicherung und Mietvertrag. Wechseln Sie nur die Gemeinde innerhalb des Kantons, melden Sie sich am alten Ort ab und am neuen innerhalb von 14 Tagen an; die Gemeinde informiert das BMA.",
+        registrationAnswer: "Persönlich bei der Einwohnerkontrolle Ihrer Gemeinde, innerhalb von 14 Tagen. Das Gesuch um die Aufenthaltsbewilligung geht separat per Post oder E-Mail an das BMA.",
+        registrationSource: { label: "Kanton Freiburg: Ausländische Staatsbürger, an wen muss ich mich wenden", url: "https://www.fr.ch/de/alltag/vorgehen-und-dokumente/auslaender/auslaendischer-staatsbuergerin-an-wen-muss-ich-mich-wenden" },
         faq: [
-          { question: "Muss ich persönlich zum BMA?", answer: "Viele Verfahren sind per Post oder E-Mail möglich. Einzelne Fälle verlangen Anwesenheit; vor der Anreise die amtlichen Hinweise prüfen." },
-          { question: "Wie erhalte ich einen Biometrietermin?", answer: "Die Einladung kommt per Post. Zur Verschiebung den offiziellen Link und Zugangscode auf der Mitteilung verwenden." },
-          { question: "Welche Öffnungszeiten gelten?", answer: "Die Sektoren haben unterschiedliche Zeiten. Den zuständigen Dienst auf der offiziellen Kontaktseite prüfen, nicht nur einen Karteneintrag." },
+          { question: "Muss ich persönlich zum BMA?", answer: "Ausser zum Biometrietermin nur, wenn Sie die Schweiz definitiv verlassen, ein Rückreisevisum, einen Reiseausweis für Flüchtlinge oder einen Pass für eine ausländische Person beantragen, einen Ausweis F oder N verlängern oder eine Vorladung haben. Andere Bewilligungsanliegen gehen per Post oder E-Mail." },
+          { question: "Welche Telefonnummer oder E-Mail ist die richtige?", answer: "Sektor Europa: 026 305 50 05 (Deutsch), 026 305 15 08 (Französisch), europe@fr.ch. Sektor Afrika, Amerika, Asien: 026 305 15 02 (Deutsch), 026 305 15 07 (Französisch), afrique-amerique-asie@fr.ch. Ausweise N, F und S: 026 305 15 23, section.asile@fr.ch. Unterlagen bitte als PDF senden." },
+          { question: "Gelten für alle Schalter dieselben Öffnungszeiten?", answer: "Nein. Schweizerpässe und Biometrie: 8.00–11.30 und 14.00–17.00 Uhr, mittwochs durchgehend 7.30–18.00 Uhr. Ausländische Arbeitskräfte: nur donnerstags, 8.00–11.30 und 14.00–17.00 Uhr." },
+          { question: "Wie erhalte ich einen Biometrietermin?", answer: "Er kommt automatisch per Post. Zum Verschieben nutzen Sie den Link auf der Seite des BMA und den Zugangscode unten auf Ihrer Mitteilung." },
         ],
       },
     },
@@ -469,17 +718,17 @@ export default function CantonGuidePage({
   const rich = richData && (locale === "en" || locale === "uk") ? richData[locale] : null;
   const officeSpotlight = OFFICE_SPOTLIGHTS[canton.slug as keyof typeof OFFICE_SPOTLIGHTS];
   const officeCopy = officeSpotlight?.copy[locale];
-  const officeFaq = officeSpotlight
+  const officeFaq = officeSpotlight && officeCopy
     ? [
         {
           question: locale === "uk" ? "Де реєструвати адресу?" : locale === "de" ? "Wo melde ich den Wohnsitz an?" : "Where do I register my address?",
-          answer: officeCopy?.registrationLead ?? (locale === "uk" ? "У Einwohnerkontrolle вашої громади. Міграційний відділ кантону відповідає за міграційні питання та дозволи." : locale === "de" ? "Bei der Einwohnerkontrolle Ihrer Gemeinde. Die kantonale Migrationsstelle bearbeitet ausländerrechtliche und Bewilligungsfragen." : "At your municipality's residents office. The canton migration division handles migration and residence-permit matters."),
+          answer: officeCopy.registrationAnswer ?? officeCopy.registrationLead ?? (locale === "uk" ? "У Einwohnerkontrolle вашої громади. Міграційний відділ кантону відповідає за міграційні питання та дозволи." : locale === "de" ? "Bei der Einwohnerkontrolle Ihrer Gemeinde. Die kantonale Migrationsstelle bearbeitet ausländerrechtliche und Bewilligungsfragen." : "At your municipality's residents office. The canton migration division handles migration and residence-permit matters."),
         },
         {
           question: locale === "uk" ? "За який регіон відповідає офіс?" : locale === "de" ? "Für welche Region ist die Stelle zuständig?" : "Which region does this office serve?",
           answer: locale === "uk" ? `Це кантональна служба для ${officeSpotlight.regionName}; офіс розташований у ${officeSpotlight.addressLocality}.` : locale === "de" ? `Die kantonale Stelle ist für ${officeSpotlight.regionName} zuständig und befindet sich in ${officeSpotlight.addressLocality}.` : `This canton authority serves ${officeSpotlight.regionName} and is located in ${officeSpotlight.addressLocality}.`,
         },
-        ...(officeCopy?.faq ?? []),
+        ...(officeCopy.faq ?? []),
       ]
     : [];
 
@@ -546,9 +795,17 @@ export default function CantonGuidePage({
       addressLocality: officeSpotlight.addressLocality,
       addressCountry: "CH",
     },
+    ...(officeSpotlight.hours ? {
+      openingHoursSpecification: officeSpotlight.hours.spec.map((slot) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: slot.days.map((day) => `https://schema.org/${day}`),
+        opens: slot.opens,
+        closes: slot.closes,
+      })),
+    } : {}),
     areaServed: { "@type": "AdministrativeArea", name: officeSpotlight.regionName },
   } : null;
-  const officeGuideJsonLd = officeSpotlight && officeCopy ? {
+  const officeGuideJsonLd = officeSpotlight && officeCopy && !rich ? {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: officeCopy.metaTitle,
@@ -559,7 +816,7 @@ export default function CantonGuidePage({
     citation: [officeSpotlight.website, ...(officeCopy.registrationSource ? [officeCopy.registrationSource.url] : [])],
     about: { "@type": "GovernmentOffice", name: officeSpotlight.name, url: officeSpotlight.website },
   } : null;
-  const officeFaqJsonLd = officeSpotlight && !rich ? {
+  const officeFaqJsonLd = officeSpotlight && officeCopy && !rich ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: officeFaq.map((item) => ({
@@ -822,8 +1079,8 @@ export default function CantonGuidePage({
               <dd>{officeSpotlight.name}</dd>
             </div>
             <div>
-              <dt>{locale === "de" ? "Ort" : locale === "uk" ? "Місце" : "Location"}</dt>
-              <dd>{officeSpotlight.location}</dd>
+              <dt>{locale === "de" ? "Adresse" : locale === "uk" ? "Адреса" : "Address"}</dt>
+              <dd style={{ hyphens: "auto" }}>{officeSpotlight.location}</dd>
             </div>
             <div>
               <dt>{locale === "de" ? "Telefon" : locale === "uk" ? "Телефон" : "Phone"}</dt>
@@ -833,7 +1090,12 @@ export default function CantonGuidePage({
               <dt>Email</dt>
               <dd><a href={`mailto:${officeSpotlight.email}`}>{officeSpotlight.email}</a></dd>
             </div> : null}
+            {officeSpotlight.hours ? <div>
+              <dt>{locale === "de" ? "Öffnungszeiten" : locale === "uk" ? "Години роботи" : "Opening hours"}</dt>
+              <dd>{officeSpotlight.hours.label[locale]}</dd>
+            </div> : null}
           </dl>
+          {officeSpotlight.hours ? <p className={styles.small}>{locale === "de" ? "An Feiertagen und in den Ferien können andere Zeiten gelten. Prüfen Sie vor dem Besuch die Kantonsseite." : locale === "uk" ? "На свята та під час канікул графік може бути іншим. Перед візитом перевірте сторінку кантону." : "Hours can differ around public holidays and school breaks. Check the canton’s page before you go."}</p> : null}
           <div className={styles.officeActions}>
             <a
               href={officeSpotlight.website}
@@ -1030,6 +1292,9 @@ export default function CantonGuidePage({
               <dl className={styles.facts}>
                 <div><dt>{locale === "uk" ? "Застосовується до" : locale === "de" ? "Gilt für" : "Applies to"}</dt><dd>{officeSpotlight.regionName}</dd></div>
                 <div><dt>{locale === "uk" ? "Відповідальний орган" : locale === "de" ? "Zuständige Stelle" : "Responsible office"}</dt><dd>{officeSpotlight.name}</dd></div>
+                {rich ? <div><dt>{locale === "uk" ? "Адреса" : "Address"}</dt><dd>{officeSpotlight.location}</dd></div> : null}
+                {rich ? <div><dt>{locale === "uk" ? "Телефон" : "Phone"}</dt><dd><a href={`tel:${officeSpotlight.phone.replace(/\s/g, "")}`}>{officeSpotlight.phone}</a></dd></div> : null}
+                {rich && officeSpotlight.hours ? <div><dt>{locale === "uk" ? "Години роботи" : "Opening hours"}</dt><dd>{officeSpotlight.hours.label[locale]}</dd></div> : null}
                 <div><dt>{locale === "uk" ? "Перевірено" : locale === "de" ? "Geprüft" : "Last reviewed"}</dt><dd><time dateTime={officeSpotlight.verifiedAt}>{formatVerifiedDate(locale, officeSpotlight.verifiedAt)}</time></dd></div>
               </dl>
             </div>

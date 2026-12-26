@@ -4,9 +4,9 @@ import { BASE_URL, buildLocaleAlternates } from "./alternates";
 import { DEFAULT_OG_IMAGE } from "./social";
 
 const COPY = {
-  uk: { title: "Sweezy — застосунок для переїзду до Швейцарії, Німеччини та Австрії", description: "Sweezy — безкоштовний iOS-застосунок і гід для українців у DACH: реєстрація, дозволи, робота, страхування, бізнес і безкоштовні чек-листи." },
-  en: { title: "Sweezy App — Moving to Switzerland, Germany & Austria", description: "Sweezy is a free iOS app and guide for newcomers: registration, permits, work, health insurance and free checklists for Switzerland, Germany and Austria." },
-  de: { title: "Sweezy App — Umzug in die Schweiz, nach Deutschland & Österreich", description: "Sweezy ist eine kostenlose iOS-App und ein Guide für Neuankömmlinge: Anmeldung, Bewilligung, Arbeit, Krankenkasse und kostenlose Checklisten." },
+  uk: { title: "Sweezy — застосунок для переїзду до Швейцарії, Німеччини та Австрії", description: "Sweezy — безкоштовний застосунок для iPhone, сайт і спільнота для українців у Швейцарії, Німеччині та Австрії: статус S, реєстрація, робота, страхування, бізнес." },
+  en: { title: "Sweezy App — Moving to Switzerland, Germany & Austria", description: "Sweezy is a free iPhone app, website and community for newcomers: guides to registration, permits, work and taxes in Switzerland, Germany and Austria." },
+  de: { title: "Sweezy App — Umzug in die Schweiz, nach Deutschland & Österreich", description: "Sweezy ist eine kostenlose iPhone-App, Website und Community für Neuankömmlinge: Anmeldung, Bewilligung, Arbeit und Krankenkasse in CH, DE und AT." },
 };
 export function dachHomeMetadata(locale: Locale): Metadata {
   const copy = COPY[locale];

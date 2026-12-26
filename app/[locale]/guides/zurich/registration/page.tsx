@@ -11,15 +11,18 @@ import { RegistrationChecklist } from "./RegistrationChecklist";
 
 const PATH = "/en/guides/zurich/registration";
 const URL = `${BASE_URL}${PATH}`;
-const REVIEWED_AT = "2026-10-22";
+const UPDATED_AT = "2026-12-26";
 const CITY_ARRIVAL_URL = "https://www.stadt-zuerich.ch/zuzug";
 const CITY_MOVE_URL = "https://www.stadt-zuerich.ch/umzug";
 const CANTON_MIGRATION_URL = "https://www.zh.ch/de/sicherheitsdirektion/migrationsamt.html";
+const CANTON_ARRIVAL_URL = "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html";
+const CANTON_CARD_URL = "https://www.zh.ch/de/migration-integration/aufenthalt/biometrische-auslaenderausweise.html";
+const SEM_WORK_URL = "https://www.sem.admin.ch/en/working-in-switzerlan";
 
 const faq = [
   {
     q: "How long do I have to register after moving to Zurich?",
-    a: "The City of Zurich requires registration within 14 days. Registration starts only after the effective move-in date.",
+    a: "14 days, in the city and in every other municipality of the canton. You can register only once you have actually moved in, and you must do it before you start work.",
   },
   {
     q: "Where do I register when arriving in Zurich from abroad?",
@@ -36,6 +39,14 @@ const faq = [
   {
     q: "Is Personenmeldeamt the same as Migrationsamt Zurich?",
     a: "No. Personenmeldeamt handles city resident registration. The Canton Zurich Migration Office examines applications and issues entry and residence permits.",
+  },
+  {
+    q: "What counts as my domicile address in Zurich?",
+    a: "The address in the municipality where you actually live and are registered. If you live in Winterthur or Uster and work in Zurich, your domicile is there and you register there, not in the city of Zurich.",
+  },
+  {
+    q: "Can I change my residence permit appointment?",
+    a: "Yes. Move the appointment for your photo and signature online with the token on your confirmation, up to 24 hours before. The earliest new date is seven working days later.",
   },
 ];
 
@@ -74,8 +85,8 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
       description: "Official-source guide to resident registration after moving to Zurich.",
       url: URL,
       inLanguage: "en",
-      dateModified: REVIEWED_AT,
-      citation: [CITY_ARRIVAL_URL, CITY_MOVE_URL, CANTON_MIGRATION_URL],
+      dateModified: UPDATED_AT,
+      citation: [CITY_ARRIVAL_URL, CITY_MOVE_URL, CANTON_ARRIVAL_URL, CANTON_CARD_URL, CANTON_MIGRATION_URL, SEM_WORK_URL],
       isPartOf: { "@type": "WebSite", name: "Sweezy", url: BASE_URL },
     },
     {
@@ -105,7 +116,7 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
             <p className={kit.kicker}>ZURICH / REGISTRATION</p>
             <DisplayTitle as="h1" size="page" className={styles.headTitle} title="Register in Zurich: appointment, deadline and documents" />
             <p className={kit.sub}>Choose the correct city process before booking. Arrival from abroad, arrival from another Swiss municipality and an address change inside Zurich follow different routes.</p>
-            <p className={styles.metaChips}><span>Official-source guide · Reviewed October 22, 2026</span></p>
+            <p className={styles.metaChips}><span>Official-source guide · Updated December 26, 2026</span></p>
             <p className={styles.headNote}>
               Narrow guide for city registration. For housing, insurance and permits, use the full <Link href="/en/guides/zurich">moving-to-Zurich guide</Link>.
             </p>
@@ -122,7 +133,7 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
             <dl className={styles.facts}>
               <div><dt>Deadline</dt><dd>Within 14 days</dd></div>
               <div><dt>From abroad</dt><dd>In person, by appointment</dd></div>
-              <div><dt>Last reviewed</dt><dd><time dateTime={REVIEWED_AT}>September 17, 2026</time></dd></div>
+              <div><dt>Updated</dt><dd><time dateTime={UPDATED_AT}>December 26, 2026</time></dd></div>
             </dl>
           </div>
           <div className={styles.answerSide}>
@@ -132,6 +143,9 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
                 <li><a href={CITY_ARRIVAL_URL} target="_blank" rel="noreferrer noopener">City of Zurich: arrival registration <span aria-hidden>↗</span></a></li>
                 <li><a href={CITY_MOVE_URL} target="_blank" rel="noreferrer noopener">City of Zurich: move within city <span aria-hidden>↗</span></a></li>
                 <li><a href={CANTON_MIGRATION_URL} target="_blank" rel="noreferrer noopener">Canton Zurich Migration Office <span aria-hidden>↗</span></a></li>
+                <li><a href={CANTON_ARRIVAL_URL} target="_blank" rel="noreferrer noopener">Canton Zurich: when you arrive <span aria-hidden>↗</span></a></li>
+                <li><a href={CANTON_CARD_URL} target="_blank" rel="noreferrer noopener">Canton Zurich: permit cards and appointments <span aria-hidden>↗</span></a></li>
+                <li><a href={SEM_WORK_URL} target="_blank" rel="noreferrer noopener">State Secretariat for Migration: working in Switzerland <span aria-hidden>↗</span></a></li>
               </ol>
             </div>
           </div>
@@ -142,8 +156,9 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
             <div className={styles.railCard}>
               <div className={styles.railItem}><span className={styles.label}>01</span><strong><a href="#route">Choose route</a></strong></div>
               <div className={styles.railItem}><span className={styles.label}>02</span><strong><a href="#documents">Documents</a></strong></div>
-              <div className={styles.railItem}><span className={styles.label}>03</span><strong><a href="#offices">City vs canton</a></strong></div>
-              <div className={styles.railItem}><span className={styles.label}>04</span><strong><a href="#faq">FAQ</a></strong></div>
+              <div className={styles.railItem}><span className={styles.label}>03</span><strong><a href="#after">After registration</a></strong></div>
+              <div className={styles.railItem}><span className={styles.label}>04</span><strong><a href="#offices">City vs canton</a></strong></div>
+              <div className={styles.railItem}><span className={styles.label}>05</span><strong><a href="#faq">FAQ</a></strong></div>
             </div>
           </nav>
 
@@ -158,6 +173,7 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
                     <tr><td>Arriving from abroad</td><td>Book the arrival-from-abroad appointment</td><td>Attend in person at Zurich South. All family members attend a family registration.</td></tr>
                     <tr><td>Moving from another Swiss municipality</td><td>Check eUmzugCH or book an in-person appointment</td><td>Complete the previous municipality&apos;s departure requirement first.</td></tr>
                     <tr><td>Changing address inside Zurich city</td><td>Report online or book an appointment</td><td>The city&apos;s online address-change form is only for existing Zurich residents.</td></tr>
+                    <tr><td>Living elsewhere in Canton Zurich</td><td>Register with your own municipality (Einwohnerkontrolle)</td><td>The 14-day deadline is the same. The municipality gives you its list of documents and fees.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -167,10 +183,18 @@ export default function ZurichRegistrationPage({ params }: { params: { locale: s
 
             <RegistrationChecklist />
 
+            <section id="after" className="scroll-mt-24">
+              <h2>After registration: permit card, insurance and tax</h2>
+              <p><strong>Residence permit.</strong> If you do not have a permit yet, the canton expects you to apply for it within the same 14 days. EU and EFTA citizens hand in the application at the registration office, which passes it to the Migration Office. Citizens of other countries need an approved work permit before they arrive.</p>
+              <p><strong>Appointment for the permit card.</strong> The registration office gives you a date at the Migration Office. EU and EFTA citizens provide a photo and signature; citizens of other countries also give two fingerprints. You can <a href={CANTON_CARD_URL} target="_blank" rel="noreferrer noopener">move the appointment online</a> until 24 hours before.</p>
+              <p><strong>Health insurance.</strong> If you had no Swiss policy when you registered, send a copy to the registration office <a href={CANTON_ARRIVAL_URL} target="_blank" rel="noreferrer noopener">within three months</a>.</p>
+              <p><strong>Work and tax.</strong> <a href={SEM_WORK_URL} target="_blank" rel="noreferrer noopener">Register before your first working day</a>. Without a C permit, your employer normally deducts tax from your salary; the <Link href="/en/guides/zurich">Zurich guide</Link> explains when you still file a return.</p>
+            </section>
+
             <section id="offices" className="scroll-mt-24">
               <h2>Personenmeldeamt and Migrationsamt do different work</h2>
               <p><strong>Personenmeldeamt Stadt Zurich</strong> handles city resident registration and address changes. <strong>Migrationsamt des Kantons Zurich</strong> examines applications and issues entry and residence permits. Registering the address does not mean every permit step is complete.</p>
-              <p>The cantonal Migration Office is at Berninastrasse 45, 8090 Zurich. Its official page lists permit topics, forms, counter hours and the contact form. The office states that it does not provide a general email address.</p>
+              <p>The cantonal Migration Office is at Berninastrasse 45, 8090 Zurich. The counters are open Monday to Friday from 8:00 to 16:30, and the phone line (+41 43 259 88 00) from 8:00 to 11:45 and 13:00 to 16:30. The office is closed from 23 December 2026 to 1 January 2027 and reopens on Monday, 4 January 2027. It has no general email address; use the contact form on its website.</p>
             </section>
 
             <section id="faq" className="scroll-mt-24">

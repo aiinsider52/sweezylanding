@@ -84,131 +84,227 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
         office: "Migrationsamt des Kantons Zürich",
         address: "Berninastrasse 45, 8090 Zürich",
         phone: "+41 43 259 88 00",
-        website: "zh.ch/migrationsamt",
+        website: "https://www.zh.ch/migrationsamt",
       },
       {
-        office: "Sozialamt Kanton Zürich",
-        address: "Stampfenbachstrasse 58, 8090 Zürich",
-        phone: "+41 43 259 96 00",
-        website: "zh.ch/sozialamt",
+        office: "Amt für Wirtschaft – Arbeitsbewilligungen",
+        address: "Walchestrasse 19, 8090 Zürich",
+        phone: "+41 43 259 49 49",
+        website: "https://www.zh.ch/arbeitsbewilligungen",
       },
       {
-        office: "Personenmeldeamt Zürich (City)",
-        address: "Use the location in your appointment confirmation",
-        phone: "+41 44 412 32 12",
+        office: "Personenmeldeamt Stadt Zürich",
+        address: "—",
+        phone: "—",
         website: "https://www.stadt-zuerich.ch/zuzug",
       },
       {
+        office: "Welcome Desk Stadt Zürich",
+        address: "—",
+        phone: "+41 44 412 37 37",
+        website: "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html",
+      },
+      {
+        office: "Kantonales Sozialamt Zürich",
+        address: "Röntgenstrasse 16/22, 8090 Zürich",
+        phone: "+41 43 259 24 51",
+        website: "https://www.zh.ch/sozialamt",
+      },
+      {
         office: "Universitätsspital Zürich (USZ)",
-        address: "Rämistrasse 100, 8091 Zürich",
-        phone: "+41 44 255 11 11",
-        website: "usz.ch",
+        address: "—",
+        phone: "—",
+        website: "https://www.usz.ch",
       },
     ],
     en: {
-      metaTitle: "Moving to Zurich in 2026: Registration, Housing & First Steps",
+      metaTitle: "Moving to Zurich 2027: Registration, Permits & Housing",
       metaDescription:
-        "Moving to Zurich? Learn how to register within 14 days, book the residents' office, handle permits, insurance and housing, and plan your first weeks.",
+        "Moving to Zurich? Register within 14 days, check your permit route (EU or non-EU) and insure yourself within three months. Timeline, documents, housing, tax.",
       h1: "Moving to Zurich: Guide for Newcomers and Expats",
       arrivalPlan: {
-        title: "Your Zurich moving checklist",
+        title: "Your Zurich moving checklist and timeline",
         steps: [
-          { title: "Before moving: prepare your housing documents", text: "Keep your rental confirmation and application records together. Separate confirmed costs from estimates in your moving budget.", href: "#housing" },
-          { title: "After arrival: choose the correct registration appointment", text: "Check whether you are arriving from abroad or moving within Switzerland before booking.", href: "/en/guides/zurich/registration" },
-          { title: "Next: track permit and insurance follow-up", text: "Keep the authority's next request alongside your insurance paperwork so neither gets lost after registration.", href: "#permit" },
+          {
+            title: "Before you move: settle the permit route",
+            text: "EU/EFTA citizens can move first and apply after arrival. If you are from any other country, including the UK, your employer has to get the work permit approved before you come.",
+            href: "#permit",
+          },
+          {
+            title: "Before you move: find a home and keep the paperwork",
+            text: "You need the rental contract or a written housing confirmation to register. If you start in temporary accommodation, ask the municipality what proof of address it accepts.",
+            href: "#housing",
+          },
+          {
+            title: "Days 1–14: register where you live",
+            text: "Register within 14 days of moving in, and before your first working day. Apply for the residence permit in the same 14 days if you do not have one yet.",
+            href: "/en/guides/zurich/registration",
+          },
+          {
+            title: "After registration: photo and signature for the permit card",
+            text: "The registration office books this appointment at the cantonal Migration Office. Non-EU/EFTA citizens also give fingerprints. The date can be moved online.",
+            href: "https://www.zh.ch/de/migration-integration/aufenthalt/biometrische-auslaenderausweise.html",
+          },
+          {
+            title: "Within three months: take out health insurance",
+            text: "Cover and premiums both run back to the day you took up residence, so waiting does not save money.",
+            href: "#health-insurance",
+          },
+          {
+            title: "First payslip: check the withholding tax",
+            text: "Without a C permit your employer usually deducts Quellensteuer from your salary. Requests to correct it for a given year are due by 31 March of the next year.",
+            href: "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html",
+          },
+          {
+            title: "Within 12 months: exchange your driving licence",
+            text: "A foreign licence has to be converted within 12 months at the cantonal Road Traffic Office.",
+            href: "https://www.zh.ch/de/migration-integration/willkommen/english/mobility.html",
+          },
         ],
       },
       intro:
-        "Moving to Zurich starts with three decisions: where you will live, which residence route applies to you, and what you need to arrange before arrival. This guide connects housing preparation, city registration, permit follow-up, insurance and language support. Check whether your address is inside Zurich city: another municipality in the canton has its own registration office.",
+        "To move to Zurich you need three things in this order: a permit route that fits your nationality, an address, and an appointment to register within 14 days of moving in. Health insurance and tax follow. Check first whether your address is inside Zurich city: every other municipality in the canton has its own registration office.",
       summaryAnswer:
-        "After moving to Zurich, register with the municipality where you actually live within 14 days. City of Zurich residents book a Personenmeldeamt appointment; residents of another canton municipality use that municipality's Einwohnerkontrolle. Residence-permit decisions and extensions are handled by the Canton of Zurich Migration Office, while basic health insurance is generally due within three months.",
-      reviewedAt: "2026-09-21",
+        "Register with the municipality where you live within 14 days of moving to Zurich and before you start work, and apply for your residence permit in the same 14 days. City residents use the Personenmeldeamt; everyone else in the canton uses their own Einwohnerkontrolle. The cantonal Migration Office issues the permit. Basic health insurance is due within three months.",
+      reviewedAt: "2026-12-26",
       appliesTo:
         "New residents moving to the City of Zurich or another municipality in Canton Zurich. Permit documents vary by nationality and reason for stay.",
       jurisdiction:
         "Municipal registration, cantonal residence permits and federal health-insurance rules.",
       officialSources: [
         {
-          name: "City of Zurich — arrival, registration and first steps",
+          name: "Canton Zurich — when you arrive: registration, permit, insurance, school",
+          url: "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html",
+        },
+        {
+          name: "City of Zurich — arrival, registration and appointments",
           url: "https://www.stadt-zuerich.ch/zuzug",
         },
         {
-          name: "Canton Zurich — residence and family reunification",
-          url: "https://www.zh.ch/de/migration-integration/willkommen/english/residence-and-family-reunification.html",
+          name: "Canton Zurich — residence for EU/EFTA citizens (L and B permits)",
+          url: "https://www.zh.ch/de/migration-integration/aufenthalt/aufenthalt-fuer-euefta-staatsangehoerige.html",
         },
         {
-          name: "Canton Zurich — Migration Office",
-          url: "https://www.zh.ch/de/sicherheitsdirektion/migrationsamt.html",
+          name: "Canton Zurich — residence with work for non-EU/EFTA citizens, quotas",
+          url: "https://www.zh.ch/de/migration-integration/aufenthalt/aufenthalt-mit-erwerbstaetigkeit-fuer-drittstaatsangehoerige.html",
+        },
+        {
+          name: "Canton Zurich — permit cards and biometric appointments",
+          url: "https://www.zh.ch/de/migration-integration/aufenthalt/biometrische-auslaenderausweise.html",
+        },
+        {
+          name: "Canton Zurich — finding a home",
+          url: "https://www.zh.ch/de/migration-integration/willkommen/english/living.html",
+        },
+        {
+          name: "Canton Zurich — withholding tax (Quellensteuer) for residents",
+          url: "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html",
+        },
+        {
+          name: "State Secretariat for Migration — working in Switzerland",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
         },
         {
           name: "Federal Office of Public Health — insurance requirement",
           url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
         },
-        { name: "SVA Zurich — premium reduction applications", url: "https://svazurich.ch/unsere-produkte/weitere-produkte/krankenversicherung--kvg-/praemienverbilligung/anmeldung.html" },
-        { name: "Federal Office of Public Health — premiums and cost sharing", url: "https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment" },
-        { name: "City of Zurich — German courses", url: "https://www.stadt-zuerich.ch/de/lebenslagen/neu-in-zuerich/zuzug-ausland/deutsch-lernen.html" },
+        {
+          name: "Federal Office of Public Health — average premiums by canton 2026/2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+        {
+          name: "Canton Zurich — premium reduction",
+          url: "https://www.zh.ch/en/gesundheit/praemienverbilligung_krankenversicherung.html",
+        },
       ],
       registrationLead:
-        "Register within 14 days in your municipality. Arriving from abroad in the City of Zurich? Book an in-person appointment at Zürich Süd. Nord/West guidance for moves within the city is a different procedure. Follow the location and documents in your booking confirmation; other canton municipalities have their own offices.",
+        "Your route depends on where you come from. From abroad: book the City of Zurich's arrival appointment (Zuzug aus dem Ausland) and attend in person; the booking page sends new arrivals to Zürich Süd, so follow the location in your confirmation. From another Swiss municipality: deregister there first, then check whether you can report the move online with eUmzugCH. Already living in the city and only changing address: use the city's address-change form. Living in Winterthur, Uster, Dübendorf or any other municipality: register there, not in Zurich city.",
       registrationOfficeName: "Personenmeldeamt Stadt Zürich",
-      registrationOfficeAddress: "Arrivals from abroad: Zürich Süd; confirm location when booking",
+      registrationOfficeAddress: "Location and time: see your appointment confirmation",
       registrationOfficeWebsite: "https://www.stadt-zuerich.ch/zuzug",
       registrationDocs: [
-        "Passport (EU/EFTA nationals may use a national identity card)",
-        "Rental contract or written confirmation of your address",
-        "Work permit or employment contract (if applicable)",
-        "For Status S holders: current S permit or the document requested in the appointment confirmation",
-        "Family documents: marriage certificate, children's birth certificates",
-        "Check the official booking instructions for fees and payment methods",
+        "Passport; EU/EFTA citizens can use a valid national identity card",
+        "Rental contract or written housing confirmation",
+        "Employment contract or confirmation of study",
+        "Non-EU/EFTA citizens: the permit assurance or visa you received before entry",
+        "Families: marriage certificate and children's birth certificates",
+        "Proof of Swiss health insurance if you already have it; otherwise hand it in within three months",
+        "Status S holders: your S permit, or the document named in the appointment confirmation",
+        "Money for the registration and permit fees; your registration office states the current amounts",
       ],
       permitLead:
-        "The Migrationsamt des Kantons Zürich decides residence-permit matters for the canton. EU/EFTA citizens generally register and submit their residence application through their municipality; the permit type depends on the employment or stay conditions. Many non-EU/EFTA employment routes require an employer-led application before work or entry. Check the official canton flow for your nationality and purpose of stay.",
-      healthPremium: "Compare a quote for your postcode and age",
+        "You need a permit to live in Switzerland for more than three months, and the Canton of Zurich Migration Office issues it. EU/EFTA citizens apply at the registration office when they register: a job contract of more than three months but under a year leads to an L permit, an open-ended or longer contract to a B permit, provided you work more than 15 hours a week on average. Citizens of all other countries cannot apply on arrival. The Swiss employer applies first, the cantonal labour office and the federal migration authority (SEM) approve, and only then does the embassy issue a visa if you need one. SEM says to expect six to eight weeks, longer in complex cases.",
+      permitStatusSNote:
+        "People from Ukraine with temporary protection hold an S permit (Ausweis S). The Federal Council will not lift Status S before 4 March 2028 unless the situation in Ukraine changes fundamentally. In Canton Zurich you apply for the extension in person at your municipality, between three months and 14 days before the card expires.",
+      healthPremium: "CHF 477 a month on average in 2027",
       healthSubsidyInfo:
-        "Use the official Priminfo comparison for your postcode, age, accident cover, deductible and insurance model. Budget for both premiums and out-of-pocket costs: a higher deductible lowers the premium but increases what you may pay for treatment. SVA Zurich handles premium reductions; check its application page for the relevant year, household circumstances and deadline. A single income threshold does not describe every household.",
+        "The 2026 average was CHF 451.30. For 2027 young adults (19–25) pay CHF 333.80 on average and children CHF 129.90. Your own premium depends on your municipality, because the canton has three premium regions, and on the deductible, which you can set between CHF 300 and CHF 2,500. A high deductible lowers the premium but you pay that amount yourself if you fall ill. Every insurer has to accept you for basic insurance, whatever your age or health. Compare offers on priminfo.ch, the federal calculator. On a modest income, ask SVA Zurich about a premium reduction (IPV): it is granted only on application.",
       healthHospitalNote:
-        "Before choosing a family-doctor, HMO or Telmed model, check its first-contact rules and whether your preferred practice participates. Ask the practice about appointment availability and consultation languages before relying on it for routine care.",
+        "Miss the three-month deadline and cover starts only on the day you sign up, with a surcharge; the canton can also choose an insurer for you. If you work more than eight hours a week, your employer insures you against accidents. Ambulance: 144.",
       courses: [
         {
-          name: "City of Zurich course search",
-          description:
-            "Start with the city's German-course database. Compare level, timetable, location and course format before contacting a provider.",
+          name: "Start with the canton's course advice",
+          description: "Canton Zurich runs a German course consultation service and lists subsidised courses. Your municipality can tell you what it co-finances.",
         },
         {
-          name: "Subsidized German courses",
-          description:
-            "The city lists courses it co-finances. Check eligibility and funding conditions for the particular course; subsidized does not mean every course is free for every resident.",
+          name: "Reduced prices",
+          description: "With a KulturLegi card from Caritas, some courses cost less for people on a low income.",
         },
         {
-          name: "Choose a sustainable schedule",
-          description:
-            "Ask about placement, attendance requirements, childcare and cancellation terms. Compare the full course cost, including materials, before enrolling.",
+          name: "Why it matters for your permit",
+          description: "The canton asks for proof of German when you extend certain residence permits or apply for a C permit. Ask early which certificate counts in your case.",
         },
       ],
-      housingAvgRent: "Rent + additional charges + moving costs",
+      housingAvgRent: "Rent + additional charges + deposit",
       housingPortals: ["homegate.ch", "immoscout24.ch", "comparis.ch/immobilien", "ronorp.net"],
       housingAidInfo:
-        "Build your budget from current listings for the size and location you need. Record the net rent, additional charges, deposit and any temporary-accommodation overlap separately. Prepare identification, employment or income evidence and the documents requested by the landlord. For temporary housing, ask the municipality which address confirmation it accepts for registration. Compare commuting time as well as rent before choosing a municipality outside the city.",
+        "Flats are advertised online, in local papers and through agencies; non-profit housing associations offer lower rents. To apply you usually send a form with a short letter, salary statements, references and an extract from the debt register (Betreibungsregisterauszug). If you have just arrived and have no Swiss extract yet, ask the landlord what they accept instead. Have scans ready before a viewing. Note the net rent, charges and deposit separately, and compare commuting time before you rule out a municipality outside the city. Household and liability insurance are not required by law, but the canton strongly recommends both.",
       faq: [
         {
-          q: "How long does registration take at the Personenmeldeamt in Zurich?",
-          a: "Book before attending. Arrivals from abroad use the city's Zuzug aus dem Ausland appointment, not the procedure for an address change within Zurich. Allow for separate permit follow-up; the city does not promise one processing time for every case.",
+          q: "How long do I have to register after moving to Zurich?",
+          a: "14 days from moving in, and before you start work. If the City of Zurich has no free appointment in time, book the next one and ask for a deadline extension through its contact form; a late booking does not extend the deadline by itself.",
         },
         {
-          q: "How much should I budget for health insurance in Zurich?",
-          a: "Compare current Priminfo quotes for your postcode, age and chosen model. Include the deductible and cost sharing in your budget, not just the monthly premium. Check SVA Zurich separately for premium-reduction eligibility.",
+          q: "Which Swiss work permit do I need to work in Zurich?",
+          a: "EU/EFTA citizens: none for up to 90 working days a year if the job is reported online, an L permit for a contract of more than three months and under one year, a B permit for a longer or open-ended contract. Non-EU/EFTA citizens need an approved work permit from day one. In 2026 there were 4,500 B and 4,000 L permits for skilled workers from third countries across Switzerland.",
+        },
+        {
+          q: "How do I move to Zurich from the UK?",
+          a: "UK citizens have not had EU free movement rights in Switzerland since 1 January 2021. Your Swiss employer applies for the work permit before you move. The UK has its own quota: in 2026 it was 2,100 B and 1,400 L permits. After arrival you register within 14 days like everyone else.",
+        },
+        {
+          q: "How do I get or change a residence permit appointment in Zurich?",
+          a: "Your registration office books the appointment for your photo and signature at the Migration Office, Berninastrasse 45. You can move it online with the token on the confirmation, up to 24 hours before. The earliest new slot is seven working days later. The card arrives by post.",
         },
         {
           q: "Do I register in Zurich city if I live elsewhere in the canton?",
-          a: "Use the municipality where you actually live. A postal address in Canton Zurich does not automatically make the City of Zurich Personenmeldeamt responsible for your registration. Check your municipality's arrival instructions.",
+          a: "No. Your place of registration is the municipality where you actually live, even if you work in the city or have a Zurich postal address. If you later move to another municipality, report it there within 14 days.",
+        },
+        {
+          q: "What is Quellensteuer and will I pay it?",
+          a: "It is income tax your employer deducts from your salary. You pay it if you live in Canton Zurich without a C permit or Swiss passport and are not married to someone who has one. You must also file a tax return if your gross salary is CHF 120,000 a year or more, if you have at least CHF 3,000 of other income that is not taxed at source, or if your taxable assets worldwide are at least CHF 80,000 (CHF 160,000 for married couples). Property abroad does not count towards the last two limits. Otherwise you can ask for a return, for example to claim deductions, by 31 March of the following year.",
+        },
+        {
+          q: "When do my children have to start school?",
+          a: "Children between 4 and 15 must attend school or kindergarten in Switzerland. Contact your municipality or the local school as soon as you have an address.",
         },
       ],
       blogLinks: [
-        { href: "/en/blog/finding-apartment-switzerland", label: "Finding an apartment: applications and rental preparation" },
-        { href: "/en/blog/how-to-register-switzerland", label: "Registration in Switzerland: choose your municipality and process" },
         {
           href: "/en/guides/zurich/registration",
           label: "Register in Zurich: appointment, deadline and required documents",
+        },
+        {
+          href: "/en/blog/finding-apartment-switzerland",
+          label: "Finding an apartment: applications and rental preparation",
+        },
+        {
+          href: "/en/blog/swiss-residence-permit-guide",
+          label: "Swiss residence permits: L, B and C explained",
+        },
+        {
+          href: "/en/blog/work-permit-switzerland-non-eu-2026",
+          label: "Work permits for non-EU citizens: how the employer applies",
         },
         {
           href: "/en/blog/swiss-tax-return-2026",
@@ -219,12 +315,8 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
           label: "How to Find a Job in Switzerland as a Foreigner",
         },
         {
-          href: "/uk/blog/medychne-strakhuvannya-shveytcariya",
-          label: "Health insurance in Switzerland — Ukrainian guide",
-        },
-        {
-          href: "/uk/blog/status-s-shveytcariya-povnyy-gid",
-          label: "Status S in Switzerland — Ukrainian guide",
+          href: "/uk/guides/zurich",
+          label: "This guide in Ukrainian",
         },
         {
           href: "/en/places",
@@ -244,15 +336,16 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Address",
       colPhone: "Phone",
       colWebsite: "Website",
-      deadline: "Registration deadline: within 14 days of arrival.",
-      requiredDocs: "Required documents:",
-      avgPremium: "Your health-insurance budget:",
+      deadline: "Registration deadline: within 14 days of moving in and before you start work.",
+      requiredDocs: "Documents to prepare (your registration office has the final list):",
+      avgPremium:
+        "Adults from 26 in Canton Zurich, all deductibles and models (Federal Office of Public Health):",
       avgRent: "Your housing budget:",
     },
     uk: {
-      metaTitle: "Переїзд до Цюриха 2026: реєстрація, житло та перші кроки",
+      metaTitle: "Переїзд до Цюриха 2027: реєстрація, дозвіл, житло",
       metaDescription:
-        "Переїжджаєте до Цюриха? Дізнайтеся, як зареєструватися протягом 14 днів, записатися до Personenmeldeamt і впорядкувати дозвіл, страховку та житло.",
+        "Переїжджаєте до Цюриха? Реєстрація протягом 14 днів, дозвіл B або L, статус S, медична страховка за три місяці, документи на житло. З офіційними джерелами.",
       h1: "Переїзд до Цюриха: гід для новоприбулих",
       arrivalPlan: {
         title: "Чекліст переїзду до Цюриха",
@@ -263,22 +356,30 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
         ],
       },
       intro:
-        "Цюрих — найбільше місто Швейцарії та її економічний центр. Тут проживає понад 440 000 людей, з яких близько 32% — іноземці. Кантон пропонує найвищий у світі рівень якості життя, розвинений ринок праці у фінансах, технологіях та фармацевтиці й ефективну систему державних послуг. Ринок житла дуже конкурентний, а реєстрація після переїзду є юридичним обов'язком.",
+        "Після переїзду до Цюриха потрібно зареєструвати адресу протягом 14 днів, а впродовж трьох місяців оформити медичну страховку. Спершу перевірте, чи ваша адреса належить до міста Цюрих: кожна інша громада кантону має власну службу реєстрації.",
       summaryAnswer:
         "Після переїзду до Цюриха зареєструйтеся у громаді фактичного проживання протягом 14 днів. Жителі міста Цюрих записуються до Personenmeldeamt, а жителі інших громад кантону — до свого Einwohnerkontrolle. Дозволи вирішує Migrationsamt кантону, а базову страховку зазвичай потрібно оформити протягом трьох місяців.",
-      reviewedAt: "2026-08-03",
+      reviewedAt: "2026-12-26",
       appliesTo:
         "Нові жителі міста Цюрих та інших громад кантону; документи залежать від громадянства й підстави перебування.",
       jurisdiction:
         "Муніципальна реєстрація, кантональні дозволи на проживання та федеральне медичне страхування.",
       officialSources: [
         {
-          name: "Місто Цюрих — прибуття, реєстрація та перші кроки",
-          url: "https://www.stadt-zuerich.ch/de/lebenslagen/neu-in-zuerich/zuzug-ausland/willkommen.html",
+          name: "Кантон Цюрих — перші кроки після приїзду (англійською)",
+          url: "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html",
         },
         {
-          name: "Кантон Цюрих — проживання та возз'єднання сім'ї",
-          url: "https://www.zh.ch/de/migration-integration/willkommen/deutsch/aufenthalt-und-familiennachzug.html",
+          name: "Кантон Цюрих — допомога українцям, статус S",
+          url: "https://www.zh.ch/de/migration-integration/ukrainehilfe.html",
+        },
+        {
+          name: "Місто Цюрих — прибуття та реєстрація",
+          url: "https://www.stadt-zuerich.ch/zuzug",
+        },
+        {
+          name: "Кантон Цюрих — проживання громадян ЄС/ЄАВТ",
+          url: "https://www.zh.ch/de/migration-integration/aufenthalt/aufenthalt-fuer-euefta-staatsangehoerige.html",
         },
         {
           name: "Кантон Цюрих — Migrationsamt",
@@ -287,6 +388,14 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
         {
           name: "BAG — обов'язок оформити медичне страхування",
           url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "BAG — середні премії за кантонами, 2026 і 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+        {
+          name: "Кантон Цюрих — субсидія на премії (Prämienverbilligung)",
+          url: "https://www.zh.ch/en/gesundheit/praemienverbilligung_krankenversicherung.html",
         },
       ],
       registrationLead:
@@ -305,45 +414,42 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       permitLead:
         "Migrationsamt des Kantons Zürich ухвалює рішення щодо дозволів на проживання. Громадяни ЄС/ЄАВТ зазвичай реєструються та подають заяву через громаду, а тип дозволу залежить від умов роботи або перебування. Для багатьох робочих маршрутів громадян країн поза ЄС/ЄАВТ роботодавець має подати заяву до початку роботи або в'їзду.",
       permitStatusSNote:
-        "Не плутайте реєстрацію адреси з процедурою отримання статусу S. Перелік документів для вашого випадку уточніть у громаді. Порядок отримання захисту та подальші кроки описані в окремому гіді.",
-      healthPremium: "~480 CHF/місяць",
+        "Документ людини зі статусом S — посвідчення S (Ausweis S), а не N: посвідчення N отримують шукачі притулку. Федеральна рада не скасує статус S раніше 4 березня 2028 року, якщо ситуація в Україні докорінно не зміниться. У кантоні Цюрих заяву на продовження подають особисто у своїй громаді, не раніше ніж за три місяці й не пізніше ніж за 14 днів до закінчення строку. Змінити громаду в межах кантону можна, якщо ви доведете, що надовго й повністю забезпечуєте себе власним коштом. Якщо ви отримуєте соціальну допомогу, потрібна згода нової громади: зверніться до її Asylkoordination.",
+      healthPremium: "У середньому 477 CHF/місяць у 2027 році",
       healthSubsidyInfo:
-        "Подавайте заяву на Prämienverbilligung (субсидія премій) на sozialversicherungen.zh.ch. У Цюриху право на субсидію мають одинокі особи з доходом до ~CHF 69 100/рік. Заявку обробляє SVA Zürich — подавайте до 31 березня. Щоб знизити премію одразу: перейдіть на модель Telmed або HMO і підвищте франшизу до CHF 2 500.",
+        "У 2026 році середня премія становила 451,30 CHF. У 2027 році молоді дорослі (19–25 років) платять у середньому 333,80 CHF, діти — 129,90 CHF. Ваша премія залежить від громади, моделі та франшизи: її можна обрати від 300 до 2500 CHF на рік. Що вища франшиза, то нижча премія, але цю суму ви сплачуєте самі, якщо захворієте. Порівнюйте пропозиції на priminfo.ch. Субсидію на премії (Prämienverbilligung, IPV) надає SVA Zürich, і лише за заявою.",
       healthHospitalNote:
-        "Основні лікарні: Університетська клініка Цюриха (USZ), Rämistrasse 100 (тел: +41 44 255 11 11) та Stadtspital Triemli, Birmensdorferstrasse 497 (тел: +41 44 416 11 11).",
+        "Щоб змінити страхову з 1 січня, лист про розірвання має надійти до неї не пізніше 30 листопада. Швидка допомога: 144.",
       courses: [
         {
-          name: "HEKS Zürich — мовні курси",
-          description:
-            "Безкоштовні курси німецької для власників статусу S та визнаних біженців. Рівні A1–B1, є україномовні консультанти. heks.ch/region/zurich",
+          name: "Консультація кантону",
+          description: "Кантон Цюрих консультує щодо курсів німецької та має перелік субсидованих курсів. Запитайте також у своїй громаді, які курси вона оплачує.",
         },
         {
-          name: "Volkshochschule Zürich (VHS)",
-          description:
-            "Субсидовані курси від A1 до C1, від CHF 195 за рівень, кілька наборів на рік. volkshochschule.ch",
+          name: "Знижки з KulturLegi",
+          description: "З карткою KulturLegi від Caritas частина курсів коштує дешевше для людей із низьким доходом.",
         },
         {
-          name: "Migros Klubschule Zürich",
-          description:
-            "Групові курси на різних рівнях по всьому Цюриху, від CHF 250, включно з вечірніми. migros-klubschule.ch",
+          name: "Чому це важливо для дозволу",
+          description: "Для продовження дозволу або отримання дозволу C кантон може вимагати підтвердження рівня німецької. Дізнайтеся заздалегідь, який сертифікат потрібен саме вам.",
         },
       ],
-      housingAvgRent: "CHF 1 800–2 200 / місяць",
+      housingAvgRent: "Оренда + додаткові витрати + депозит",
       housingPortals: ["homegate.ch", "immoscout24.ch", "comparis.ch/immobilien", "ronorp.net"],
       housingAidInfo:
-        "Wohnversorgung Zürich керує соціальним житлом — черга 2–5 років. При нагальній потребі через Sozialhilfe зверніться до soziale-einrichtungen.ch. Багато українців знаходять житло через Facebook-групи 'Українці у Цюриху' (30 000+ учасників) або 'Zürich Wohnungen'.",
+        "Квартири шукають онлайн, у місцевих газетах та через агенції; некомерційні житлові товариства пропонують нижчу оренду. До заявки зазвичай додають лист, довідки про зарплату, рекомендації та витяг із реєстру боргів (Betreibungsregisterauszug). Якщо ви щойно приїхали й витягу ще немає, запитайте орендодавця, який документ він прийме замість нього. Після переїзду зареєструйтеся у новій громаді протягом 14 днів.",
       faq: [
         {
-          q: "Скільки займає реєстрація в Personenmeldeamt Цюриха?",
-          a: "З травня 2026 року особисті послуги Personenmeldeamt у місті Цюрих надаються за попереднім записом. Тривалість опрацювання й наступні кроки щодо дозволу залежать від вашої ситуації. Використовуйте офіційний запис і принесіть усі документи з підтвердження зустрічі.",
+          q: "Скільки часу є на реєстрацію в Цюриху?",
+          a: "14 днів після переїзду. Якщо вільного запису в місті на цей час немає, візьміть найближчий і попросіть продовжити строк через контактну форму міста: пізніший запис сам собою строк не продовжує.",
         },
         {
-          q: "Яке найдешевше медичне страхування в Цюриху 2026?",
-          a: "З франшизою CHF 2 500 і моделлю Telmed або HMO можна знизити премію з ~480 до CHF 310–360 на місяць. Порівнюйте тарифи на priminfo.admin.ch, виберіть кантон 'Zürich'. Переходьте не пізніше 30 листопада.",
+          q: "Скільки коштує медична страховка в Цюриху у 2027 році?",
+          a: "Дорослий у кантоні Цюрих платить у середньому 477 CHF на місяць. Це середнє для всіх франшиз і моделей. Ціну для вашого віку й адреси покаже федеральний калькулятор priminfo.ch.",
         },
         {
-          q: "Де отримати підтримку українською мовою у Цюриху?",
-          a: "HEKS Zürich має україномовних консультантів і пропонує безкоштовні мовні курси. Facebook-група 'Українці у Цюриху' (30 000+ учасників) — найактивніша українська спільнота в місті. Також звертайтесь до HEKS та Caritas Zürich.",
+          q: "Де отримати консультацію російською чи англійською у Цюриху?",
+          a: "Консультаційний центр Infodona (+41 44 412 84 00) безкоштовно допомагає мешканцям міста багатьма мовами, зокрема російською та англійською. Актуальну інформацію для українців українською мовою кантон публікує у Telegram-каналі @ukrainehilfeZH.",
         },
       ],
       blogLinks: [
@@ -375,8 +481,8 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colWebsite: "Сайт",
       deadline: "Строк реєстрації: протягом 14 днів після переїзду.",
       requiredDocs: "Необхідні документи:",
-      avgPremium: "Середня премія медичного страхування (2026, дорослий, стандарт):",
-      avgRent: "Середня оренда однокімнатної квартири:",
+      avgPremium: "Дорослі від 26 років у кантоні Цюрих, усі франшизи й моделі (BAG):",
+      avgRent: "Ваш бюджет на житло:",
     },
   },
 
@@ -384,104 +490,141 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
     contacts: [
       {
         office: "Office cantonal de la population et des migrations (OCPM)",
-        address: "Route de Chancy 88, 1213 Onex",
-        phone: "+41 22 546 48 88",
-        website: "ge.ch/ocpm",
+        address: "Route de Chancy 88, Case postale 2652, 1211 Genève 2",
+        phone: "+41 22 546 46 03",
+        website: "https://www.ge.ch/organisation/office-cantonal-population-migrations-ocpm",
       },
       {
-        office: "Hospice Général (social support)",
-        address: "Rue de Lausanne 82, 1202 Genève",
-        phone: "+41 22 420 60 00",
-        website: "hospicegeneral.ch",
+        office: "OCIRT – Service de la main-d'œuvre étrangère",
+        address: "Rue David-Dufour 5, 1211 Genève 8",
+        phone: "+41 22 388 74 00",
+        website: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
       },
       {
-        office: "Service des votations et élections / Commune register",
-        address: "Rue de l'Hôtel-de-Ville 2, 1204 Genève",
-        phone: "+41 22 418 20 00",
-        website: "geneve.ch",
+        office: "Canton de Genève – Ukraine / statut S",
+        address: "—",
+        phone: "—",
+        website: "https://www.ge.ch/conflit-ukraine",
       },
       {
-        office: "Hôpitaux Universitaires de Genève (HUG) — Emergency",
-        address: "Rue Gabrielle-Perret-Gentil 4, 1205 Genève",
-        phone: "+41 22 372 33 11",
-        website: "hug.ch",
+        office: "Hospice général",
+        address: "—",
+        phone: "—",
+        website: "https://www.hospicegeneral.ch",
+      },
+      {
+        office: "Hôpitaux universitaires de Genève (HUG)",
+        address: "—",
+        phone: "—",
+        website: "https://www.hug.ch",
       },
     ],
     en: {
-      metaTitle: "Moving to Geneva: Guide for Newcomers & Expats (2026)",
+      metaTitle: "Geneva OCPM: Registration, Residence Permits & Contacts",
       metaDescription:
-        "Complete expat guide to moving to Geneva: OCPM registration, B permit process, health insurance (avg CHF 560/month — Switzerland's highest), housing and French courses. 2026.",
-      h1: "Guide for Newcomers: Geneva",
+        "New in Geneva? Register with the OCPM within 14 days of arrival and before starting work. Permit routes for EU and non-EU citizens, contacts, insurance costs for 2027.",
+      h1: "Geneva: OCPM Registration and Residence Permits",
       intro:
-        "Geneva is Switzerland's most international city, hosting the United Nations European Headquarters, WHO, UNHCR, ICRC, and over 200 international organizations. Foreign nationals make up approximately 40% of the canton's population. It is also Switzerland's most expensive canton for health insurance, with some of the highest rents in the country. Registration at OCPM is the first administrative step and must happen within 8 days for non-EU nationals.",
+        "In Geneva one cantonal office, the OCPM, handles both your arrival and your residence permit. This page covers that first administrative step, the documents, the permit routes and health insurance. For rents, transport and living across the French border, read our separate article on moving to Geneva.",
+      summaryAnswer:
+        "Register with Geneva's Office cantonal de la population et des migrations (OCPM) within 14 days of arriving and before you start work. EU/EFTA citizens apply for their permit after arrival with a job contract; citizens of other countries who come to work need an approved work permit first. Basic health insurance is due within three months.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "People moving to the Canton of Geneva from abroad.",
+      jurisdiction: "Cantonal registration and permits (OCPM), federal immigration and insurance law.",
+      officialSources: [
+        {
+          name: "Canton of Geneva — OCPM",
+          url: "https://www.ge.ch/organisation/office-cantonal-population-migrations-ocpm",
+        },
+        {
+          name: "SEM — working in Switzerland (14-day rule, EU/EFTA and third countries)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — cantonal immigration and employment market authorities",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — residence permits: application and renewal",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "FOPH — requirement to take out health insurance",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "FOPH — average premiums by canton, 2026 and 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "All newcomers to Geneva must register at the Office cantonal de la population et des migrations (OCPM). Non-EU/EFTA nationals must register within 8 days of arrival; EU/EFTA nationals have up to 3 months. Book an appointment in advance at ge.ch/ocpm — walk-in capacity is limited. OCPM also handles B and C permit issuance directly.",
-      registrationOfficeName: "OCPM – Office cantonal de la population et des migrations",
-      registrationOfficeAddress: "Route de Chancy 88, 1213 Onex",
-      registrationOfficeWebsite: "ge.ch/ocpm",
+        "Announce your arrival to the OCPM within 14 days. Swiss law sets this limit for EU/EFTA and non-EU/EFTA citizens alike, and you may start work only after registering. Check on the OCPM page how to submit your file and whether you have to come in person.",
+      registrationOfficeName: "Office cantonal de la population et des migrations (OCPM)",
+      registrationOfficeAddress: "Route de Chancy 88, 1211 Genève 2",
+      registrationOfficeWebsite: "https://www.ge.ch/organisation/office-cantonal-population-migrations-ocpm",
       registrationDocs: [
-        "Valid passport (non-EU) or national ID card (EU/EFTA)",
-        "Rental contract or written accommodation confirmation",
-        "Employment contract (for B permit applicants)",
-        "Proof of financial resources or health insurance (for non-employed)",
-        "Family documents: marriage certificate, children's birth certificates",
-        "Passport photos (2–3)",
-        "Registration fee: CHF 20–60",
+        "Passport; EU/EFTA citizens can use a valid national identity card",
+        "Rental contract or written housing confirmation",
+        "Employment contract or your employer's written declaration of employment",
+        "Non-EU/EFTA citizens: the permit approval or visa issued before entry",
+        "Status S holders: your S permit (Ausweis S), or the document the OCPM asks for",
+        "Families: marriage certificate and children's birth certificates",
       ],
       permitLead:
-        "EU/EFTA citizens receive a B permit at OCPM with a valid employment contract — often issued on the same appointment. Non-EU nationals require employer sponsorship via the Service de l'emploi (OCIRT), then federal SEM approval, and a D visa from the Swiss embassy before arriving. Processing time for non-EU permits: 6–14 weeks. For family reunification, apply at OCPM with proof of relationship.",
-      healthPremium: "~CHF 560/month",
+        "EU/EFTA citizens need a job contract and apply for the permit with the OCPM, which also records their arrival: up to one year of work leads to an L permit, more than one year to a B permit, and jobs under three months only have to be reported. For everyone else the Swiss employer applies first, to Geneva's labour inspectorate OCIRT (Service de la main-d'œuvre étrangère). SEM then has to approve, and a visa may be needed before entry. SEM says to expect six to eight weeks, longer in complex cases.",
+      healthPremium: "CHF 610.60 a month on average in 2027",
       healthSubsidyInfo:
-        "Geneva has the highest health insurance premiums in Switzerland. Significant savings are possible: switching to a Telmed or HMO model with a CHF 2,500 franchise can cut the premium to CHF 380–420/month. Apply for Réduction individuelle des primes (RIP / Prämienverbilligung) at social.ge.ch — Geneva's subsidies are among the most generous. Eligibility: single person income up to ~CHF 58,000/year.",
+        "The Geneva adult average rises from CHF 585.40 in 2026 to CHF 610.60 in 2027; young adults (19–25) pay CHF 453.00 on average and children CHF 157.70. That is the highest average of all cantons. Your own premium depends on your municipality, age, model and deductible, which ranges from CHF 300 to CHF 2,500. Compare offers on priminfo.ch, the federal calculator. To switch insurer for 1 January, your notice must reach the old one by 30 November. Each canton sets its own income limits for premium reductions; Priminfo links to the office in charge.",
       healthHospitalNote:
-        "Hôpitaux Universitaires de Genève (HUG) at Rue Gabrielle-Perret-Gentil 4 is the main public hospital and emergency centre (+41 22 372 33 11). For non-emergencies, use the Permanence médico-chirurgicale (PMC) for walk-in consultations. English-speaking GPs are widely available in Geneva.",
+        "You have three months from taking up residence to insure yourself; cover and premiums run back to that day. After the deadline cover starts only when you sign up, and a surcharge applies. Ambulance: 144.",
       courses: [
         {
-          name: "Camarada – cours de français",
-          description:
-            "Free and low-cost French integration courses specifically designed for migrant women and families. Multiple levels, morning and afternoon sessions. camarada.ch",
+          name: "Ask the integration office first",
+          description: "Cantons and larger cities have integration offices that know which French courses are subsidised. SEM keeps the contact list on its website (Ansprechstellen für Integration).",
         },
         {
-          name: "CSP Genève – Intégration linguistique",
-          description:
-            "French courses subsidized by the canton, from A1 to B2. Priority given to Status S and permit holders. csp.ch",
-        },
-        {
-          name: "Université Ouvrière de Genève (UOG)",
-          description:
-            "Affordable French language and integration courses open to all residents. Courses from CHF 100–250 per term. uog.ch",
+          name: "Before you enrol",
+          description: "Compare level, timetable, total price with materials, childcare and cancellation terms. Ask whether the course leads to a certificate that the migration office accepts.",
         },
       ],
-      housingAvgRent: "CHF 1,900–2,400 / month",
-      housingPortals: ["homegate.ch", "anibis.ch", "immoscout24.ch", "Facebook: 'Logements à Genève'"],
+      housingAvgRent: "Rent + additional charges + deposit",
+      housingPortals: [
+        "homegate.ch",
+        "anibis.ch",
+        "immoscout24.ch",
+      ],
       housingAidInfo:
-        "Geneva has an extremely tight rental market (vacancy below 0.5%). Start your search before arriving. Consider living in the French border communes (Annemasse, Ferney-Voltaire) where rents are 30–50% lower and the Léman Express train reaches Geneva in 20–30 minutes. For emergency housing via Hospice Général, contact social.ge.ch.",
+        "Rents change too quickly for a fixed figure to be useful, so check current listings for the size and area you need. Budget separately for net rent, additional charges, deposit and moving costs. A usual application contains salary statements, references and a debt-register extract. Rent in neighbouring France is an option, but then you live abroad and need a cross-border (G) permit instead of a B permit.",
       faq: [
         {
-          q: "Do I need to speak French to register at OCPM in Geneva?",
-          a: "OCPM staff speak English and can assist you. However, all official forms and letters are in French. It's helpful to bring a French-speaking friend or use a translation app. A certified translator is not required for the initial registration appointment.",
+          q: "How long do I have to register in Geneva?",
+          a: "14 days from arrival. The State Secretariat for Migration gives the same limit for EU/EFTA and third-country citizens, and both must register before they start work.",
         },
         {
-          q: "Why is health insurance so expensive in Geneva, and how can I reduce it?",
-          a: "Geneva's premiums are the highest in Switzerland due to higher healthcare costs in the region. To reduce costs: compare on priminfo.admin.ch, choose a Telmed model (saves 20–30%), raise your franchise to CHF 2,500, and apply for the RIP subsidy at social.ge.ch if your income qualifies.",
+          q: "Who decides on a work permit for a non-EU employee in Geneva?",
+          a: "The employer sends the application to OCIRT, Rue David-Dufour 5. If OCIRT agrees, the file goes to SEM in Bern for approval. The OCPM then issues the residence permit.",
         },
         {
-          q: "Can I work for an international organization in Geneva on a B permit?",
-          a: "International organization staff typically receive a 'legitimation card' issued by the Swiss Federal Department of Foreign Affairs (DFAE) rather than a standard B permit. If you are locally recruited by an NGO or private company, a standard B permit applies. Contact OCPM for your specific situation.",
+          q: "Do these rules apply to staff of international organisations?",
+          a: "Not always. Staff with privileges under international law are exempt from compulsory Swiss health insurance, and their residence status follows its own procedure. Ask your organisation's HR department before you contact the OCPM.",
+        },
+        {
+          q: "When should I renew my permit?",
+          a: "No earlier than three months and no later than two weeks before it expires. In Geneva the OCPM handles residence permits, not the communes.",
         },
       ],
       blogLinks: [
         {
           href: "/en/blog/moving-to-geneva-guide",
-          label: "Moving to Geneva: The Complete Expat Guide (2026)",
+          label: "Moving to Geneva: housing, transport and living across the border",
         },
         {
           href: "/en/blog/swiss-tax-return-2026",
-          label: "Swiss Tax Return 2026: Complete Guide for Expats",
+          label: "Swiss tax return: deadlines and withholding tax",
         },
         {
           href: "/en/blog/how-to-find-job-switzerland-foreigner",
-          label: "How to Find a Job in Switzerland as a Foreigner",
+          label: "How to find a job in Switzerland as a foreigner",
         },
       ],
       sectionRegistration: "First Steps After Arrival",
@@ -497,74 +640,109 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Address",
       colPhone: "Phone",
       colWebsite: "Website",
-      deadline: "Registration deadline: within 8 days (non-EU) or 3 months (EU/EFTA) of arrival.",
-      requiredDocs: "Required documents:",
-      avgPremium: "Average health insurance premium (2026, adult, standard) — highest in Switzerland:",
-      avgRent: "Average 1-room apartment rent:",
+      deadline: "Registration deadline: within 14 days of arrival and before you start work.",
+      requiredDocs: "Documents to prepare (your registration office has the final list):",
+      avgPremium: "Adults from 26, all deductibles and models (Federal Office of Public Health):",
+      avgRent: "Your housing budget:",
     },
     uk: {
-      metaTitle: "Переїзд до Женеви: гід для новоприбулих 2026",
+      metaTitle: "Переїзд до Женеви 2027: реєстрація в OCPM і дозвіл",
       metaDescription:
-        "Повний гід для переїзду до Женеви: реєстрація в OCPM, дозвіл B, медична страховка (~560 CHF/міс — найвища в Швейцарії), статус S, французькі курси та житло.",
+        "Женева: реєстрація в OCPM протягом 14 днів, дозвіл L або B, статус S, медична страховка у 2027 році, контакти служб. З офіційними джерелами.",
       h1: "Путівник для новоприбулих: Женева",
       intro:
-        "Женева — найміжнародніше місто Швейцарії: тут розміщені штаб-квартира ООН в Європі, ВООЗ, УВКБ ООН, МКЧХ та понад 200 міжнародних організацій. Іноземці становлять близько 40% населення кантону. Водночас Женева — найдорожчий кантон Швейцарії за медичним страхуванням і один із найдорожчих за орендою житла.",
+        "У Женеві реєстрацію після приїзду й дозвіл на проживання веде одна кантональна служба — OCPM. Тут зібрано строки, документи, порядок отримання дозволу та правила медичного страхування.",
+      summaryAnswer:
+        "Зареєструйтеся в OCPM протягом 14 днів після прибуття до Женеви і до початку роботи. Громадяни ЄС/ЄАВТ подають заяву на дозвіл після приїзду; громадянам інших країн, які їдуть працювати, дозвіл на роботу потрібен заздалегідь. Базову медичну страховку оформлюють протягом трьох місяців.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "Люди, які переїжджають до кантону Женева з-за кордону.",
+      jurisdiction: "Кантональна реєстрація і дозволи (OCPM), федеральне міграційне та страхове право.",
+      officialSources: [
+        {
+          name: "Кантон Женева — OCPM",
+          url: "https://www.ge.ch/organisation/office-cantonal-population-migrations-ocpm",
+        },
+        {
+          name: "Кантон Женева — Україна, статус S",
+          url: "https://www.ge.ch/conflit-ukraine",
+        },
+        {
+          name: "SEM — робота у Швейцарії (правило 14 днів, ЄС/ЄАВТ і треті країни)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — адреси кантональних міграційних і трудових служб",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — дозволи на проживання: заява і продовження",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "BAG — обов'язок оформити медичне страхування",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "BAG — середні премії за кантонами, 2026 і 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Всі новоприбулі до Женеви реєструються в Office cantonal de la population et des migrations (OCPM). Громадяни поза ЄС/ЄЕФТ зобов'язані зареєструватися протягом 8 днів після прибуття; громадяни ЄС/ЄЕФТ мають до 3 місяців. Запис на прийом бажано зробити заздалегідь на ge.ch/ocpm.",
-      registrationOfficeName: "OCPM – Office cantonal de la population et des migrations",
-      registrationOfficeAddress: "Route de Chancy 88, 1213 Onex",
-      registrationOfficeWebsite: "ge.ch/ocpm",
+        "Повідомте OCPM про прибуття протягом 14 днів. Цей строк однаковий для громадян ЄС/ЄАВТ та інших країн, а працювати можна лише після реєстрації. На сторінці OCPM перевірте, як подати документи і чи потрібно приходити особисто.",
+      registrationOfficeName: "Office cantonal de la population et des migrations (OCPM)",
+      registrationOfficeAddress: "Route de Chancy 88, 1211 Genève 2",
+      registrationOfficeWebsite: "https://www.ge.ch/organisation/office-cantonal-population-migrations-ocpm",
       registrationDocs: [
-        "Дійсний паспорт (не ЄС) або посвідчення особи (ЄС/ЄЕФТ)",
-        "Договір оренди або письмове підтвердження адреси",
-        "Трудовий договір (для дозволу B)",
-        "Картка N (для власників статусу S)",
-        "Документи сім'ї: свідоцтво про шлюб, свідоцтва про народження дітей",
-        "Фотографії (2–3 штуки)",
-        "Реєстраційний збір: CHF 20–60",
+        "Паспорт; громадяни ЄС/ЄАВТ можуть подати чинне посвідчення особи",
+        "Договір оренди або письмове підтвердження житла",
+        "Трудовий договір або письмове підтвердження роботодавця про роботу",
+        "Громадяни країн поза ЄС/ЄАВТ: погодження дозволу або віза, отримані до в'їзду",
+        "Для власників статусу S: посвідчення S (Ausweis S) або документ, який просить OCPM",
+        "Для сімей: свідоцтво про шлюб і свідоцтва про народження дітей",
       ],
       permitLead:
-        "Громадяни ЄС/ЄЕФТ з трудовим договором отримують дозвіл B безпосередньо в OCPM. Громадяни третіх країн потребують спонсорства роботодавця через Service de l'emploi (OCIRT) та дозволу SEM. Термін опрацювання: 6–14 тижнів. Для возз'єднання сім'ї звертайтесь до OCPM.",
+        "Громадянам ЄС/ЄАВТ потрібен трудовий договір; заяву на дозвіл подають до OCPM: ця сама служба реєструє прибуття. Для роботи до одного року видають дозвіл L, понад рік — дозвіл B, а роботу до трьох місяців достатньо повідомити онлайн. Для громадян інших країн спершу заяву подає швейцарський роботодавець — до женевської інспекції праці OCIRT. Потім її погоджує SEM, і перед в'їздом може знадобитися віза. За даними SEM, розгляд зазвичай триває шість–вісім тижнів, у складних випадках довше.",
       permitStatusSNote:
-        "Власники статусу S реєструються в OCPM, пред'являючи картку N. З питань фінансової підтримки та виплат звертайтесь до Hospice Général. Детальніше про статус S — у нашому повному гіді.",
-      healthPremium: "~560 CHF/місяць",
+        "Документ людини зі статусом S — посвідчення S (Ausweis S), а не N: посвідчення N отримують шукачі притулку. Федеральна рада продовжила статус S до 4 березня 2028 року. Інформацію для українців кантон публікує на ge.ch/conflit-ukraine.",
+      healthPremium: "У середньому 610,60 CHF/місяць у 2027 році",
       healthSubsidyInfo:
-        "Женева — найдорожчий кантон за медичним страхуванням. Можна суттєво заощадити: модель Telmed або HMO з франшизою CHF 2 500 знижує премію до CHF 380–420/міс. Подавайте заяву на субсидію (RIP — Réduction individuelle des primes) на social.ge.ch. Женевські субсидії — одні з найщедріших у країні.",
+        "Середня премія дорослого в кантоні Женева зростає з 585,40 CHF у 2026 році до 610,60 CHF у 2027 році; молоді дорослі (19–25 років) платять у середньому 453,00 CHF, діти — 157,70 CHF. Це найвищий показник серед усіх кантонів. Ваша премія залежить від громади, віку, моделі та франшизи (від 300 до 2500 CHF). Порівнюйте пропозиції на priminfo.ch. Щоб змінити страхову з 1 січня, лист про розірвання має надійти до неї не пізніше 30 листопада. Межі доходу для субсидії на премії встановлює кожен кантон; контакт потрібної служби є на Priminfo.",
       healthHospitalNote:
-        "Головна лікарня — HUG (Hôpitaux Universitaires de Genève), Rue Gabrielle-Perret-Gentil 4 (тел: +41 22 372 33 11). Для невідкладних, але не екстрених ситуацій — Permanence médico-chirurgicale (PMC).",
+        "Застрахуватися потрібно протягом трьох місяців після переїзду; страхування і премії діють від дня поселення. Після цього строку захист починається лише з дня оформлення, і додається надбавка. Швидка допомога: 144.",
       courses: [
         {
-          name: "Camarada – cours de français",
-          description:
-            "Безкоштовні та доступні курси французької для мігрантів. Пріоритет — жінки та сім'ї. camarada.ch",
+          name: "Спершу запитайте в інтеграційній службі",
+          description: "Кантони й великі міста мають інтеграційні служби, які знають, які курси французької субсидуються. Перелік контактів є на сайті SEM (Ansprechstellen für Integration).",
         },
         {
-          name: "CSP Genève – Intégration linguistique",
-          description:
-            "Субсидовані кантоном курси французької від A1 до B2. Пріоритет для власників статусу S та дозволів. csp.ch",
-        },
-        {
-          name: "Université Ouvrière de Genève (UOG)",
-          description:
-            "Доступні курси французької та інтеграції, відкриті для всіх жителів. Від CHF 100–250 за семестр. uog.ch",
+          name: "Перед записом на курс",
+          description: "Порівняйте рівень, розклад, повну ціну з матеріалами, догляд за дітьми та умови скасування. Запитайте, чи дає курс сертифікат, який приймає міграційна служба.",
         },
       ],
-      housingAvgRent: "CHF 1 900–2 400 / місяць",
-      housingPortals: ["homegate.ch", "anibis.ch", "immoscout24.ch", "Facebook: 'Logements à Genève'"],
+      housingAvgRent: "Оренда + додаткові витрати + депозит",
+      housingPortals: [
+        "homegate.ch",
+        "anibis.ch",
+        "immoscout24.ch",
+      ],
       housingAidInfo:
-        "Ринок житла Женеви — один із найнапруженіших у Швейцарії (рівень вакантних квартир нижче 0,5%). Розгляньте можливість жити у французьких прикордонних містах (Аннемас, Ферне-Вольтер) — там оренда на 30–50% нижча, а потяг Léman Express доїжджає до Женеви за 20–30 хвилин.",
+        "Ціни на оренду швидко змінюються, тому дивіться актуальні оголошення для потрібного розміру й району. Окремо порахуйте чисту оренду, додаткові витрати, депозит і переїзд. До заявки зазвичай додають довідки про зарплату, рекомендації та витяг із реєстру боргів.",
       faq: [
         {
-          q: "Чи потрібно знати французьку для реєстрації в OCPM?",
-          a: "Персонал OCPM розмовляє англійською і може допомогти. Офіційні форми і листи — французькою. Бажано мати з собою франкомовного помічника або застосунок-перекладач. Офіційний перекладач для першої реєстрації не потрібен.",
+          q: "Скільки часу є на реєстрацію в Женеві?",
+          a: "14 днів після прибуття. SEM називає однаковий строк для громадян ЄС/ЄАВТ і третіх країн; зареєструватися потрібно до початку роботи.",
         },
         {
-          q: "Чому медичне страхування в Женеві найдорожче і як зекономити?",
-          a: "Женева має найвищі медичні витрати в країні, що відображається на преміях. Зекономте: порівняйте тарифи на priminfo.admin.ch, оберіть модель Telmed або HMO, підвищте франшизу до CHF 2 500 та подайте заяву на субсидію RIP на social.ge.ch.",
+          q: "Чому медична страховка в Женеві така дорога?",
+          a: "У 2027 році середня премія дорослого тут найвища серед усіх кантонів: 610,60 CHF на місяць. Знизити її допомагають вища франшиза та модель, у якій ви спершу звертаєтеся до сімейного лікаря, телемедичного центру чи аптеки.",
         },
         {
-          q: "Де отримати підтримку для українців у Женеві?",
-          a: "Hospice Général надає соціальну підтримку власникам статусу S. CSP Genève та Camarada пропонують доступні мовні курси. Спільноти 'Українці Женева' та 'Українці Швейцарія' в Telegram активно допомагають з практичними питаннями.",
+          q: "Де знайти інформацію для українців у Женеві?",
+          a: "На сторінці кантону ge.ch/conflit-ukraine. Соціальну допомогу в кантоні надає Hospice général.",
+        },
+        {
+          q: "Коли подавати заяву на продовження дозволу?",
+          a: "Не раніше ніж за три місяці й не пізніше ніж за два тижні до закінчення строку. У Женеві дозволами займається OCPM, а не громади.",
         },
       ],
       blogLinks: [
@@ -594,100 +772,156 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Адреса",
       colPhone: "Телефон",
       colWebsite: "Сайт",
-      deadline: "Строк реєстрації: 8 днів (не ЄС) або 3 місяці (ЄС/ЄЕФТ) після прибуття.",
-      requiredDocs: "Необхідні документи:",
-      avgPremium: "Середня премія медичного страхування (2026, дорослий, стандарт) — найвища в Швейцарії:",
-      avgRent: "Середня оренда однокімнатної квартири:",
+      deadline: "Строк реєстрації: протягом 14 днів після прибуття і до початку роботи.",
+      requiredDocs: "Що підготувати (остаточний перелік дає ваша служба реєстрації):",
+      avgPremium: "Дорослі від 26 років, усі франшизи й моделі (BAG):",
+      avgRent: "Ваш бюджет на житло:",
     },
   },
 
   "basel-stadt": {
     contacts: [
       {
+        office: "Einwohneramt Basel-Stadt",
+        address: "Schwarzwaldallee (Provisorium, Badischer Bahnhof), 4058 Basel",
+        phone: "+41 61 267 70 60",
+        website: "https://www.bs.ch/einwohneramt",
+      },
+      {
         office: "Migrationsamt Basel-Stadt",
-        address: "Spiegelgasse 12, 4051 Basel",
-        phone: "+41 61 267 57 11",
-        website: "bs.ch/migrationsamt",
+        address: "Schwarzwaldallee (Provisorium, Badischer Bahnhof), 4058 Basel",
+        phone: "+41 61 267 70 70",
+        website: "https://www.bs.ch/migrationsamt",
       },
       {
-        office: "Sozialhilfe Basel-Stadt",
-        address: "Klybeckstrasse 15, 4005 Basel",
-        phone: "+41 61 267 43 33",
-        website: "sozialhilfe.bs.ch",
+        office: "Amt für Wirtschaft und Arbeit (AWA)",
+        address: "Utengasse 36, 4005 Basel",
+        phone: "+41 61 267 87 87",
+        website: "https://www.bs.ch/awa",
       },
       {
-        office: "Einwohnerdienste / Bevölkerungsdienste",
-        address: "Spiegelgasse 6, 4051 Basel",
-        phone: "+41 61 267 55 00",
-        website: "bs.ch/bev",
+        office: "GGG Migration",
+        address: "—",
+        phone: "+41 61 206 92 22",
+        website: "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/neuinbasel",
+      },
+      {
+        office: "Basel-Stadt – Ukraine / Status S",
+        address: "—",
+        phone: "—",
+        website: "https://www.bs.ch/themen/arbeit-und-steuern/arbeitsbewilligungen/sonderregelungen-fuer-einzelne-laender-und-gebiete/ukraine",
       },
       {
         office: "Universitätsspital Basel (USB)",
-        address: "Spitalstrasse 21, 4031 Basel",
-        phone: "+41 61 328 62 62",
-        website: "unispital-basel.ch",
+        address: "—",
+        phone: "—",
+        website: "https://www.unispital-basel.ch",
       },
     ],
     en: {
-      metaTitle: "Moving to Basel: Guide for Newcomers & Expats (2026)",
+      metaTitle: "Moving to Basel 2027: Registration, Permits & First Steps",
       metaDescription:
-        "Complete expat guide to moving to Basel-Stadt: registration, Migrationsamt, health insurance (avg CHF 510/month), pharma industry jobs, German courses and housing. 2026.",
-      h1: "Guide for Newcomers: Basel-Stadt",
+        "Moving to Basel? Book your registration online within 14 days (CHF 25 per person), then attend at the temporary counters by Badischer Bahnhof. Permits, insurance, German voucher.",
+      h1: "Moving to Basel: Guide for Newcomers",
       intro:
-        "Basel-Stadt is Switzerland's smallest canton by area but punches well above its weight — it is the global home of Novartis, Roche, and dozens of major pharmaceutical and chemical companies. With strong demand for international talent, Basel attracts professionals from around the world. Rents are more affordable than Zurich or Geneva, and the city's compact size makes it easy to navigate on foot or by tram.",
+        "In Basel you start your registration online, not at the counter. The city canton has also moved its registration and migration counters to a temporary building opposite Badischer Bahnhof until 2028, so older addresses such as Spiegelgasse no longer help you.",
+      summaryAnswer:
+        "Fill in Basel-Stadt's online registration form and reserve your appointment within 14 days of moving in; the date of the online booking counts. Registration costs CHF 25 per person. If you come from abroad you attend in person at the temporary counters opposite Badischer Bahnhof, where your fingerprints and photo are taken.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "People moving to Basel, Riehen or Bettingen from abroad or another canton.",
+      jurisdiction: "Cantonal registration and permits, federal immigration and insurance law.",
+      officialSources: [
+        {
+          name: "Canton Basel-Stadt — moving to the canton: form, documents, fees",
+          url: "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
+        },
+        {
+          name: "Canton Basel-Stadt — temporary counters at Schwarzwaldallee",
+          url: "https://www.bs.ch/jsd/bdm/provisorische-schalter-bevoelkerungsamt-und-migrationsamt",
+        },
+        {
+          name: "Canton Basel-Stadt — new in Basel, German course voucher",
+          url: "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/neuinbasel",
+        },
+        {
+          name: "SEM — working in Switzerland (14-day rule, EU/EFTA and third countries)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — cantonal immigration and employment market authorities",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — residence permits: application and renewal",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "FOPH — requirement to take out health insurance",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "FOPH — average premiums by canton, 2026 and 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "All newcomers to Basel-Stadt must register at the Bevölkerungsdienste (Einwohnerdienste) within 14 days of moving in. Appointments can be booked online or by phone. The Migrationsamt at Spiegelgasse 12 is the central authority for permits, extensions, and status changes.",
-      registrationOfficeName: "Bevölkerungsdienste Basel-Stadt",
-      registrationOfficeAddress: "Spiegelgasse 6, 4051 Basel",
-      registrationOfficeWebsite: "bs.ch/bev",
+        "The online form takes about 15 minutes and cannot be saved halfway, so check step 1 first: it lists the documents for your case. Appointments open at most 30 days ahead. Documents must be in German; civil-status certificates are also accepted in French, Italian or English. If you hold an N, F or S permit, the online form is not for you: contact the Einwohneramt. In Riehen and Bettingen you can register at the local council. Non-EU citizens moving to Bettingen still have to go to Basel in person for biometrics; if you move to Riehen, ask the council whether this applies to you.",
+      registrationOfficeName: "Einwohneramt Basel-Stadt",
+      registrationOfficeAddress:
+        "Temporary counters, Schwarzwaldallee, opposite the main entrance of Badischer Bahnhof, 4058 Basel",
+      registrationOfficeWebsite:
+        "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
       registrationDocs: [
-        "Valid passport or national identity card",
-        "Rental contract or accommodation confirmation",
-        "Employment contract or permit documentation",
-        "For Status S holders: Permit N card",
-        "Family documents: marriage certificate, children's birth certificates",
-        "Registration fee: approx. CHF 25",
+        "Passport; EU/EFTA citizens can use a valid national identity card",
+        "Rental contract or written housing confirmation",
+        "Employment contract or your employer's written declaration of employment",
+        "Non-EU/EFTA citizens: the permit approval or visa issued before entry",
+        "Status S holders: your S permit (Ausweis S), or the document your municipality asks for",
+        "Families: marriage certificate and children's birth certificates",
+        "Your flat's administrative number (AWN), usually printed on the rental contract",
+        "CHF 25 per person; the permit card is billed separately by the Migrationsamt",
       ],
       permitLead:
-        "Residence permits for Basel-Stadt are issued by the Migrationsamt Basel-Stadt at Spiegelgasse 12. EU/EFTA citizens register at the Bevölkerungsdienste and a permit is issued automatically with proof of employment. Non-EU nationals follow the standard federal sponsorship process. Basel is home to many large international employers (Novartis, Roche, BASF) who routinely handle permit sponsorship.",
-      healthPremium: "~CHF 510/month",
+        "EU/EFTA citizens need a job contract and apply for the permit at the commune where they register: up to one year of work leads to an L permit, more than one year to a B permit, and jobs under three months only have to be reported. For everyone else the Swiss employer applies first, to Basel's Amt für Wirtschaft und Arbeit (AWA). SEM then has to approve, and a visa may be needed before entry. SEM says to expect six to eight weeks, longer in complex cases.",
+      healthPremium: "CHF 570.60 a month on average in 2027",
       healthSubsidyInfo:
-        "Apply for Prämienverbilligung at baselland.ch or bs.ch — Basel-Stadt has its own administration. Check eligibility at the cantonal social insurance office. To reduce premiums, compare on priminfo.admin.ch and consider a Telmed model with CHF 2,500 franchise (saves up to CHF 140/month).",
+        "The Basel-Stadt adult average rises from CHF 546.10 in 2026 to CHF 570.60 in 2027; young adults (19–25) pay CHF 408.50 on average and children CHF 155.20. Only Geneva and Ticino are higher. Your own premium depends on your municipality, age, model and deductible, which ranges from CHF 300 to CHF 2,500. Compare offers on priminfo.ch, the federal calculator. To switch insurer for 1 January, your notice must reach the old one by 30 November. Each canton sets its own income limits for premium reductions; Priminfo links to the office in charge.",
       healthHospitalNote:
-        "Main hospital: Universitätsspital Basel (USB) at Spitalstrasse 21 (+41 61 328 62 62). Felix Platter Hospital (+41 61 326 41 41) is another major facility. Emergency line: 144.",
+        "You have three months from taking up residence to insure yourself; cover and premiums run back to that day. After the deadline cover starts only when you sign up, and a surcharge applies. Ambulance: 144.",
       courses: [
         {
-          name: "Volkshochschule beider Basel",
-          description:
-            "German courses for all levels, with subsidized rates for low-income participants. Extensive schedule including evenings and Saturdays. vhsbb.ch",
+          name: "80 free German lessons",
+          description: "If you receive a B permit and plan to stay longer term, Basel-Stadt gives you a voucher for 80 German lessons. You get it at the welcome talk in the Einwohneramt, and it is valid for 12 months after you move in.",
         },
         {
-          name: "HEKS Basel – Sprachkurse",
-          description:
-            "Free German integration courses for Status S holders and refugees in the Basel-Stadt and Basel-Landschaft region. heks.ch/region/nordwestschweiz",
-        },
-        {
-          name: "Migros Klubschule Basel",
-          description:
-            "Group German courses at all levels, multiple locations in the Basel area. From CHF 230 per course level. migros-klubschule.ch",
+          name: "Advice in your language",
+          description: "GGG Migration advises newcomers in 17 languages on money, legal and social questions, by appointment on +41 61 206 92 22.",
         },
       ],
-      housingAvgRent: "CHF 1,500–1,900 / month",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "ronorp.net", "Facebook: 'Basel Wohnungen'"],
+      housingAvgRent: "Rent + additional charges + deposit",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "ronorp.net",
+      ],
       housingAidInfo:
-        "Basel offers more affordable rents than Zurich or Geneva, making it easier to find housing within a reasonable budget. Newly arrived Status S holders seeking temporary accommodation can contact the Sozialhilfe Basel-Stadt. Many pharmaceutical companies offer temporary housing to newly recruited employees — check your employer's relocation support.",
+        "Rents change too quickly for a fixed figure to be useful, so check current listings for the size and area you need. Budget separately for net rent, additional charges, deposit and moving costs. A usual application contains salary statements, references and a debt-register extract.",
       faq: [
         {
-          q: "Does Basel-Stadt have a large international expat community?",
-          a: "Yes — approximately 36% of Basel-Stadt's population are foreign nationals, one of the highest proportions in Switzerland. English is widely spoken, particularly in the pharmaceutical and chemical industries. InterNations Basel hosts regular networking events for expats.",
+          q: "Where is the Basel registration office now?",
+          a: "Since 2 November 2026 the counters of the Einwohneramt and the Migrationsamt are in a temporary building on Schwarzwaldallee, opposite the main entrance of Badischer Bahnhof. The return to the renovated Spiegelhof is planned for 2028. Trams 1, 2, 6 and 21 stop nearby.",
         },
         {
-          q: "How do I get to work in the pharma companies from Basel city?",
-          a: "Both Novartis (Fabrikstrasse 2) and Roche (Grenzacherstrasse 124) campus sites are reachable by tram from the city centre in under 15 minutes. A monthly BVB transit pass for Basel-Stadt costs CHF 86.",
+          q: "What if the first free appointment is more than 14 days away?",
+          a: "You are still on time if you reserved it online within 14 days of moving in. The canton counts the date of the reservation, not the date of the visit.",
         },
         {
-          q: "Is Basel-Stadt close to France and Germany?",
-          a: "Yes — Basel is at the intersection of Switzerland, France, and Germany (the 'Dreiländereck'). German cities Freiburg and Mulhouse/Colmar in France are 30–45 minutes away. Many expats live in French Alsace or German Baden region where rents are lower and commute in daily.",
+          q: "Can I live in Germany or France and work in Basel?",
+          a: "Yes, if you are an EU/EFTA citizen. You then need a cross-border permit (G) instead of an L or B permit, and you do not register in Basel. Stricter conditions apply to other nationalities. The Migrationsamt handles these permits.",
+        },
+        {
+          q: "When should I renew my permit?",
+          a: "No earlier than three months and no later than two weeks before it expires. Whether you apply to the commune or directly to the canton depends on the canton; ch.ch shows the right address.",
         },
       ],
       blogLinks: [
@@ -717,72 +951,117 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Address",
       colPhone: "Phone",
       colWebsite: "Website",
-      deadline: "Registration deadline: within 14 days of arrival.",
-      requiredDocs: "Required documents:",
-      avgPremium: "Average health insurance premium (2026, adult, standard):",
-      avgRent: "Average 1-room apartment rent:",
+      deadline: "Registration deadline: within 14 days of arrival and before you start work.",
+      requiredDocs: "Documents to prepare (your registration office has the final list):",
+      avgPremium: "Adults from 26, all deductibles and models (Federal Office of Public Health):",
+      avgRent: "Your housing budget:",
     },
     uk: {
-      metaTitle: "Переїзд до Базеля: гід для новоприбулих 2026",
+      metaTitle: "Переїзд до Базеля 2027: реєстрація, дозвіл, перші кроки",
       metaDescription:
-        "Повний гід для переїзду до Базеля: реєстрація, Migrationsamt, медична страховка (~510 CHF/міс), фармацевтична галузь, статус S, мовні курси та житло.",
-      h1: "Путівник для новоприбулих: Базель-Штадт",
+        "Базель: онлайн-реєстрація протягом 14 днів, 25 CHF з особи, тимчасові каси біля Badischer Bahnhof, дозволи, статус S, страховка та безкоштовна німецька.",
+      h1: "Переїзд до Базеля: гід для новоприбулих",
       intro:
-        "Базель-Штадт — найменший кантон Швейцарії за площею, але один із найпотужніших за економічним значенням. Тут розміщені штаб-квартири Novartis, Roche та десятків провідних фармацевтичних і хімічних компаній. Оренда житла тут доступніша, ніж у Цюриху чи Женеві, а компактний розмір міста робить його зручним для щоденного життя.",
+        "У Базелі реєстрація починається з онлайн-форми, а не з каси. До 2028 року каси реєстрації та міграційної служби працюють у тимчасовій будівлі навпроти вокзалу Badischer Bahnhof, тому стара адреса на Spiegelgasse вже не підходить.",
+      summaryAnswer:
+        "Заповніть онлайн-форму Базель-Штадту і забронюйте візит протягом 14 днів після переїзду: важлива дата бронювання. Реєстрація коштує 25 CHF з особи. Якщо ви приїхали з-за кордону, приходьте особисто: на місці візьмуть відбитки пальців і зроблять фото.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "Люди, які переїжджають до Базеля, Рієна або Беттінгена з-за кордону чи з іншого кантону.",
+      jurisdiction: "Кантональна реєстрація і дозволи, федеральне міграційне та страхове право.",
+      officialSources: [
+        {
+          name: "Кантон Базель-Штадт — реєстрація: форма, документи, збори",
+          url: "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
+        },
+        {
+          name: "Кантон Базель-Штадт — тимчасові каси на Schwarzwaldallee",
+          url: "https://www.bs.ch/jsd/bdm/provisorische-schalter-bevoelkerungsamt-und-migrationsamt",
+        },
+        {
+          name: "Кантон Базель-Штадт — Україна, статус S",
+          url: "https://www.bs.ch/themen/arbeit-und-steuern/arbeitsbewilligungen/sonderregelungen-fuer-einzelne-laender-und-gebiete/ukraine",
+        },
+        {
+          name: "SEM — робота у Швейцарії (правило 14 днів, ЄС/ЄАВТ і треті країни)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — адреси кантональних міграційних і трудових служб",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — дозволи на проживання: заява і продовження",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "BAG — обов'язок оформити медичне страхування",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "BAG — середні премії за кантонами, 2026 і 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Всі новоприбулі до Базель-Штадту реєструються у Bevölkerungsdienste протягом 14 днів після переїзду. Запис можливий онлайн або по телефону. Питання дозволів — у Migrationsamt Basel-Stadt за адресою Spiegelgasse 12.",
-      registrationOfficeName: "Bevölkerungsdienste Basel-Stadt",
-      registrationOfficeAddress: "Spiegelgasse 6, 4051 Basel",
-      registrationOfficeWebsite: "bs.ch/bev",
+        "Онлайн-форма займає близько 15 хвилин і не зберігається, тому спершу пройдіть перший крок: він покаже потрібні саме вам документи. Записатися можна не більш як на 30 днів наперед. Документи подають німецькою; свідоцтва про народження, шлюб тощо приймають також французькою, італійською або англійською. Для посвідчень N, F і S онлайн-форма не призначена: зверніться до Einwohneramt. У Рієні та Беттінгені можна зареєструватися в місцевій громаді. Якщо ви не громадянин ЄС і переїжджаєте до Беттінгена, для біометрії все одно потрібно особисто прийти до Базеля; у Рієні уточніть це в громаді.",
+      registrationOfficeName: "Einwohneramt Basel-Stadt",
+      registrationOfficeAddress:
+        "Тимчасові каси, Schwarzwaldallee, навпроти головного входу Badischer Bahnhof, 4058 Basel",
+      registrationOfficeWebsite:
+        "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
       registrationDocs: [
-        "Дійсний паспорт або посвідчення особи",
-        "Договір оренди або підтвердження адреси",
-        "Трудовий договір або документи про підставу перебування",
-        "Для власників статусу S: картка N",
-        "Документи сім'ї: свідоцтво про шлюб, свідоцтва про народження дітей",
-        "Реєстраційний збір: ~CHF 25",
+        "Паспорт; громадяни ЄС/ЄАВТ можуть подати чинне посвідчення особи",
+        "Договір оренди або письмове підтвердження житла",
+        "Трудовий договір або письмове підтвердження роботодавця про роботу",
+        "Громадяни країн поза ЄС/ЄАВТ: погодження дозволу або віза, отримані до в'їзду",
+        "Для власників статусу S: посвідчення S (Ausweis S) або документ, який просить громада",
+        "Для сімей: свідоцтво про шлюб і свідоцтва про народження дітей",
+        "Адміністративний номер квартири (AWN), зазвичай указаний у договорі оренди",
+        "25 CHF з особи; посвідчення про дозвіл Migrationsamt виставляє окремим рахунком",
       ],
       permitLead:
-        "Дозволи на проживання у Базель-Штадті видає Migrationsamt Basel-Stadt (Spiegelgasse 12). Громадяни ЄС/ЄЕФТ з трудовим договором отримують дозвіл B автоматично. Для громадян поза ЄС потрібне спонсорство роботодавця (Novartis, Roche та інші великі компанії регулярно оформлюють дозволи).",
+        "Громадянам ЄС/ЄАВТ потрібен трудовий договір; заяву на дозвіл подають у громаді під час реєстрації. Для роботи до одного року видають дозвіл L, понад рік — дозвіл B, а роботу до трьох місяців достатньо повідомити онлайн. Для громадян інших країн спершу заяву подає швейцарський роботодавець — до базельського Amt für Wirtschaft und Arbeit (AWA). Потім її погоджує SEM, і перед в'їздом може знадобитися віза. За даними SEM, розгляд зазвичай триває шість–вісім тижнів, у складних випадках довше.",
       permitStatusSNote:
-        "Власники статусу S звертаються до Sozialhilfe Basel-Stadt для підтримки та до Bevölkerungsdienste для реєстрації. Детальніше — у нашому гіді по статусу S.",
-      healthPremium: "~510 CHF/місяць",
+        "Документ людини зі статусом S — посвідчення S (Ausweis S), а не N: посвідчення N отримують шукачі притулку. Федеральна рада продовжила статус S до 4 березня 2028 року. Онлайн-форма реєстрації в Базелі для посвідчень S не діє, тому пишіть або телефонуйте до Einwohneramt. Працювати можна: роботодавець лише повідомляє про це службам.",
+      healthPremium: "У середньому 570,60 CHF/місяць у 2027 році",
       healthSubsidyInfo:
-        "Заявка на Prämienverbilligung подається до Canton Basel-Stadt. Перевірте право на субсидію та порівняйте тарифи на priminfo.admin.ch. Модель Telmed або HMO з франшизою CHF 2 500 зменшить премію приблизно на CHF 130–140 на місяць.",
+        "Середня премія дорослого в кантоні Базель-Штадт зростає з 546,10 CHF у 2026 році до 570,60 CHF у 2027 році; молоді дорослі (19–25 років) платять у середньому 408,50 CHF, діти — 155,20 CHF. Вищі премії лише в Женеві та Тічино. Ваша премія залежить від громади, віку, моделі та франшизи (від 300 до 2500 CHF). Порівнюйте пропозиції на priminfo.ch. Щоб змінити страхову з 1 січня, лист про розірвання має надійти до неї не пізніше 30 листопада. Межі доходу для субсидії на премії встановлює кожен кантон; контакт потрібної служби є на Priminfo.",
       healthHospitalNote:
-        "Головна лікарня: Universitätsspital Basel (USB), Spitalstrasse 21 (тел: +41 61 328 62 62). Швидка допомога: 144.",
+        "Застрахуватися потрібно протягом трьох місяців після переїзду; страхування і премії діють від дня поселення. Після цього строку захист починається лише з дня оформлення, і додається надбавка. Швидка допомога: 144.",
       courses: [
         {
-          name: "Volkshochschule beider Basel",
-          description:
-            "Курси німецької для всіх рівнів, субсидовані для малозабезпечених. Вечірні та суботні групи. vhsbb.ch",
+          name: "80 безкоштовних уроків німецької",
+          description: "Якщо ви отримуєте дозвіл B і плануєте залишитися надовго, кантон дає ваучер на 80 уроків. Його видають на вітальній розмові в Einwohneramt, і він діє 12 місяців після переїзду.",
         },
         {
-          name: "HEKS Basel – Sprachkurse",
-          description:
-            "Безкоштовні курси для власників статусу S та біженців у регіоні Базель. heks.ch/region/nordwestschweiz",
-        },
-        {
-          name: "Migros Klubschule Basel",
-          description: "Групові курси всіх рівнів у кількох локаціях, від CHF 230 за рівень. migros-klubschule.ch",
+          name: "Консультації рідною мовою",
+          description: "GGG Migration консультує 17 мовами щодо фінансових, правових і соціальних питань. Запис: +41 61 206 92 22.",
         },
       ],
-      housingAvgRent: "CHF 1 500–1 900 / місяць",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "ronorp.net", "Facebook: 'Basel Wohnungen'"],
+      housingAvgRent: "Оренда + додаткові витрати + депозит",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "ronorp.net",
+      ],
       housingAidInfo:
-        "Базель пропонує доступнішу оренду порівняно з Цюрихом і Женевою. Власники статусу S можуть звернутися до Sozialhilfe Basel-Stadt щодо тимчасового житла. Багато фармацевтичних компаній надають тимчасове житло новим співробітникам — дізнайтесь у роботодавця.",
+        "Ціни на оренду швидко змінюються, тому дивіться актуальні оголошення для потрібного розміру й району. Окремо порахуйте чисту оренду, додаткові витрати, депозит і переїзд. До заявки зазвичай додають довідки про зарплату, рекомендації та витяг із реєстру боргів.",
       faq: [
         {
-          q: "Чи велика міжнародна спільнота в Базелі?",
-          a: "Так. Близько 36% населення Базель-Штадту — іноземці, один із найвищих показників у Швейцарії. Англійська широко вживана у фарм- і хімічній галузях. InterNations Basel проводить регулярні заходи для експатів.",
+          q: "Де тепер служба реєстрації в Базелі?",
+          a: "З 2 листопада 2026 року каси Einwohneramt і Migrationsamt працюють у тимчасовій будівлі на Schwarzwaldallee, навпроти головного входу Badischer Bahnhof. Повернення до відремонтованого Spiegelhof заплановане на 2028 рік.",
         },
         {
-          q: "Де шукати роботу у фармацевтичному секторі Базеля?",
-          a: "Novartis і Roche публікують вакансії на своїх сайтах. Також pharmajobs.ch та LinkedIn активно використовуються для пошуку в Basel BioValley — одному з найбільших фармацевтичних кластерів у світі.",
+          q: "Що робити, якщо найближчий візит пізніше ніж за 14 днів?",
+          a: "Нічого страшного, якщо ви забронювали його онлайн протягом 14 днів після переїзду. Кантон рахує дату бронювання, а не дату візиту.",
         },
         {
-          q: "Де отримати підтримку для українців у Базелі?",
-          a: "HEKS Basel пропонує безкоштовні мовні курси та консультації для власників статусу S. Telegram-група 'Українці Базель' та Caritas Basel-Stadt — активні ресурси підтримки.",
+          q: "Де отримати консультацію українцям у Базелі?",
+          a: "Щодо роботи зі статусом S — на сторінці кантону про Україну на bs.ch. Щодо інших питань допомагає GGG Migration: 17 мов, запис за номером +41 61 206 92 22.",
+        },
+        {
+          q: "Коли подавати заяву на продовження дозволу?",
+          a: "Не раніше ніж за три місяці й не пізніше ніж за два тижні до закінчення строку. Куди подавати, до громади чи одразу до кантону, залежить від кантону: потрібну адресу показує ch.ch.",
         },
       ],
       blogLinks: [
@@ -812,100 +1091,152 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Адреса",
       colPhone: "Телефон",
       colWebsite: "Сайт",
-      deadline: "Строк реєстрації: протягом 14 днів після переїзду.",
-      requiredDocs: "Необхідні документи:",
-      avgPremium: "Середня премія медичного страхування (2026, дорослий, стандарт):",
-      avgRent: "Середня оренда однокімнатної квартири:",
+      deadline: "Строк реєстрації: протягом 14 днів після прибуття і до початку роботи.",
+      requiredDocs: "Що підготувати (остаточний перелік дає ваша служба реєстрації):",
+      avgPremium: "Дорослі від 26 років, усі франшизи й моделі (BAG):",
+      avgRent: "Ваш бюджет на житло:",
     },
   },
 
   bern: {
     contacts: [
       {
-        office: "Migrationsdienst des Kantons Bern (MIDI)",
-        address: "Ostermundigenstrasse 99B, 3006 Bern",
-        phone: "+41 31 633 56 11",
-        website: "be.ch/migration",
-      },
-      {
-        office: "Sozialamt Kanton Bern",
-        address: "Münstergasse 45, 3011 Bern",
-        phone: "+41 31 636 50 50",
-        website: "be.ch/sozialamt",
-      },
-      {
-        office: "Einwohnergemeinde Bern – Einwohnerdienste",
+        office: "Stadt Bern – Fremdenpolizei",
         address: "Predigergasse 5, 3011 Bern",
-        phone: "+41 31 321 61 61",
-        website: "bern.ch/einwohnerdienste",
+        phone: "+41 31 321 53 00",
+        website: "https://www.bern.ch/themen/auslanderinnen-und-auslander",
       },
       {
-        office: "Inselspital Bern – Emergency",
-        address: "Freiburgstrasse 18, 3010 Bern",
-        phone: "+41 31 632 21 11",
-        website: "insel.ch",
+        office: "Amt für Bevölkerungsdienste des Kantons Bern",
+        address: "Ostermundigenstrasse 99B, 3006 Bern",
+        phone: "+41 31 633 53 15",
+        website: "https://www.migration.sid.be.ch/de/start.html",
+      },
+      {
+        office: "Stadt Biel – Dienststelle Migration",
+        address: "Neuengasse 28, 2501 Biel/Bienne",
+        phone: "+41 32 326 12 25",
+        website: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+      },
+      {
+        office: "Stadt Thun – Migrationsdienst",
+        address: "Hofstettenstrasse 14, 3600 Thun",
+        phone: "+41 33 225 82 94",
+        website: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+      },
+      {
+        office: "Amt für Wirtschaft – Arbeitsbewilligungen",
+        address: "Laupenstrasse 22, 3008 Bern",
+        phone: "+41 31 633 55 85",
+        website: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+      },
+      {
+        office: "Kanton Bern – Ukraine / Status S",
+        address: "—",
+        phone: "—",
+        website: "http://www.be.ch/ukraine",
+      },
+      {
+        office: "Inselspital Bern",
+        address: "—",
+        phone: "—",
+        website: "https://www.insel.ch",
       },
     ],
     en: {
-      metaTitle: "Moving to Bern: Guide for Newcomers & Expats (2026)",
+      metaTitle: "Moving to Bern 2027: Registration, Permit Office & First Steps",
       metaDescription:
-        "Expat guide to moving to Bern: registration at Einwohnerdienste, MIDI migration office, health insurance (avg CHF 470/month), housing and German courses. Updated 2026.",
-      h1: "Guide for Newcomers: Bern",
+        "Moving to Bern? Register within 14 days. The cities of Bern, Biel and Thun have their own migration offices; the canton covers everyone else. Addresses, permits, insurance.",
+      h1: "Moving to Bern: Guide for Newcomers",
       intro:
-        "Bern is Switzerland's federal capital and a UNESCO World Heritage Site, known for its medieval arcades, bear parks, and unhurried pace compared to Zurich. Home to federal government institutions, international organizations, and a thriving university city atmosphere, Bern attracts both civil servants and students. Rents are below Zurich levels, making it an attractive option for newcomers.",
+        "Which office handles your permit in Canton Bern depends on your address. The cities of Bern, Biel/Bienne and Thun each run their own migration service; for the other communes the cantonal office in Ostermundigenstrasse is in charge.",
+      summaryAnswer:
+        "Register with your commune within 14 days of arriving and before you start work. If you live in the city of Bern, your permit matters go to the city's Fremdenpolizei at Predigergasse 5. Biel and Thun have their own offices too. In all other communes the cantonal Amt für Bevölkerungsdienste is responsible.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "People moving to the city of Bern or another commune in Canton Bern.",
+      jurisdiction:
+        "Communal registration, municipal or cantonal permits, federal immigration and insurance law.",
+      officialSources: [
+        {
+          name: "City of Bern — information for foreign nationals",
+          url: "https://www.bern.ch/themen/auslanderinnen-und-auslander",
+        },
+        {
+          name: "Canton Bern — migration",
+          url: "https://www.migration.sid.be.ch/de/start.html",
+        },
+        {
+          name: "SEM — working in Switzerland (14-day rule, EU/EFTA and third countries)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — cantonal immigration and employment market authorities",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — residence permits: application and renewal",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "FOPH — requirement to take out health insurance",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "FOPH — average premiums by canton, 2026 and 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "After arriving in Bern city, register at the Einwohnerdienste Bern within 14 days. If you live in a commune outside the city (e.g. Köniz, Ostermundigen, Muri bei Bern), register at that commune's Einwohnerkontrolle. Permit questions and extensions are handled separately by the Migrationsdienst des Kantons Bern (MIDI).",
-      registrationOfficeName: "Einwohnerdienste Bern",
+        "Register in the commune where you live, not where you work. Check your commune's website for the appointment system, documents and fees before you go. Köniz, Ostermundigen and Muri bei Bern are separate communes with their own registration offices.",
+      registrationOfficeName: "City of Bern – Fremdenpolizei",
       registrationOfficeAddress: "Predigergasse 5, 3011 Bern",
-      registrationOfficeWebsite: "bern.ch/einwohnerdienste",
+      registrationOfficeWebsite: "https://www.bern.ch/themen/auslanderinnen-und-auslander",
       registrationDocs: [
-        "Valid passport or national identity card",
-        "Rental contract or accommodation confirmation",
-        "Employment contract or proof of income",
-        "For Status S holders: Permit N card",
-        "Family documents: marriage certificate, children's birth certificates",
-        "Registration fee: approx. CHF 25–35",
+        "Passport; EU/EFTA citizens can use a valid national identity card",
+        "Rental contract or written housing confirmation",
+        "Employment contract or your employer's written declaration of employment",
+        "Non-EU/EFTA citizens: the permit approval or visa issued before entry",
+        "Status S holders: your S permit (Ausweis S), or the document your municipality asks for",
+        "Families: marriage certificate and children's birth certificates",
       ],
       permitLead:
-        "The Migrationsdienst des Kantons Bern (MIDI) at Ostermundigenstrasse 99B handles all residence permit processes. EU/EFTA citizens are registered at the Einwohnerdienste and their permit issued automatically. Non-EU nationals require the standard employer sponsorship and SEM federal approval process before arriving.",
-      healthPremium: "~CHF 470/month",
+        "EU/EFTA citizens need a job contract and apply for the permit at the commune where they register: up to one year of work leads to an L permit, more than one year to a B permit, and jobs under three months only have to be reported. For everyone else the Swiss employer applies first, to the cantonal Amt für Wirtschaft. SEM then has to approve, and a visa may be needed before entry. SEM says to expect six to eight weeks, longer in complex cases.",
+      healthPremium: "CHF 494.40 a month on average in 2027",
       healthSubsidyInfo:
-        "Apply for Prämienverbilligung at be.ch/praemienverbilligung. Single-person households with income up to approximately CHF 65,000/year may qualify. The Sozialversicherungsanstalt Bern processes applications. Compare premiums at priminfo.admin.ch — Telmed and HMO models with CHF 2,500 franchise can reduce the premium to around CHF 300–340/month.",
+        "The Canton Bern adult average rises from CHF 470.70 in 2026 to CHF 494.40 in 2027; young adults (19–25) pay CHF 336.70 on average and children CHF 125.80. That is slightly above the Swiss average of CHF 487.60. Your own premium depends on your municipality, age, model and deductible, which ranges from CHF 300 to CHF 2,500. Compare offers on priminfo.ch, the federal calculator. To switch insurer for 1 January, your notice must reach the old one by 30 November. Each canton sets its own income limits for premium reductions; Priminfo links to the office in charge.",
       healthHospitalNote:
-        "Main hospital: Inselspital Bern at Freiburgstrasse 18 (+41 31 632 21 11) — one of Switzerland's largest university hospitals. Lindenhofspital (+41 31 300 88 11) is another major facility. Emergency line: 144.",
+        "You have three months from taking up residence to insure yourself; cover and premiums run back to that day. After the deadline cover starts only when you sign up, and a surcharge applies. Ambulance: 144.",
       courses: [
         {
-          name: "BUAS (Berner Fachhochschule) – Deutschkurse",
-          description:
-            "German language courses for newcomers, including integration courses subsidized by the canton. bfh.ch",
+          name: "Ask the integration office first",
+          description: "Cantons and larger cities have integration offices that know which German courses are subsidised. SEM keeps the contact list on its website (Ansprechstellen für Integration).",
         },
         {
-          name: "Caritas Bern – Sprachkurse",
-          description:
-            "Free and affordable German integration courses for newcomers with low income, Status S holders, and refugees. caritas-bern.ch",
-        },
-        {
-          name: "Migros Klubschule Bern",
-          description:
-            "German courses from A1 to C1 at multiple Bern locations, from CHF 220 per course level. migros-klubschule.ch",
+          name: "Before you enrol",
+          description: "Compare level, timetable, total price with materials, childcare and cancellation terms. Ask whether the course leads to a certificate that the migration office accepts.",
         },
       ],
-      housingAvgRent: "CHF 1,400–1,800 / month",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "comparis.ch/immobilien", "immobilien.ch"],
+      housingAvgRent: "Rent + additional charges + deposit",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "comparis.ch/immobilien",
+        "flatfox.ch",
+      ],
       housingAidInfo:
-        "Bern offers more accessible housing than Zurich, though competition in the city centre is still significant. The city-run Wohnbaugenossenschaften (housing cooperatives) provide subsidized housing — long waitlists apply. For temporary housing, contact the Sozialamt Kanton Bern. Newcomers sometimes find short-term furnished rooms on Ronorp.net or Flatfox.ch.",
+        "Rents change too quickly for a fixed figure to be useful, so check current listings for the size and area you need. Budget separately for net rent, additional charges, deposit and moving costs. A usual application contains salary statements, references and a debt-register extract.",
       faq: [
         {
-          q: "Is Bern a good city for English speakers?",
-          a: "Bern is predominantly German-speaking. English proficiency is common among younger professionals and in the federal and international sector, but daily life — shops, bureaucracy, neighbours — largely operates in Bernese German. Learning High German (Hochdeutsch) is strongly recommended.",
+          q: "City of Bern or canton: which migration office is mine?",
+          a: "Go by your home address. City of Bern: Fremdenpolizei, Predigergasse 5, +41 31 321 53 00. Biel/Bienne: Neuengasse 28, +41 32 326 12 25. Thun: Hofstettenstrasse 14, +41 33 225 82 94. Everywhere else in the canton: Amt für Bevölkerungsdienste, Ostermundigenstrasse 99B, +41 31 633 53 15.",
         },
         {
-          q: "How do I commute within and around Bern?",
-          a: "Bern's public transport (Bernmobil — trams and buses) is excellent. A monthly city pass costs approx. CHF 78. The SBB mainline station (Bern Hauptbahnhof) connects to Zurich (58 min), Geneva (1h45) and Basel (55 min). S-Bahn covers suburbs. The city is also highly cycle-friendly.",
+          q: "Can I start work before I register?",
+          a: "No. EU/EFTA citizens and citizens of other countries both have to register with the commune before the first working day, and at the latest 14 days after arrival.",
         },
         {
-          q: "Are there international schools in Bern for expat families?",
-          a: "Yes — the International School of Berne (ISB) in Gümligenand the École Française de Berne are the main options. Swiss public schools teach in German but are required to accept all resident children regardless of language level — integration support is provided.",
+          q: "When should I renew my permit?",
+          a: "No earlier than three months and no later than two weeks before it expires. Whether you apply to the commune or directly to the canton depends on the canton; ch.ch shows the right address.",
         },
       ],
       blogLinks: [
@@ -935,72 +1266,111 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Address",
       colPhone: "Phone",
       colWebsite: "Website",
-      deadline: "Registration deadline: within 14 days of arrival.",
-      requiredDocs: "Required documents:",
-      avgPremium: "Average health insurance premium (2026, adult, standard):",
-      avgRent: "Average 1-room apartment rent:",
+      deadline: "Registration deadline: within 14 days of arrival and before you start work.",
+      requiredDocs: "Documents to prepare (your registration office has the final list):",
+      avgPremium: "Adults from 26, all deductibles and models (Federal Office of Public Health):",
+      avgRent: "Your housing budget:",
     },
     uk: {
-      metaTitle: "Переїзд до Берна: гід для новоприбулих 2026",
+      metaTitle: "Переїзд до Берна 2027: реєстрація і міграційна служба",
       metaDescription:
-        "Повний гід для переїзду до Берна: реєстрація в Einwohnerdienste, MIDI, медична страховка (~470 CHF/місяць), статус S, мовні курси та пошук житла.",
-      h1: "Путівник для новоприбулих: Берн",
+        "Берн: реєстрація протягом 14 днів, окремі міграційні служби міст Берн, Біль і Тун, дозволи L та B, статус S, медична страховка у 2027 році, контакти.",
+      h1: "Переїзд до Берна: гід для новоприбулих",
       intro:
-        "Берн — федеральна столиця Швейцарії та пам'ятка ЮНЕСКО, відома середньовічними аркадами та повільнішим темпом порівняно з Цюрихом. Тут розміщені федеральні урядові установи, міжнародні організації та активне університетське місто. Ціни на оренду помірніші, ніж у Цюриху, що робить Берн привабливим для новоприбулих.",
+        "Яка служба веде ваш дозвіл у кантоні Берн, залежить від адреси. Міста Берн, Біль і Тун мають власні міграційні служби, а для решти громад працює кантональна служба на Ostermundigenstrasse.",
+      summaryAnswer:
+        "Зареєструйтеся у своїй громаді протягом 14 днів після прибуття і до початку роботи. Мешканці міста Берн звертаються щодо дозволу до міської Fremdenpolizei на Predigergasse 5. Біль і Тун також мають власні служби, а для інших громад відповідає кантональне Amt für Bevölkerungsdienste.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "Люди, які переїжджають до міста Берн або іншої громади кантону.",
+      jurisdiction:
+        "Реєстрація в громаді, міські або кантональні дозволи, федеральне міграційне та страхове право.",
+      officialSources: [
+        {
+          name: "Місто Берн — інформація для іноземців",
+          url: "https://www.bern.ch/themen/auslanderinnen-und-auslander",
+        },
+        {
+          name: "Кантон Берн — міграція",
+          url: "https://www.migration.sid.be.ch/de/start.html",
+        },
+        {
+          name: "Кантон Берн — Україна",
+          url: "http://www.be.ch/ukraine",
+        },
+        {
+          name: "SEM — робота у Швейцарії (правило 14 днів, ЄС/ЄАВТ і треті країни)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — адреси кантональних міграційних і трудових служб",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — дозволи на проживання: заява і продовження",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "BAG — обов'язок оформити медичне страхування",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "BAG — середні премії за кантонами, 2026 і 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Після переїзду до Берна реєструйтесь в Einwohnerdienste Bern протягом 14 днів. Якщо ви живете в передмісті (Кьоніц, Остермундіген, Мурі-бай-Берн) — реєструйтесь у місцевому Einwohnerkontrolle тієї общини. Питання дозволів — у MIDI.",
-      registrationOfficeName: "Einwohnerdienste Bern",
+        "Реєструйтеся в громаді, де ви живете, а не де працюєте. Спершу перевірте на її сайті запис, перелік документів і збори. Кьоніц, Остермундіген і Мурі-бай-Берн — окремі громади з власними службами реєстрації.",
+      registrationOfficeName: "Місто Берн – Fremdenpolizei",
       registrationOfficeAddress: "Predigergasse 5, 3011 Bern",
-      registrationOfficeWebsite: "bern.ch/einwohnerdienste",
+      registrationOfficeWebsite: "https://www.bern.ch/themen/auslanderinnen-und-auslander",
       registrationDocs: [
-        "Дійсний паспорт або посвідчення особи",
-        "Договір оренди або підтвердження адреси",
-        "Трудовий договір або підтвердження доходу",
-        "Для власників статусу S: картка N",
-        "Документи сім'ї: свідоцтво про шлюб, свідоцтва про народження дітей",
-        "Реєстраційний збір: ~CHF 25–35",
+        "Паспорт; громадяни ЄС/ЄАВТ можуть подати чинне посвідчення особи",
+        "Договір оренди або письмове підтвердження житла",
+        "Трудовий договір або письмове підтвердження роботодавця про роботу",
+        "Громадяни країн поза ЄС/ЄАВТ: погодження дозволу або віза, отримані до в'їзду",
+        "Для власників статусу S: посвідчення S (Ausweis S) або документ, який просить громада",
+        "Для сімей: свідоцтво про шлюб і свідоцтва про народження дітей",
       ],
       permitLead:
-        "Migrationsdienst des Kantons Bern (MIDI) займається питаннями дозволів. Громадяни ЄС/ЄЕФТ з трудовим договором отримують дозвіл B автоматично. Для громадян поза ЄС потрібне спонсорство роботодавця та дозвіл SEM.",
+        "Громадянам ЄС/ЄАВТ потрібен трудовий договір; заяву на дозвіл подають у громаді під час реєстрації. Для роботи до одного року видають дозвіл L, понад рік — дозвіл B, а роботу до трьох місяців достатньо повідомити онлайн. Для громадян інших країн спершу заяву подає швейцарський роботодавець — до кантонального Amt für Wirtschaft. Потім її погоджує SEM, і перед в'їздом може знадобитися віза. За даними SEM, розгляд зазвичай триває шість–вісім тижнів, у складних випадках довше.",
       permitStatusSNote:
-        "Власники статусу S реєструються в Einwohnerdienste, пред'являючи картку N. Для питань виплат — Sozialamt Kanton Bern. Детальніше про статус S — у нашому гіді.",
-      healthPremium: "~470 CHF/місяць",
+        "Документ людини зі статусом S — посвідчення S (Ausweis S), а не N: посвідчення N отримують шукачі притулку. Федеральна рада продовжила статус S до 4 березня 2028 року. Інформацію для українців кантон публікує на be.ch/ukraine.",
+      healthPremium: "У середньому 494,40 CHF/місяць у 2027 році",
       healthSubsidyInfo:
-        "Заявка на Prämienverbilligung — на be.ch/praemienverbilligung. Право мають одинокі особи з доходом до ~CHF 65 000/рік. Порівнюйте тарифи на priminfo.admin.ch. Модель Telmed або HMO з франшизою CHF 2 500 знизить премію до ~CHF 300–340 на місяць.",
+        "Середня премія дорослого в кантоні Берн зростає з 470,70 CHF у 2026 році до 494,40 CHF у 2027 році; молоді дорослі (19–25 років) платять у середньому 336,70 CHF, діти — 125,80 CHF. Це трохи вище за середній показник Швейцарії (487,60 CHF). Ваша премія залежить від громади, віку, моделі та франшизи (від 300 до 2500 CHF). Порівнюйте пропозиції на priminfo.ch. Щоб змінити страхову з 1 січня, лист про розірвання має надійти до неї не пізніше 30 листопада. Межі доходу для субсидії на премії встановлює кожен кантон; контакт потрібної служби є на Priminfo.",
       healthHospitalNote:
-        "Головна лікарня: Inselspital Bern, Freiburgstrasse 18 (тел: +41 31 632 21 11). Швидка допомога: 144.",
+        "Застрахуватися потрібно протягом трьох місяців після переїзду; страхування і премії діють від дня поселення. Після цього строку захист починається лише з дня оформлення, і додається надбавка. Швидка допомога: 144.",
       courses: [
         {
-          name: "Caritas Bern – Sprachkurse",
-          description:
-            "Безкоштовні курси для власників статусу S, біженців та малозабезпечених. caritas-bern.ch",
+          name: "Спершу запитайте в інтеграційній службі",
+          description: "Кантони й великі міста мають інтеграційні служби, які знають, які курси німецької субсидуються. Перелік контактів є на сайті SEM (Ansprechstellen für Integration).",
         },
         {
-          name: "BUAS – Deutschkurse",
-          description:
-            "Курси інтеграції, субсидовані кантоном. bfh.ch",
-        },
-        {
-          name: "Migros Klubschule Bern",
-          description: "Від A1 до C1, від CHF 220 за рівень, кілька локацій у місті. migros-klubschule.ch",
+          name: "Перед записом на курс",
+          description: "Порівняйте рівень, розклад, повну ціну з матеріалами, догляд за дітьми та умови скасування. Запитайте, чи дає курс сертифікат, який приймає міграційна служба.",
         },
       ],
-      housingAvgRent: "CHF 1 400–1 800 / місяць",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "flatfox.ch", "ronorp.net"],
+      housingAvgRent: "Оренда + додаткові витрати + депозит",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "comparis.ch/immobilien",
+        "flatfox.ch",
+      ],
       housingAidInfo:
-        "Берн доступніший за Цюрих та Женеву. Субсидоване житло від Wohnbaugenossenschaften — черга кілька років. Для тимчасового житла — Sozialamt Kanton Bern. Кімнати та квартири на короткий термін — Ronorp.net та Flatfox.ch.",
+        "Ціни на оренду швидко змінюються, тому дивіться актуальні оголошення для потрібного розміру й району. Окремо порахуйте чисту оренду, додаткові витрати, депозит і переїзд. До заявки зазвичай додають довідки про зарплату, рекомендації та витяг із реєстру боргів.",
       faq: [
         {
-          q: "Чи є в Берні велика українська спільнота?",
-          a: "Так. У Берні та регіоні є кілька організацій підтримки для українців: Caritas Bern, HEKS та федеральні соціальні служби. Telegram-групи 'Українці Берн' та 'Українці Швейцарія' допомагають з практичними питаннями.",
+          q: "Місто Берн чи кантон: яка міграційна служба моя?",
+          a: "Дивіться на домашню адресу. Місто Берн: Fremdenpolizei, Predigergasse 5, +41 31 321 53 00. Біль: Neuengasse 28, +41 32 326 12 25. Тун: Hofstettenstrasse 14, +41 33 225 82 94. Решта кантону: Amt für Bevölkerungsdienste, Ostermundigenstrasse 99B, +41 31 633 53 15.",
         },
         {
-          q: "Як пересуватися між Берном та іншими містами?",
-          a: "Залізниця SBB — основний вид транспорту. Цюрих — 58 хвилин, Женева — 1 год 45 хв, Базель — 55 хвилин. Місячний квиток Bernmobil на місто — ~CHF 78. S-Bahn охоплює передмістя.",
+          q: "Чи можна почати роботу до реєстрації?",
+          a: "Ні. І громадяни ЄС/ЄАВТ, і громадяни інших країн спершу реєструються в громаді, не пізніше ніж через 14 днів після прибуття.",
         },
         {
-          q: "Де в Берні знайти англомовного лікаря?",
-          a: "Inselspital Bern має міжнародний відділ з англомовними лікарями. Для пошуку GP — Zuweiser.ch або ärzte.ch з фільтром 'English'. Багато лікарів у центрі Берна розмовляють англійською.",
+          q: "Коли подавати заяву на продовження дозволу?",
+          a: "Не раніше ніж за три місяці й не пізніше ніж за два тижні до закінчення строку. Куди подавати, до громади чи одразу до кантону, залежить від кантону: потрібну адресу показує ch.ch.",
         },
       ],
       blogLinks: [
@@ -1030,114 +1400,142 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Адреса",
       colPhone: "Телефон",
       colWebsite: "Сайт",
-      deadline: "Строк реєстрації: протягом 14 днів після переїзду.",
-      requiredDocs: "Необхідні документи:",
-      avgPremium: "Середня премія медичного страхування (2026, дорослий, стандарт):",
-      avgRent: "Середня оренда однокімнатної квартири:",
+      deadline: "Строк реєстрації: протягом 14 днів після прибуття і до початку роботи.",
+      requiredDocs: "Що підготувати (остаточний перелік дає ваша служба реєстрації):",
+      avgPremium: "Дорослі від 26 років, усі франшизи й моделі (BAG):",
+      avgRent: "Ваш бюджет на житло:",
     },
   },
 
   vaud: {
     contacts: [
       {
+        office: "Ville de Lausanne – Service du contrôle des habitants",
+        address: "Rue du Port-Franc 18, 1002 Lausanne",
+        phone: "+41 21 315 31 33",
+        website: "https://www.lausanne.ch",
+      },
+      {
         office: "Service de la population (SPOP)",
         address: "Avenue de Beaulieu 19, 1014 Lausanne",
-        phone: "+41 21 316 41 11",
-        website: "vd.ch/spop",
+        phone: "+41 21 316 46 46",
+        website: "https://www.vd.ch/spop",
       },
       {
-        office: "Service social Lausanne",
-        address: "Avenue Jomini 14, 1004 Lausanne",
-        phone: "+41 21 315 75 75",
-        website: "lausanne.ch/social",
+        office: "Direction générale de l'emploi et du marché du travail (DGEM)",
+        address: "Rue Caroline 11, 1014 Lausanne",
+        phone: "+41 21 316 60 00",
+        website: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
       },
       {
-        office: "Contrôle des habitants Lausanne",
-        address: "Place de la Riponne 10, 1014 Lausanne",
-        phone: "+41 21 315 33 00",
-        website: "lausanne.ch/habitant",
-      },
-      {
-        office: "Centre Hospitalier Universitaire Vaudois (CHUV)",
-        address: "Rue du Bugnon 46, 1011 Lausanne",
-        phone: "+41 21 314 11 11",
-        website: "chuv.ch",
+        office: "Centre hospitalier universitaire vaudois (CHUV)",
+        address: "—",
+        phone: "—",
+        website: "https://www.chuv.ch",
       },
     ],
     en: {
-      metaTitle: "Moving to Vaud (Lausanne): Guide for Newcomers & Expats (2026)",
+      metaTitle: "Moving to Lausanne (Vaud) 2027: Registration & Permits",
       metaDescription:
-        "Complete expat guide to moving to Vaud and Lausanne: SPOP registration, B permit, health insurance (~CHF 500/month), French courses, Lake Geneva housing. 2026.",
-      h1: "Guide for Newcomers: Vaud (Lausanne)",
+        "Moving to Lausanne? Register at the Contrôle des habitants, Rue du Port-Franc 18, within 14 days. Permits via SPOP, documents, health insurance costs for 2027.",
+      h1: "Moving to Vaud and Lausanne: Guide for Newcomers",
       intro:
-        "Vaud is a large, French-speaking canton on the shores of Lake Geneva, with Lausanne as its vibrant capital. Lausanne hosts the International Olympic Committee (IOC), the Court of Arbitration for Sport, several major international companies, and the prestigious EPFL (École Polytechnique Fédérale de Lausanne). The canton offers stunning lake and mountain scenery, a dynamic cultural scene, and a more relaxed pace than Geneva — at somewhat lower cost.",
+        "In Vaud you register with your commune, and the cantonal Service de la population (SPOP) decides on permits. In Lausanne the registration office is the Contrôle des habitants at Rue du Port-Franc 18. Offices work in French.",
+      summaryAnswer:
+        "Register with your commune within 14 days of arriving and before you start work. In Lausanne that is the Contrôle des habitants, Rue du Port-Franc 18. The canton's SPOP is responsible for residence permits. Basic health insurance is due within three months.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "People moving to Lausanne or another commune in Canton Vaud.",
+      jurisdiction: "Communal registration, cantonal permits (SPOP), federal immigration and insurance law.",
+      officialSources: [
+        {
+          name: "Canton of Vaud — Service de la population (SPOP)",
+          url: "https://www.vd.ch/spop",
+        },
+        {
+          name: "SEM — working in Switzerland (14-day rule, EU/EFTA and third countries)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — cantonal immigration and employment market authorities",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — residence permits: application and renewal",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "FOPH — requirement to take out health insurance",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "FOPH — average premiums by canton, 2026 and 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Newcomers to Lausanne register at the Contrôle des habitants within 14 days of arriving. Other Vaud communes have their own offices — check your commune's website. The Service de la population (SPOP) at Avenue de Beaulieu 19 in Lausanne handles all cantonal permit matters, renewals, and status changes.",
+        "Register in the commune where you live. Renens, Prilly, Pully and Morges are separate communes, so a Lausanne postal area does not mean you register in Lausanne. Check opening hours, documents and fees on your commune's website before you go.",
       registrationOfficeName: "Contrôle des habitants de Lausanne",
-      registrationOfficeAddress: "Place de la Riponne 10, 1014 Lausanne",
-      registrationOfficeWebsite: "lausanne.ch/habitant",
+      registrationOfficeAddress: "Rue du Port-Franc 18, 1002 Lausanne",
+      registrationOfficeWebsite: "https://www.lausanne.ch",
       registrationDocs: [
-        "Valid passport (non-EU) or national ID card (EU/EFTA)",
-        "Rental contract or written accommodation confirmation",
-        "Employment contract (for B permit)",
-        "For Status S holders: Permit N card",
-        "Family documents: marriage certificate, children's birth certificates",
-        "Registration fee: approx. CHF 20–40",
+        "Passport; EU/EFTA citizens can use a valid national identity card",
+        "Rental contract or written housing confirmation",
+        "Employment contract or your employer's written declaration of employment",
+        "Non-EU/EFTA citizens: the permit approval or visa issued before entry",
+        "Status S holders: your S permit (Ausweis S), or the document your municipality asks for",
+        "Families: marriage certificate and children's birth certificates",
       ],
       permitLead:
-        "All residence permit processing for Vaud canton is handled by the Service de la population (SPOP). EU/EFTA citizens with a valid employment contract register at the Contrôle des habitants and receive a B permit. Non-EU nationals require the standard federal sponsorship process. SPOP also handles extensions, family reunification, and changes of cantonal status.",
-      healthPremium: "~CHF 500/month",
+        "EU/EFTA citizens need a job contract and apply for the permit at the commune where they register: up to one year of work leads to an L permit, more than one year to a B permit, and jobs under three months only have to be reported. For everyone else the Swiss employer applies first, to the cantonal employment authority DGEM. SEM then has to approve, and a visa may be needed before entry. SEM says to expect six to eight weeks, longer in complex cases.",
+      healthPremium: "CHF 543.50 a month on average in 2027",
       healthSubsidyInfo:
-        "Apply for Subsides d'assurance maladie (premium reductions) at vd.ch/subsides. Vaud has relatively generous income thresholds — a single person earning up to approx. CHF 60,000/year may qualify. The Service des assurances sociales et de l'hébergement (SASH) administers subsidies. Compare premiums at priminfo.admin.ch — Telmed models in Vaud save approximately 20–25% vs. standard.",
+        "The Vaud adult average rises from CHF 526.60 in 2026 to CHF 543.50 in 2027; young adults (19–25) pay CHF 382.10 on average and children CHF 146.30. That is above the Swiss average of CHF 487.60. Your own premium depends on your municipality, age, model and deductible, which ranges from CHF 300 to CHF 2,500. Compare offers on priminfo.ch, the federal calculator. To switch insurer for 1 January, your notice must reach the old one by 30 November. Each canton sets its own income limits for premium reductions; Priminfo links to the office in charge.",
       healthHospitalNote:
-        "Main hospital: CHUV (Centre Hospitalier Universitaire Vaudois) at Rue du Bugnon 46 (+41 21 314 11 11) — one of Switzerland's five university hospitals. Clinique Bois-Cerf and Clinique Cecil are major private facilities in Lausanne. Emergency line: 144.",
+        "You have three months from taking up residence to insure yourself; cover and premiums run back to that day. After the deadline cover starts only when you sign up, and a surcharge applies. Ambulance: 144.",
       courses: [
         {
-          name: "ÉLAN – Cours de français",
-          description:
-            "Free French integration courses for permit holders and Status S residents in the Vaud region. Various levels, mornings and afternoons. elan-vd.ch",
+          name: "Ask the integration office first",
+          description: "Cantons and larger cities have integration offices that know which French courses are subsidised. SEM keeps the contact list on its website (Ansprechstellen für Integration).",
         },
         {
-          name: "Lire et Écrire Vaud",
-          description:
-            "French literacy and integration courses for newcomers with basic language skills. Free for qualified participants. lire-et-ecrire.ch/vaud",
-        },
-        {
-          name: "OSEO Vaud – Intégration",
-          description:
-            "French courses and professional integration support for migrants. Priority for Status S holders and permit holders. oseo-vd.ch",
+          name: "Before you enrol",
+          description: "Compare level, timetable, total price with materials, childcare and cancellation terms. Ask whether the course leads to a certificate that the migration office accepts.",
         },
       ],
-      housingAvgRent: "CHF 1,600–2,000 / month (Lausanne)",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "anibis.ch", "Facebook: 'Lausanne Logements'"],
+      housingAvgRent: "Rent + additional charges + deposit",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "anibis.ch",
+      ],
       housingAidInfo:
-        "Lausanne's housing market is competitive but less extreme than Geneva. Suburban communes like Renens, Prilly, Crissier, and Morges offer lower rents (CHF 1,400–1,700) with excellent tram and bus connections to Lausanne. Students can try EPFL housing or Unigestion residences. For emergency housing support, contact the Service social Lausanne.",
+        "Rents change too quickly for a fixed figure to be useful, so check current listings for the size and area you need. Budget separately for net rent, additional charges, deposit and moving costs. A usual application contains salary statements, references and a debt-register extract.",
       faq: [
         {
-          q: "Do I need to speak French to live in Vaud?",
-          a: "French is the official language of Vaud. English is widely spoken in international organizations, EPFL/UNIL, and tourism-related work, but daily life — administration, shopping, neighbours, local jobs — operates in French. Investing in French from day one is essential for integration.",
+          q: "Where do I register in Lausanne?",
+          a: "At the Service du contrôle des habitants, Rue du Port-Franc 18, 1002 Lausanne, phone +41 21 315 31 33. The deadline is 14 days after arrival, and you have to register before you start work.",
         },
         {
-          q: "What is the IOC and how does working there affect my permit?",
-          a: "The International Olympic Committee headquartered in Lausanne employs internationally recruited staff who typically receive a legitimation card from the Swiss DFAE rather than a standard permit. If you are locally recruited at an IOC-adjacent company, a standard B permit applies.",
+          q: "What does SPOP do?",
+          a: "SPOP is the cantonal population office at Avenue de Beaulieu 19 in Lausanne. It is Vaud's migration authority for residence permits. Your commune takes your registration; SPOP decides on the permit.",
         },
         {
-          q: "How is transport between Lausanne and Geneva?",
-          a: "Lausanne to Geneva by direct IC train takes 33–40 minutes. The TL (Lausanne public transit) monthly pass costs approx. CHF 76. The M1 and M2 metro lines connect the lake area to the university and train station. Many Vaud residents work in Geneva and commute daily.",
+          q: "When should I renew my permit?",
+          a: "No earlier than three months and no later than two weeks before it expires. Whether you apply to the commune or directly to the canton depends on the canton; ch.ch shows the right address.",
         },
       ],
       blogLinks: [
         {
-          href: "/en/blog/moving-to-geneva-guide",
-          label: "Moving to Geneva: The Complete Expat Guide (2026)",
+          href: "/en/blog/how-to-register-switzerland",
+          label: "How to register in Switzerland as a foreigner",
         },
         {
-          href: "/en/blog/how-to-register-switzerland",
-          label: "How to Register in Switzerland as a Foreigner",
+          href: "/en/blog/moving-to-geneva-guide",
+          label: "Moving to Geneva: housing, transport and living across the border",
         },
         {
           href: "/en/blog/swiss-tax-return-2026",
-          label: "Swiss Tax Return 2026: Complete Guide for Expats",
+          label: "Swiss tax return: deadlines and withholding tax",
         },
       ],
       sectionRegistration: "First Steps After Arrival",
@@ -1153,73 +1551,106 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Address",
       colPhone: "Phone",
       colWebsite: "Website",
-      deadline: "Registration deadline: within 14 days of arrival.",
-      requiredDocs: "Required documents:",
-      avgPremium: "Average health insurance premium (2026, adult, standard):",
-      avgRent: "Average 1-room apartment rent in Lausanne:",
+      deadline: "Registration deadline: within 14 days of arrival and before you start work.",
+      requiredDocs: "Documents to prepare (your registration office has the final list):",
+      avgPremium: "Adults from 26, all deductibles and models (Federal Office of Public Health):",
+      avgRent: "Your housing budget:",
     },
     uk: {
-      metaTitle: "Переїзд до Во (Лозанна): гід для новоприбулих 2026",
+      metaTitle: "Переїзд до Лозанни (кантон Во) 2027: реєстрація, дозвіл",
       metaDescription:
-        "Повний гід для переїзду до кантону Во та Лозанни: реєстрація в SPOP, дозвіл B, медична страховка (~500 CHF/міс), статус S, курси французької та житло.",
-      h1: "Путівник для новоприбулих: Кантон Во (Лозанна)",
+        "Лозанна: реєстрація в Contrôle des habitants, Rue du Port-Franc 18, протягом 14 днів, дозволи через SPOP, статус S, медична страховка у 2027 році.",
+      h1: "Переїзд до кантону Во й Лозанни: гід для новоприбулих",
       intro:
-        "Кантон Во — великий франкомовний кантон на берегах Женевського озера з Лозанною як столицею. Тут розміщені Міжнародний олімпійський комітет (МОК), EPFL та низка великих міжнародних компаній. Кантон пропонує чудові краєвиди та динамічне культурне життя при дещо нижчих витратах, ніж у Женеві.",
+        "У кантоні Во ви реєструєтеся у своїй громаді, а рішення про дозволи ухвалює кантональна служба SPOP. У Лозанні реєстрацією займається Contrôle des habitants на Rue du Port-Franc 18. Установи працюють французькою.",
+      summaryAnswer:
+        "Зареєструйтеся у своїй громаді протягом 14 днів після прибуття і до початку роботи. У Лозанні це Contrôle des habitants, Rue du Port-Franc 18. За дозволи на проживання відповідає кантональна служба SPOP. Медичну страховку оформлюють протягом трьох місяців.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "Люди, які переїжджають до Лозанни або іншої громади кантону Во.",
+      jurisdiction:
+        "Реєстрація в громаді, кантональні дозволи (SPOP), федеральне міграційне та страхове право.",
+      officialSources: [
+        {
+          name: "Кантон Во — Service de la population (SPOP)",
+          url: "https://www.vd.ch/spop",
+        },
+        {
+          name: "Кантон Во — Україна, статус S",
+          url: "https://www.vd.ch/toutes-les-actualites/ukraine-obtenir-le-statut-de-protection-s-senregistrer-dans-un-cfa-accueillir-une-personne-migrante-faire-du-benevolat-securite-de-la-population-etc/",
+        },
+        {
+          name: "SEM — робота у Швейцарії (правило 14 днів, ЄС/ЄАВТ і треті країни)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — адреси кантональних міграційних і трудових служб",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — дозволи на проживання: заява і продовження",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "BAG — обов'язок оформити медичне страхування",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "BAG — середні премії за кантонами, 2026 і 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Новоприбулі до Лозанни реєструються в Contrôle des habitants протягом 14 днів. В інших общинах Во — у відповідних комунальних офісах. SPOP (Service de la population) в Лозанні займається всіма питаннями кантональних дозволів.",
+        "Реєструйтеся в громаді, де ви живете. Ренан, Прії, Пюї та Морж — окремі громади, тож мешканці передмість реєструються не в Лозанні. Години роботи, документи та збори перевірте на сайті своєї громади.",
       registrationOfficeName: "Contrôle des habitants de Lausanne",
-      registrationOfficeAddress: "Place de la Riponne 10, 1014 Lausanne",
-      registrationOfficeWebsite: "lausanne.ch/habitant",
+      registrationOfficeAddress: "Rue du Port-Franc 18, 1002 Lausanne",
+      registrationOfficeWebsite: "https://www.lausanne.ch",
       registrationDocs: [
-        "Дійсний паспорт (не ЄС) або посвідчення особи (ЄС/ЄЕФТ)",
-        "Договір оренди або підтвердження адреси",
-        "Трудовий договір (для дозволу B)",
-        "Для власників статусу S: картка N",
-        "Документи сім'ї: свідоцтво про шлюб, свідоцтва дітей",
-        "Реєстраційний збір: ~CHF 20–40",
+        "Паспорт; громадяни ЄС/ЄАВТ можуть подати чинне посвідчення особи",
+        "Договір оренди або письмове підтвердження житла",
+        "Трудовий договір або письмове підтвердження роботодавця про роботу",
+        "Громадяни країн поза ЄС/ЄАВТ: погодження дозволу або віза, отримані до в'їзду",
+        "Для власників статусу S: посвідчення S (Ausweis S) або документ, який просить громада",
+        "Для сімей: свідоцтво про шлюб і свідоцтва про народження дітей",
       ],
       permitLead:
-        "Дозволи в кантоні Во видає SPOP. Громадяни ЄС/ЄЕФТ з трудовим договором реєструються в Contrôle des habitants і отримують дозвіл B. Для громадян поза ЄС — стандартна федеральна процедура спонсорства.",
+        "Громадянам ЄС/ЄАВТ потрібен трудовий договір; заяву на дозвіл подають у громаді під час реєстрації. Для роботи до одного року видають дозвіл L, понад рік — дозвіл B, а роботу до трьох місяців достатньо повідомити онлайн. Для громадян інших країн спершу заяву подає швейцарський роботодавець — до кантональної служби зайнятості DGEM. Потім її погоджує SEM, і перед в'їздом може знадобитися віза. За даними SEM, розгляд зазвичай триває шість–вісім тижнів, у складних випадках довше.",
       permitStatusSNote:
-        "Власники статусу S реєструються в Contrôle des habitants та звертаються до SASH або Service social для підтримки. Детальніше — у нашому гіді по статусу S.",
-      healthPremium: "~500 CHF/місяць",
+        "Документ людини зі статусом S — посвідчення S (Ausweis S), а не N: посвідчення N отримують шукачі притулку. Федеральна рада продовжила статус S до 4 березня 2028 року. Актуальну інформацію для українців кантон публікує на vd.ch.",
+      healthPremium: "У середньому 543,50 CHF/місяць у 2027 році",
       healthSubsidyInfo:
-        "Заявка на субсидії (Subsides d'assurance maladie) — на vd.ch/subsides. Во пропонує щедрі субсидії: одинокі особи з доходом до ~CHF 60 000/рік можуть мати право. Для економії: модель Telmed на priminfo.admin.ch зменшить премію на 20–25%.",
+        "Середня премія дорослого в кантоні Во зростає з 526,60 CHF у 2026 році до 543,50 CHF у 2027 році; молоді дорослі (19–25 років) платять у середньому 382,10 CHF, діти — 146,30 CHF. Це вище за середній показник Швейцарії (487,60 CHF). Ваша премія залежить від громади, віку, моделі та франшизи (від 300 до 2500 CHF). Порівнюйте пропозиції на priminfo.ch. Щоб змінити страхову з 1 січня, лист про розірвання має надійти до неї не пізніше 30 листопада. Межі доходу для субсидії на премії встановлює кожен кантон; контакт потрібної служби є на Priminfo.",
       healthHospitalNote:
-        "Головна лікарня: CHUV (Centre Hospitalier Universitaire Vaudois), Rue du Bugnon 46 (тел: +41 21 314 11 11). Швидка допомога: 144.",
+        "Застрахуватися потрібно протягом трьох місяців після переїзду; страхування і премії діють від дня поселення. Після цього строку захист починається лише з дня оформлення, і додається надбавка. Швидка допомога: 144.",
       courses: [
         {
-          name: "ÉLAN – Cours de français",
-          description:
-            "Безкоштовні курси французької для власників дозволів та статусу S у кантоні Во. elan-vd.ch",
+          name: "Спершу запитайте в інтеграційній службі",
+          description: "Кантони й великі міста мають інтеграційні служби, які знають, які курси французької субсидуються. Перелік контактів є на сайті SEM (Ansprechstellen für Integration).",
         },
         {
-          name: "OSEO Vaud – Intégration",
-          description:
-            "Курси французької та підтримка у пошуку роботи для мігрантів. Пріоритет для власників статусу S. oseo-vd.ch",
-        },
-        {
-          name: "Lire et Écrire Vaud",
-          description:
-            "Курси французької грамотності та інтеграції. Безкоштовно для eligible учасників. lire-et-ecrire.ch/vaud",
+          name: "Перед записом на курс",
+          description: "Порівняйте рівень, розклад, повну ціну з матеріалами, догляд за дітьми та умови скасування. Запитайте, чи дає курс сертифікат, який приймає міграційна служба.",
         },
       ],
-      housingAvgRent: "CHF 1 600–2 000 / місяць (Лозанна)",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "anibis.ch", "Facebook: 'Lausanne Logements'"],
+      housingAvgRent: "Оренда + додаткові витрати + депозит",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "anibis.ch",
+      ],
       housingAidInfo:
-        "Лозанна менш напружена, ніж Женева. Передмістя Ренан, Прій, Кріс'є та Морж пропонують нижчі ціни (CHF 1 400–1 700) з хорошим транспортом до центру. Для тимчасового житла — Service social Lausanne.",
+        "Ціни на оренду швидко змінюються, тому дивіться актуальні оголошення для потрібного розміру й району. Окремо порахуйте чисту оренду, додаткові витрати, депозит і переїзд. До заявки зазвичай додають довідки про зарплату, рекомендації та витяг із реєстру боргів.",
       faq: [
         {
-          q: "Чи обов'язково знати французьку для проживання у Во?",
-          a: "Так. Французька — офіційна мова кантону. У міжнародних організаціях та EPFL англійська поширена, але щоденне життя — адміністрація, магазини, сусіди — французьке. Мовні курси бажано розпочати одразу після приїзду.",
+          q: "Де зареєструватися в Лозанні?",
+          a: "У Service du contrôle des habitants, Rue du Port-Franc 18, 1002 Lausanne, телефон +41 21 315 31 33. Строк — 14 днів після прибуття; зареєструватися потрібно до початку роботи.",
         },
         {
-          q: "Як добратися з Лозанни до Женеви?",
-          a: "Прямим IC-потягом — 33–40 хвилин. Місячний квиток TL (Лозаннський транспорт) — ~CHF 76. Метро M2 з'єднує берег озера з вокзалом та університетом.",
+          q: "Чим займається SPOP?",
+          a: "SPOP (Avenue de Beaulieu 19, Лозанна) — міграційна служба кантону Во, яка вирішує питання дозволів на проживання. Реєстрацію приймає громада, рішення про дозвіл ухвалює SPOP.",
         },
         {
-          q: "Де шукати підтримку для українців у Лозанні та кантоні Во?",
-          a: "OSEO Vaud та Caritas Vaud надають підтримку власникам статусу S. ÉLAN пропонує безкоштовні курси французької. Telegram-спільноти 'Українці Лозанна' та 'Українці Швейцарія' активно обмінюються порадами.",
+          q: "Коли подавати заяву на продовження дозволу?",
+          a: "Не раніше ніж за три місяці й не пізніше ніж за два тижні до закінчення строку. Куди подавати, до громади чи одразу до кантону, залежить від кантону: потрібну адресу показує ch.ch.",
         },
       ],
       blogLinks: [
@@ -1249,100 +1680,139 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Адреса",
       colPhone: "Телефон",
       colWebsite: "Сайт",
-      deadline: "Строк реєстрації: протягом 14 днів після переїзду.",
-      requiredDocs: "Необхідні документи:",
-      avgPremium: "Середня премія медичного страхування (2026, дорослий, стандарт):",
-      avgRent: "Середня оренда однокімнатної квартири у Лозанні:",
+      deadline: "Строк реєстрації: протягом 14 днів після прибуття і до початку роботи.",
+      requiredDocs: "Що підготувати (остаточний перелік дає ваша служба реєстрації):",
+      avgPremium: "Дорослі від 26 років, усі франшизи й моделі (BAG):",
+      avgRent: "Ваш бюджет на житло:",
     },
   },
 
   lucerne: {
     contacts: [
       {
-        office: "Dienststelle Asyl- und Flüchtlingswesen (DAF)",
-        address: "Morgartenstrasse 3, 6002 Luzern",
-        phone: "+41 41 228 70 60",
-        website: "lu.ch/asyl",
+        office: "Amt für Migration des Kantons Luzern",
+        address: "Fruttstrasse 15, 6002 Luzern",
+        phone: "+41 41 228 77 80",
+        website: "http://www.migration.lu.ch/",
       },
       {
-        office: "Dienststelle Soziales und Gesellschaft (DISG)",
-        address: "Rösslimattstrasse 37, 6002 Luzern",
-        phone: "+41 41 228 68 00",
-        website: "lu.ch/soziales",
+        office: "Einwohnerdienste Stadt Luzern",
+        address: "—",
+        phone: "—",
+        website: "https://www.stadtluzern.ch",
       },
       {
-        office: "Einwohnerkontrolle Stadt Luzern",
-        address: "Hirschengraben 17, 6002 Luzern",
-        phone: "+41 41 208 81 81",
-        website: "stadtluzern.ch/einwohner",
+        office: "WAS wira Luzern – Arbeitsbewilligungen",
+        address: "Bürgenstrasse 12, 6002 Luzern",
+        phone: "+41 41 209 14 45",
+        website: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
       },
       {
-        office: "Luzerner Kantonsspital (LUKS) – Emergency",
-        address: "Spitalstrasse 1, 6000 Luzern 16",
-        phone: "+41 41 205 11 11",
-        website: "luks.ch",
+        office: "Dienststelle Asyl- und Flüchtlingswesen (DAF) – Status S",
+        address: "—",
+        phone: "—",
+        website: "https://daf.lu.ch/Ukraine_Informationen/",
+      },
+      {
+        office: "Luzerner Kantonsspital (LUKS)",
+        address: "—",
+        phone: "—",
+        website: "https://www.luks.ch",
       },
     ],
     en: {
-      metaTitle: "Moving to Lucerne: Guide for Newcomers & Expats (2026)",
+      metaTitle: "Moving to Lucerne 2027: Registration, Permits & Contacts",
       metaDescription:
-        "Expat guide to moving to Lucerne: registration at Einwohnerkontrolle, DAF migration office, health insurance (~CHF 430/month — one of lowest in Switzerland), housing and German courses. 2026.",
-      h1: "Guide for Newcomers: Lucerne",
+        "Moving to Lucerne? Register with your commune within 14 days. Permits: Amt für Migration, Fruttstrasse 15. Documents, health insurance costs for 2027 and Status S contacts.",
+      h1: "Moving to Lucerne: Guide for Newcomers",
       intro:
-        "Lucerne is one of Switzerland's most beautiful cities, set on the shores of Lake Lucerne surrounded by the Alps. It combines a thriving tourism economy with a growing service sector, and is conveniently central — equidistant from Zurich, Bern, and Basel. Health insurance premiums here are among the lowest in Switzerland, and rents are more moderate than in the major cities, making it an attractive option for budget-conscious newcomers.",
+        "In Canton Lucerne your commune registers you and the cantonal Amt für Migration at Fruttstrasse 15 handles residence permits. People with protection status S deal with a different cantonal office, the DAF.",
+      summaryAnswer:
+        "Register with your commune within 14 days of arriving and before you start work. Residence permits are the job of the Amt für Migration, Fruttstrasse 15, 6002 Luzern. For Status S questions the canton's DAF is the contact. Basic health insurance is due within three months.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "People moving to the city of Lucerne or another commune in the canton.",
+      jurisdiction: "Communal registration, cantonal permits, federal immigration and insurance law.",
+      officialSources: [
+        {
+          name: "Canton Lucerne — Amt für Migration",
+          url: "http://www.migration.lu.ch/",
+        },
+        {
+          name: "Canton Lucerne — information on Ukraine and Status S",
+          url: "https://daf.lu.ch/Ukraine_Informationen/",
+        },
+        {
+          name: "SEM — working in Switzerland (14-day rule, EU/EFTA and third countries)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — cantonal immigration and employment market authorities",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — residence permits: application and renewal",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "FOPH — requirement to take out health insurance",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "FOPH — average premiums by canton, 2026 and 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Newcomers to Lucerne city register at the Einwohnerkontrolle Stadt Luzern within 14 days. For other communes in the canton, register at the local Gemeindeamt. The cantonal authority for asylum seekers and refugees (DAF — Dienststelle Asyl- und Flüchtlingswesen) at Morgartenstrasse 3 handles Status S and other protection-status registrations at the cantonal level.",
-      registrationOfficeName: "Einwohnerkontrolle Stadt Luzern",
-      registrationOfficeAddress: "Hirschengraben 17, 6002 Luzern",
-      registrationOfficeWebsite: "stadtluzern.ch/einwohner",
+        "Register in the commune where you live. If your address is in the city of Lucerne, use the city's website to find the counter, documents and fees. Kriens, Emmen, Horw, Ebikon and Meggen are separate communes with their own offices.",
+      registrationOfficeName: "City of Lucerne residents' services",
+      registrationOfficeAddress: "Current counter address and opening hours: see the city's website",
+      registrationOfficeWebsite: "https://www.stadtluzern.ch",
       registrationDocs: [
-        "Valid passport or national identity card",
-        "Rental contract or accommodation confirmation",
-        "Employment contract or proof of income",
-        "For Status S holders: Permit N card",
-        "Family documents: marriage certificate, children's birth certificates",
-        "Registration fee: approx. CHF 25–35",
+        "Passport; EU/EFTA citizens can use a valid national identity card",
+        "Rental contract or written housing confirmation",
+        "Employment contract or your employer's written declaration of employment",
+        "Non-EU/EFTA citizens: the permit approval or visa issued before entry",
+        "Status S holders: your S permit (Ausweis S), or the document your municipality asks for",
+        "Families: marriage certificate and children's birth certificates",
       ],
       permitLead:
-        "Residence permits for Lucerne canton are issued through the Dienststelle Asyl- und Flüchtlingswesen (DAF) for protection-status holders, and through the cantonal migration authority (Migrations- und Bürgerrechtsdienst) for other permit types. EU/EFTA citizens with employment contracts are processed quickly. Non-EU permit holders follow the standard federal SEM process.",
-      healthPremium: "~CHF 430/month",
+        "EU/EFTA citizens need a job contract and apply for the permit at the commune where they register: up to one year of work leads to an L permit, more than one year to a B permit, and jobs under three months only have to be reported. For everyone else the Swiss employer applies first, to WAS wira Luzern. SEM then has to approve, and a visa may be needed before entry. SEM says to expect six to eight weeks, longer in complex cases.",
+      healthPremium: "CHF 422.20 a month on average in 2027",
       healthSubsidyInfo:
-        "Lucerne offers one of the lower health insurance premiums in Switzerland. To reduce further: switch to a Telmed or HMO model with CHF 2,500 franchise (savings: CHF 120–150/month). Apply for Prämienverbilligung at lu.ch/praemienverbilligung — single-person households with income up to approx. CHF 60,000/year may qualify. SVA Luzern processes applications.",
+        "The Canton Lucerne adult average rises from CHF 403.90 in 2026 to CHF 422.20 in 2027; young adults (19–25) pay CHF 284.50 on average and children CHF 109.10. That is below the Swiss average of CHF 487.60. Your own premium depends on your municipality, age, model and deductible, which ranges from CHF 300 to CHF 2,500. Compare offers on priminfo.ch, the federal calculator. To switch insurer for 1 January, your notice must reach the old one by 30 November. Each canton sets its own income limits for premium reductions; Priminfo links to the office in charge.",
       healthHospitalNote:
-        "Main hospital: Luzerner Kantonsspital (LUKS) at Spitalstrasse 1 (+41 41 205 11 11). LUKS Wolhusen and Sursee are regional facilities. Emergency number: 144.",
+        "You have three months from taking up residence to insure yourself; cover and premiums run back to that day. After the deadline cover starts only when you sign up, and a surcharge applies. Ambulance: 144.",
       courses: [
         {
-          name: "Volkshochschule Luzern (VHS LU)",
-          description:
-            "German courses for all levels, affordable rates with subsidies for low-income participants. Extensive timetable including evenings. vhsluzern.ch",
+          name: "Ask the integration office first",
+          description: "Cantons and larger cities have integration offices that know which German courses are subsidised. SEM keeps the contact list on its website (Ansprechstellen für Integration).",
         },
         {
-          name: "Caritas Luzern – Deutschkurse",
-          description:
-            "Free German integration courses for low-income newcomers, Status S holders, and refugees. Caritas Luzern operates courses at multiple city locations. caritas-luzern.ch",
-        },
-        {
-          name: "Migros Klubschule Luzern",
-          description:
-            "German courses from A1 to C1 at two Lucerne locations. Group courses from CHF 210. migros-klubschule.ch",
+          name: "Before you enrol",
+          description: "Compare level, timetable, total price with materials, childcare and cancellation terms. Ask whether the course leads to a certificate that the migration office accepts.",
         },
       ],
-      housingAvgRent: "CHF 1,300–1,700 / month",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "flatfox.ch", "comparis.ch/immobilien"],
+      housingAvgRent: "Rent + additional charges + deposit",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "flatfox.ch",
+        "comparis.ch/immobilien",
+      ],
       housingAidInfo:
-        "Lucerne offers more accessible rents than Zurich or Geneva. The tourist-heavy city centre commands a premium — nearby communes like Kriens, Emmen, Horw, and Meggen offer lower rents (CHF 1,100–1,500) with good bus and S-Bahn connections. The DISG social services assist eligible residents with housing support.",
+        "Rents change too quickly for a fixed figure to be useful, so check current listings for the size and area you need. Budget separately for net rent, additional charges, deposit and moving costs. A usual application contains salary statements, references and a debt-register extract.",
       faq: [
         {
-          q: "Is Lucerne a good base for working in Zurich?",
-          a: "Yes — Lucerne to Zurich HB takes approximately 45 minutes by direct IC train. Many Lucerne residents commute to Zurich daily. The combination of lower Lucerne rents and Zurich salaries is a popular strategy for expats.",
+          q: "Which office issues residence permits in Lucerne?",
+          a: "The Amt für Migration des Kantons Luzern, Fruttstrasse 15, 6002 Luzern, phone +41 41 228 77 80. The DAF is responsible for asylum and refugee matters, not for ordinary work or family permits.",
         },
         {
-          q: "How is tourism affecting housing availability in Lucerne?",
-          a: "Lucerne's strong short-term rental market (Airbnb, holiday apartments) reduces available long-term housing stock in the city centre. Focus your search on residential districts such as Littau, Reussbühl, and Würzenbach, or the nearby communes mentioned above.",
+          q: "Can I start work before I register?",
+          a: "No. EU/EFTA citizens and citizens of other countries both have to register with the commune before the first working day, and at the latest 14 days after arrival.",
         },
         {
-          q: "What are the main employment sectors in Lucerne canton?",
-          a: "Tourism and hospitality, healthcare (LUKS is one of the largest employers), education (University of Lucerne, HSLU), trade, and regional services. Lucerne is also home to several insurance companies and has growing IT and fintech sectors.",
+          q: "When should I renew my permit?",
+          a: "No earlier than three months and no later than two weeks before it expires. Whether you apply to the commune or directly to the canton depends on the canton; ch.ch shows the right address.",
         },
       ],
       blogLinks: [
@@ -1372,73 +1842,106 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Address",
       colPhone: "Phone",
       colWebsite: "Website",
-      deadline: "Registration deadline: within 14 days of arrival.",
-      requiredDocs: "Required documents:",
-      avgPremium: "Average health insurance premium (2026, adult, standard) — one of lowest in Switzerland:",
-      avgRent: "Average 1-room apartment rent:",
+      deadline: "Registration deadline: within 14 days of arrival and before you start work.",
+      requiredDocs: "Documents to prepare (your registration office has the final list):",
+      avgPremium: "Adults from 26, all deductibles and models (Federal Office of Public Health):",
+      avgRent: "Your housing budget:",
     },
     uk: {
-      metaTitle: "Переїзд до Люцерна: гід для новоприбулих 2026",
+      metaTitle: "Переїзд до Люцерна 2027: реєстрація, дозвіл, контакти",
       metaDescription:
-        "Повний гід для переїзду до Люцерна: реєстрація в Einwohnerkontrolle, DAF, медична страховка (~430 CHF/міс — одна з найнижчих у Швейцарії), статус S та пошук житла.",
-      h1: "Путівник для новоприбулих: Люцерн",
+        "Люцерн: реєстрація в громаді протягом 14 днів, дозволи — Amt für Migration, Fruttstrasse 15, статус S — DAF. Документи, медична страховка у 2027 році.",
+      h1: "Переїзд до Люцерна: гід для новоприбулих",
       intro:
-        "Люцерн — одне з найкрасивіших міст Швейцарії на березі Фірвальдштетського озера в оточенні Альп. Тут розвинений туризм, сфера послуг і охорона здоров'я. Місто розташоване в центрі країни: до Цюриха, Берна та Базеля — приблизно однакова відстань. Страхові премії в Люцерні — одні з найнижчих у Швейцарії, а оренда помірніша, ніж у великих містах.",
+        "У кантоні Люцерн вас реєструє громада, а дозволи на проживання веде кантональне Amt für Migration на Fruttstrasse 15. Люди зі статусом S звертаються до іншої кантональної служби — DAF.",
+      summaryAnswer:
+        "Зареєструйтеся у своїй громаді протягом 14 днів після прибуття і до початку роботи. Дозволи на проживання оформлює Amt für Migration, Fruttstrasse 15, 6002 Luzern. Щодо статусу S звертайтеся до кантональної служби DAF. Медичну страховку оформлюють протягом трьох місяців.",
+      reviewedAt: "2026-12-26",
+      appliesTo: "Люди, які переїжджають до міста Люцерн або іншої громади кантону.",
+      jurisdiction: "Реєстрація в громаді, кантональні дозволи, федеральне міграційне та страхове право.",
+      officialSources: [
+        {
+          name: "Кантон Люцерн — Amt für Migration",
+          url: "http://www.migration.lu.ch/",
+        },
+        {
+          name: "Кантон Люцерн — інформація про Україну і статус S",
+          url: "https://daf.lu.ch/Ukraine_Informationen/",
+        },
+        {
+          name: "SEM — робота у Швейцарії (правило 14 днів, ЄС/ЄАВТ і треті країни)",
+          url: "https://www.sem.admin.ch/en/working-in-switzerlan",
+        },
+        {
+          name: "SEM — адреси кантональних міграційних і трудових служб",
+          url: "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+        },
+        {
+          name: "ch.ch — дозволи на проживання: заява і продовження",
+          url: "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/",
+        },
+        {
+          name: "BAG — обов'язок оформити медичне страхування",
+          url: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+        },
+        {
+          name: "BAG — середні премії за кантонами, 2026 і 2027 (PDF)",
+          url: "https://www.bag.admin.ch/dam/fr/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+        },
+      ],
       registrationLead:
-        "Новоприбулі до Люцерна реєструються в Einwohnerkontrolle Stadt Luzern протягом 14 днів. В інших общинах кантону — у місцевому Gemeindeamt. Питання статусу S і захисту — у DAF (Dienststelle Asyl- und Flüchtlingswesen) за адресою Morgartenstrasse 3.",
-      registrationOfficeName: "Einwohnerkontrolle Stadt Luzern",
-      registrationOfficeAddress: "Hirschengraben 17, 6002 Luzern",
-      registrationOfficeWebsite: "stadtluzern.ch/einwohner",
+        "Реєструйтеся в громаді, де ви живете. Якщо ваша адреса в місті Люцерн, адресу служби, документи та збори знайдете на сайті міста. Крієнс, Еммен, Горв, Ебікон і Мегген — окремі громади з власними службами.",
+      registrationOfficeName: "Служба реєстрації міста Люцерн (Einwohnerdienste)",
+      registrationOfficeAddress: "Актуальна адреса й години роботи: на сайті міста",
+      registrationOfficeWebsite: "https://www.stadtluzern.ch",
       registrationDocs: [
-        "Дійсний паспорт або посвідчення особи",
-        "Договір оренди або підтвердження адреси",
-        "Трудовий договір або підтвердження доходу",
-        "Для власників статусу S: картка N",
-        "Документи сім'ї: свідоцтво про шлюб, свідоцтва дітей",
-        "Реєстраційний збір: ~CHF 25–35",
+        "Паспорт; громадяни ЄС/ЄАВТ можуть подати чинне посвідчення особи",
+        "Договір оренди або письмове підтвердження житла",
+        "Трудовий договір або письмове підтвердження роботодавця про роботу",
+        "Громадяни країн поза ЄС/ЄАВТ: погодження дозволу або віза, отримані до в'їзду",
+        "Для власників статусу S: посвідчення S (Ausweis S) або документ, який просить громада",
+        "Для сімей: свідоцтво про шлюб і свідоцтва про народження дітей",
       ],
       permitLead:
-        "Дозволи на рівні кантону Люцерн — через DAF (для статусу S та захисту) та кантональну міграційну службу (для інших типів). Громадяни ЄС/ЄЕФТ з трудовим договором отримують дозвіл B швидко. Для громадян поза ЄС — стандартна федеральна процедура через SEM.",
+        "Громадянам ЄС/ЄАВТ потрібен трудовий договір; заяву на дозвіл подають у громаді під час реєстрації. Для роботи до одного року видають дозвіл L, понад рік — дозвіл B, а роботу до трьох місяців достатньо повідомити онлайн. Для громадян інших країн спершу заяву подає швейцарський роботодавець — до служби WAS wira Luzern. Потім її погоджує SEM, і перед в'їздом може знадобитися віза. За даними SEM, розгляд зазвичай триває шість–вісім тижнів, у складних випадках довше.",
       permitStatusSNote:
-        "Власники статусу S звертаються до DAF (Dienststelle Asyl- und Flüchtlingswesen) та до DISG (Dienststelle Soziales und Gesellschaft) для соціальної підтримки. Детальніше — у нашому гіді по статусу S.",
-      healthPremium: "~430 CHF/місяць",
+        "Документ людини зі статусом S — посвідчення S (Ausweis S), а не N: посвідчення N отримують шукачі притулку. Федеральна рада продовжила статус S до 4 березня 2028 року. У кантоні Люцерн інформацію щодо статусу S надає DAF (Dienststelle Asyl- und Flüchtlingswesen).",
+      healthPremium: "У середньому 422,20 CHF/місяць у 2027 році",
       healthSubsidyInfo:
-        "Люцерн — один із найдоступніших кантонів за медичними преміями. Додаткова економія: модель Telmed або HMO з франшизою CHF 2 500 зменшить премію на CHF 120–150 на місяць. Заявка на Prämienverbilligung — на lu.ch/praemienverbilligung.",
+        "Середня премія дорослого в кантоні Люцерн зростає з 403,90 CHF у 2026 році до 422,20 CHF у 2027 році; молоді дорослі (19–25 років) платять у середньому 284,50 CHF, діти — 109,10 CHF. Це нижче за середній показник Швейцарії (487,60 CHF). Ваша премія залежить від громади, віку, моделі та франшизи (від 300 до 2500 CHF). Порівнюйте пропозиції на priminfo.ch. Щоб змінити страхову з 1 січня, лист про розірвання має надійти до неї не пізніше 30 листопада. Межі доходу для субсидії на премії встановлює кожен кантон; контакт потрібної служби є на Priminfo.",
       healthHospitalNote:
-        "Головна лікарня: Luzerner Kantonsspital (LUKS), Spitalstrasse 1 (тел: +41 41 205 11 11). Швидка допомога: 144.",
+        "Застрахуватися потрібно протягом трьох місяців після переїзду; страхування і премії діють від дня поселення. Після цього строку захист починається лише з дня оформлення, і додається надбавка. Швидка допомога: 144.",
       courses: [
         {
-          name: "Caritas Luzern – Deutschkurse",
-          description:
-            "Безкоштовні курси для власників статусу S, біженців та малозабезпечених. Кілька локацій у місті. caritas-luzern.ch",
+          name: "Спершу запитайте в інтеграційній службі",
+          description: "Кантони й великі міста мають інтеграційні служби, які знають, які курси німецької субсидуються. Перелік контактів є на сайті SEM (Ansprechstellen für Integration).",
         },
         {
-          name: "Volkshochschule Luzern (VHS LU)",
-          description:
-            "Курси від A1 до C1, субсидовані ставки для малозабезпечених. vhsluzern.ch",
-        },
-        {
-          name: "Migros Klubschule Luzern",
-          description:
-            "Від A1 до C1, дві локації в Люцерні, від CHF 210 за рівень. migros-klubschule.ch",
+          name: "Перед записом на курс",
+          description: "Порівняйте рівень, розклад, повну ціну з матеріалами, догляд за дітьми та умови скасування. Запитайте, чи дає курс сертифікат, який приймає міграційна служба.",
         },
       ],
-      housingAvgRent: "CHF 1 300–1 700 / місяць",
-      housingPortals: ["homegate.ch", "immoscout24.ch", "flatfox.ch", "comparis.ch/immobilien"],
+      housingAvgRent: "Оренда + додаткові витрати + депозит",
+      housingPortals: [
+        "homegate.ch",
+        "immoscout24.ch",
+        "flatfox.ch",
+        "comparis.ch/immobilien",
+      ],
       housingAidInfo:
-        "Люцерн доступніший за Цюрих та Женеву. Туристичний центр дорожчий; сусідні общини Кріенс, Еммен, Горв пропонують нижчу оренду (CHF 1 100–1 500) з хорошим транспортом до центру. Для підтримки — DISG Luzern.",
+        "Ціни на оренду швидко змінюються, тому дивіться актуальні оголошення для потрібного розміру й району. Окремо порахуйте чисту оренду, додаткові витрати, депозит і переїзд. До заявки зазвичай додають довідки про зарплату, рекомендації та витяг із реєстру боргів.",
       faq: [
         {
-          q: "Чи зручно їздити з Люцерна до Цюриха на роботу?",
-          a: "Так. Прямий IC-потяг Люцерн–Цюрих Hauptbahnhof — близько 45 хвилин. Комбінація доступнішої оренди в Люцерні та цюрихських зарплат — популярна стратегія серед експатів.",
+          q: "Яка служба видає дозволи на проживання в Люцерні?",
+          a: "Amt für Migration des Kantons Luzern, Fruttstrasse 15, 6002 Luzern, телефон +41 41 228 77 80. DAF займається притулком і статусом S, а не звичайними робочими чи сімейними дозволами.",
         },
         {
-          q: "Де знайти підтримку для українців у Люцерні?",
-          a: "DAF (Dienststelle Asyl- und Flüchtlingswesen) та Caritas Luzern надають підтримку власникам статусу S. Telegram-групи 'Українці Люцерн' та 'Українці Швейцарія' — активні спільноти з порадами.",
+          q: "Чи можна почати роботу до реєстрації?",
+          a: "Ні. І громадяни ЄС/ЄАВТ, і громадяни інших країн спершу реєструються в громаді, не пізніше ніж через 14 днів після прибуття.",
         },
         {
-          q: "Чи є в Люцерні можливості для працевлаштування?",
-          a: "Так: туризм і готельна справа, охорона здоров'я (LUKS — великий роботодавець), освіта (Університет Люцерна, HSLU), торгівля та страхування. Для IT-спеціалістів часто вигідніше їздити до Цюриха або працювати віддалено.",
+          q: "Коли подавати заяву на продовження дозволу?",
+          a: "Не раніше ніж за три місяці й не пізніше ніж за два тижні до закінчення строку. Куди подавати, до громади чи одразу до кантону, залежить від кантону: потрібну адресу показує ch.ch.",
         },
       ],
       blogLinks: [
@@ -1468,10 +1971,10 @@ export const RICH_CANTONS: Record<string, CantonRich> = {
       colAddress: "Адреса",
       colPhone: "Телефон",
       colWebsite: "Сайт",
-      deadline: "Строк реєстрації: протягом 14 днів після переїзду.",
-      requiredDocs: "Необхідні документи:",
-      avgPremium: "Середня премія медичного страхування (2026, дорослий, стандарт) — одна з найнижчих у Швейцарії:",
-      avgRent: "Середня оренда однокімнатної квартири:",
+      deadline: "Строк реєстрації: протягом 14 днів після прибуття і до початку роботи.",
+      requiredDocs: "Що підготувати (остаточний перелік дає ваша служба реєстрації):",
+      avgPremium: "Дорослі від 26 років, усі франшизи й моделі (BAG):",
+      avgRent: "Ваш бюджет на житло:",
     },
   },
 };

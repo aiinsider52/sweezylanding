@@ -68,7 +68,7 @@ const COPY: Record<
   de: {
     title: "Schweizer Kantons-Guides",
     description:
-      "Praktische Expat-Guides fur alle 26 Kantone der Schweiz: Anmeldung, Dokumente, lokale Services und Alltag.",
+      "Praktische Expat-Guides für alle 26 Kantone der Schweiz: Anmeldung, Dokumente, lokale Services und Alltag.",
     backHome: "Zur Startseite",
     breadcrumbHome: "Startseite",
     breadcrumbGuides: "Guides",
@@ -77,7 +77,7 @@ const COPY: Record<
     languageRegion: "Sprachregion",
     openGuide: "Guide öffnen",
     readBlog: "Lesen Sie unseren Blog",
-    readBlogDesc: "Praktische Tipps und Schritt-fur-Schritt-Anleitungen fur Expats in der Schweiz.",
+    readBlogDesc: "Praktische Tipps und Schritt-für-Schritt-Anleitungen für Expats in der Schweiz.",
     eyebrow: "26 KANTONE · EIN KLARES SYSTEM",
     allCantons: "Kanton auswählen",
     routes: "lokale Routen",

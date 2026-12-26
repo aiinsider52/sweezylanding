@@ -71,7 +71,7 @@ for country, count in [('switzerland', 7), ('germany', 5), ('austria', 5)]:
 for slug in ['biznes-u-shveytcariyi-dlya-ukrayintsiv', 'ukrayinski-posluhy-shveytcariya', 'ukrayinski-posluhy-zurich', 'ukrayinskyy-avtoservis-thurgau']:
     soup = page('/uk/blog/' + slug)
     article = next(x for x in schemas(soup) if x.get('@type') == 'BlogPosting')
-    assert article['dateModified'] == '2026-10-27'
+    assert article['dateModified'] == ('2026-12-26' if slug.startswith('biznes-u-') else '2026-10-27')
     assert soup.select_one('link[rel="canonical"]')['href'] == BASE + '/uk/blog/' + slug
     for link in soup.select('a[href^="/uk/services#"]'):
         assert catalog.find(id=link['href'].split('#', 1)[1]), link['href']

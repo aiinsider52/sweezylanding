@@ -10,6 +10,7 @@ import { JsonLd } from "../seo/JsonLd";
 import { CinematicJourney } from "./CinematicJourney";
 import { LandingFaq } from "./LandingFaq";
 import { GalleryStrip } from "./GalleryStrip";
+import { HomeTopics } from "./HomeTopics";
 import styles from "./home.module.css";
 
 type Title = [string, string];
@@ -141,6 +142,8 @@ export function LandingPage({ locale, extraSections }: { locale: Locale; extraSe
             })}
           </div>
         </section>
+
+        <HomeTopics locale={locale} />
 
         {extraSections}
 

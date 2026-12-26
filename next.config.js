@@ -33,6 +33,8 @@ const nextConfig = {
       "/search.json": ["./content/blog/**/*"],
       "/fetch.json": ["./content/blog/**/*"],
       "/mcp": ["./content/blog/**/*"],
+      // The sitemap is regenerated at runtime (ISR) and lists the journal from disk.
+      "/sitemap.xml": ["./content/blog/**/*"],
     },
   },
   async redirects() {

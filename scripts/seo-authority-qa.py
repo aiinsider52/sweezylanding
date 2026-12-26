@@ -59,14 +59,15 @@ with sync_playwright() as p:
         linked = page.request.get(BASE + href)
         assert linked.ok, (href, linked.status)
     structured = page.locator('script[type="application/ld+json"]').all_text_contents()
-    assert any('"BlogPosting"' in item and '2026-09-28' in item for item in structured)
+    assert any('"BlogPosting"' in item and '2026-12-26' in item for item in structured)
     for slug in ["poshuk-roboty-shveytcariya-2026", "medychne-strakhuvannya-shveytcariya"]:
         page.goto(BASE + "/uk/blog/" + slug, wait_until="load")
         for href in set(page.locator('article a[href^="/uk/"]').evaluate_all("links => links.map(link => link.getAttribute('href'))")):
             linked = page.request.get(BASE + href)
             assert linked.ok, (slug, href, linked.status)
         structured = page.locator('script[type="application/ld+json"]').all_text_contents()
-        assert any('"BlogPosting"' in item and '2026-09-24' in item for item in structured), slug
+        modified = '2026-12-26' if slug.startswith("medychne") else '2026-09-24'
+        assert any('"BlogPosting"' in item and modified in item for item in structured), slug
 
     redirect = page.request.get(BASE + "/en/blog/moving-to-zurich-guide", max_redirects=0)
     assert redirect.status == 308, redirect.status

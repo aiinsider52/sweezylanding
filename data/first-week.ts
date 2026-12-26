@@ -67,5 +67,5 @@ export const kitSources = [
   {name: "ch.ch / Moving to Switzerland", href: "https://www.ch.ch/en/foreign-nationals-in-switzerland/living-in-switzerland/moving-to-switzerland/"},
   {name: "BAG / Health insurance", href: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland"},
   {name: "Priminfo", href: "https://www.priminfo.admin.ch/"},
-  {name: "SEM / Ukraine", href: "https://www.sem.admin.ch/sem/en/home/sem/aktuell/ukraine-hilfe.html"},
+  {name: "SEM / Ukraine", href: "https://www.sem.admin.ch/en/information-ukraine"},
 ];
