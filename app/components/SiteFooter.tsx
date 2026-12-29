@@ -12,9 +12,9 @@ import styles from "./SiteFooter.module.css";
 type FooterLinkItem = { label: string; href: string };
 
 const copy = {
-  uk: { note: "Менше невідомого. Більше свого.", app: "Завантажити Sweezy", guides: "Гайди", explore: "Сервіси", sweezy: "Sweezy", stepGuides: "Покрокові гайди", cantons: "Гіди по кантонах", community: "Спільнота", partners: "Для бізнесу та партнерів", editorial: "Редакційні стандарти", team: "Команда Sweezy", made: "Створено у Швейцарії", top: "Нагору", navigation: "Навігація сайтом", legal: "Юридична інформація" },
-  en: { note: "Less unfamiliar. More like home.", app: "Get Sweezy", guides: "Guides", explore: "Explore", sweezy: "Sweezy", stepGuides: "Countries", cantons: "Cantonal guides", community: "Community", partners: "For businesses and partners", editorial: "Editorial standards", team: "The Sweezy team", made: "Made in Switzerland", top: "Back to top", navigation: "Site navigation", legal: "Legal information" },
-  de: { note: "Weniger fremd. Mehr zu Hause.", app: "Sweezy laden", guides: "Ratgeber", explore: "Entdecken", sweezy: "Sweezy", stepGuides: "Länder", cantons: "Kantonale Ratgeber", community: "Community", partners: "Für Unternehmen und Partner", editorial: "Redaktionelle Standards", team: "Das Sweezy-Team", made: "In der Schweiz gemacht", top: "Nach oben", navigation: "Seitennavigation", legal: "Rechtliche Informationen" },
+  uk: { note: "Менше невідомого. Більше свого.", app: "Завантажити Sweezy", guides: "Гайди", explore: "Сервіси", sweezy: "Sweezy", stepGuides: "Покрокові гайди", cantons: "Гіди по кантонах", community: "Спільнота", partners: "Для бізнесу та партнерів", editorial: "Редакційні стандарти", team: "Команда Sweezy", made: "Створено у Швейцарії", top: "Нагору", navigation: "Навігація сайтом", legal: "Юридична інформація", deletion: "Видалити акаунт" },
+  en: { note: "Less unfamiliar. More like home.", app: "Get Sweezy", guides: "Guides", explore: "Explore", sweezy: "Sweezy", stepGuides: "Countries", cantons: "Cantonal guides", community: "Community", partners: "For businesses and partners", editorial: "Editorial standards", team: "The Sweezy team", made: "Made in Switzerland", top: "Back to top", navigation: "Site navigation", legal: "Legal information", deletion: "Delete account" },
+  de: { note: "Weniger fremd. Mehr zu Hause.", app: "Sweezy laden", guides: "Ratgeber", explore: "Entdecken", sweezy: "Sweezy", stepGuides: "Länder", cantons: "Kantonale Ratgeber", community: "Community", partners: "Für Unternehmen und Partner", editorial: "Redaktionelle Standards", team: "Das Sweezy-Team", made: "In der Schweiz gemacht", top: "Nach oben", navigation: "Seitennavigation", legal: "Rechtliche Informationen", deletion: "Konto löschen" },
 } satisfies Record<Locale, Record<string, string>>;
 
 const EXPLORE: Record<Locale, FooterLinkItem[]> = {
@@ -107,7 +107,7 @@ export function SiteFooter({ year }: { year: number }) {
       <div className={styles.bottom}>
         <p>© {year} Sweezy. {t.copyright}</p>
         <p className={styles.made}><span className={styles.swissCross} aria-hidden="true" />{c.made} · <FooterLink href="https://www.aiinsider.it.com">AI Insider</FooterLink></p>
-        <nav aria-label={c.legal}><Link href="/privacy">{t.privacy}</Link><Link href="/terms">{t.terms}</Link><Link href="/cookies">{t.cookies}</Link><a href="#" className={styles.backTop}>{c.top} ↑</a></nav>
+        <nav aria-label={c.legal}><Link href="/privacy">{t.privacy}</Link><Link href="/terms">{t.terms}</Link><Link href="/cookies">{t.cookies}</Link><Link href="/delete-account">{c.deletion}</Link><a href="#" className={styles.backTop}>{c.top} ↑</a></nav>
       </div>
     </div>
   </footer>;

@@ -22,9 +22,9 @@ const LocaleContext = createContext<LocaleContextType | null>(null);
 const VALID_LOCALES: Locale[] = ["en", "uk", "de"];
 
 function getLocaleFromPath(path: string): Locale | null {
-  if (path.startsWith("/uk")) return "uk";
-  if (path.startsWith("/de")) return "de";
-  if (path.startsWith("/en")) return "en";
+  // Whole segment only: "/delete-account" is not a German page.
+  const segment = path.split("/")[1];
+  if (segment === "uk" || segment === "de" || segment === "en") return segment;
   return null;
 }
 

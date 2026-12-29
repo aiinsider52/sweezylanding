@@ -7,12 +7,13 @@ import { localeLabels, type Locale } from "../../lib/i18n";
 import { DisplayTitle } from "./kit/Kit";
 import styles from "./LegalPageShell.module.css";
 
-type LegalDocument = "privacy" | "terms" | "cookies";
+type LegalDocument = "privacy" | "terms" | "cookies" | "delete-account";
 
 const DOCUMENTS: Array<{ key: LegalDocument; number: string; label: string }> = [
   { key: "privacy", number: "01", label: "Privacy" },
   { key: "terms", number: "02", label: "Terms" },
   { key: "cookies", number: "03", label: "Cookies" },
+  { key: "delete-account", number: "04", label: "Delete account" },
 ];
 
 type LegalPageShellProps = {

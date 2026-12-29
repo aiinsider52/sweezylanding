@@ -18,7 +18,7 @@ import { getUaSectionEntries } from "../lib/site/sitemap";
 
 const SITE_URL = "https://www.sweezy.world";
 const LOCALES = ["en", "uk", "de"] as const;
-const STATIC_PAGES = ["support", "privacy", "terms", "cookies"] as const;
+const STATIC_PAGES = ["support", "privacy", "terms", "cookies", "delete-account"] as const;
 const LOCALIZED_PAGES = ["about", "community", "planning", "editorial", "authors/sweezy-team", "starter-kit", "swiss-bucket-list", "partners"] as const;
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
