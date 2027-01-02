@@ -24,7 +24,7 @@ export async function GET() {
   const postGroups = await Promise.all(LOCALES.map(async locale => ({ locale, posts: await getPostsByLocale(locale) })));
   const entries: ImageEntry[] = postGroups.flatMap(({ locale, posts }) => posts.map(post => ({
     page: `/${locale}/blog/${post.slug}`,
-    images: [getPostImage(locale, post.slug), ...art("article-reader"), ...(!/biznes|samozaynyatist|einzelfirma|gmbh/.test(post.slug) ? art("download") : [])],
+    images: [getPostImage(locale, post.slug), ...art("article-reader")],
   })));
 
   for (const locale of LOCALES) {

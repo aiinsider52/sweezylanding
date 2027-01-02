@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AppleLogo, ArrowUpRight, Article, BookOpenText, CalendarBlank, GlobeHemisphereWest, MapPin, ShoppingBagOpen, Toolbox, type Icon } from "@phosphor-icons/react";
-import { APP_STORE_URL } from "../../lib/links";
+import { appStoreLink } from "../../lib/links";
 import type { Locale } from "../../lib/i18n";
 import { ThemeToggle } from "./ThemeToggle";
 import { FestiveGarland } from "./season/FestiveGarland";
@@ -158,7 +158,7 @@ export function SiteHeader() {
           {(["uk", "en", "de"] as const).map(item => <Link key={item} href={localizedPath(pathname, item)} hrefLang={item} lang={item} data-selected={item === locale} aria-label={item === "uk" ? "Українська" : item === "de" ? "Deutsch" : "English"} onClick={close}>{item === "uk" ? "UA" : item.toUpperCase()}</Link>)}
         </nav>
         <ThemeToggle className={styles.themeToggle} labels={{ light: c.light, dark: c.dark }} />
-        <a className={styles.app} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={17} weight="fill" /><span>{c.app}</span><i aria-hidden="true"><ArrowUpRight size={14} weight="bold" /></i></a>
+        <a className={styles.app} href={appStoreLink("header")} data-placement="header" target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={17} weight="fill" /><span>{c.app}</span><i aria-hidden="true"><ArrowUpRight size={14} weight="bold" /></i></a>
         <button ref={buttonRef} className={styles.menuButton} type="button" onClick={() => setOpen(value => !value)} aria-label={open ? c.close : c.menu} aria-expanded={open} aria-controls="site-mobile-menu"><span data-open={open}><i /><i /></span></button>
       </div>
       <nav id="site-mobile-menu" className={styles.mobile} hidden={!open} aria-label={c.navigation}>
@@ -172,7 +172,7 @@ export function SiteHeader() {
         <ul className={styles.mobileMore}>
           {MORE[locale].map(item => <li key={item.href}><Link href={item.href} onClick={close}>{item.label}</Link></li>)}
         </ul>
-        <a className={styles.mobileApp} href={APP_STORE_URL} target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={19} weight="fill" />{c.app}</a>
+        <a className={styles.mobileApp} href={appStoreLink("header-menu")} data-placement="header-menu" target="_blank" rel="noreferrer noopener"><AppleLogo aria-hidden="true" size={19} weight="fill" />{c.app}</a>
       </nav>
       <FestiveGarland hidden={compact || open} />
     </div>

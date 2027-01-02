@@ -1,0 +1,103 @@
+/* App card inside articles: black card, lime button. "inline" sits in the text, "side" in the right column. */
+.card {
+  display: grid;
+  gap: 18px;
+  border-radius: 28px;
+  background: #111110;
+  color: #fff;
+}
+
+.inline {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: clamp(32px, 4vw, 48px) 0;
+  padding: clamp(22px, 2.6vw, 30px);
+}
+
+.side {
+  padding: clamp(22px, 2vw, 28px);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.card .title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+.card .text {
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / .76);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.action {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.card .action a {
+  color: #060806;
+  text-decoration: none;
+}
+
+.card .action a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.card small {
+  color: rgb(255 255 255 / .7);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgb(255 255 255 / .76);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.qr img {
+  flex: none;
+  width: 108px;
+  height: 108px;
+  margin: 0;
+  border-radius: 14px;
+}
+
+/* Above 900px the side card stays in view next to the text, so the inline one would only repeat it. */
+@media (min-width: 901px) {
+  .inline {
+    display: none;
+  }
+}
+
+/* A phone cannot scan its own screen. */
+@media (max-width: 900px) {
+  .qr {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card .action,
+  .card .action a {
+    width: 100%;
+  }
+}

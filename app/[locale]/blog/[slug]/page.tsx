@@ -18,9 +18,10 @@ import Link from "next/link";
 import { Breadcrumb } from "../../../components/Breadcrumb";
 import { JsonLd } from "../../../components/seo/JsonLd";
 import { SweezyCompanion } from "../../../components/SweezyCompanion";
+import { AppCta, remarkAppNote } from "../../../components/AppCta";
 import { StarterKitBanner } from "../../../components/StarterKitBanner";
 import { LeadMagnetBanner } from "../../../components/LeadMagnetBanner";
-import { getPostImage, getPostImageAlt, getPostImageMetadata, getPostSocialImage, selectRelatedPosts, getPostDisplayTitle } from "../../../../lib/editorial";
+import { getPostImage, getPostImageAlt, getPostImageMetadata, getPostSocialImage, selectRelatedPosts, getPostArtwork, getPostDisplayTitle } from "../../../../lib/editorial";
 import { getUkrainianAuthorityRoute } from "../../../../data/authority-routes";
 import { DisplayTitle, SectionHead, kit } from "../../../components/kit/Kit";
 import { PostCard } from "../../../components/blog/PostCard";
@@ -166,15 +167,18 @@ export default async function BlogPostPage({
   const allPosts = await getPostsByLocale(params.locale);
   const relatedPosts = selectRelatedPosts(post, allPosts);
 
+  const topic = getPostArtwork(post.slug, params.locale).key;
+
   const { content } = await compileMDX<PostFrontmatter>({
     source: post.content,
     options: {
       parseFrontmatter: false,
       mdxOptions: {
-        remarkPlugins: [remarkGfm],
+        remarkPlugins: [remarkGfm, remarkAppNote],
       },
     },
     components: {
+      AppNote: () => <AppCta locale={post.locale} topic={topic} placement="blog-inline" />,
       a: (props) => (
         <a
           {...props}
@@ -419,19 +423,19 @@ export default async function BlogPostPage({
                 <span className={styles.label}>{articleCopy.updated}</span>
                 <strong>{formatDate(locale, post.frontmatter.updatedAt ?? post.frontmatter.publishedAt)}</strong>
               </div>
+              <div className={styles.railItem}>
+                <span className={styles.label}>{articleCopy.editorial}</span>
+                <Link href={`/${locale}/editorial`}><strong>{articleCopy.editorialLink} →</strong></Link>
+              </div>
               <Link href={`/${locale}/blog`} className={styles.railBack}>← {COPY[locale].blog}</Link>
             </div>
           </aside>
 
           <div className={styles.prose}>{content}</div>
 
-          <aside className={`${styles.side} ${styles.sideCard}`}>
-            <span className={styles.sideIcon} aria-hidden="true">✓</span>
-            <h2>{articleCopy.editorial}</h2>
-            <Link href={`/${locale}/editorial`} className={kit.btnLime}>
-              {articleCopy.editorialLink} →
-            </Link>
-          </aside>
+          <div className={styles.side}>
+            <AppCta locale={locale} topic={topic} placement="blog-side" variant="side" />
+          </div>
         </div>
 
         {isBusiness ? (

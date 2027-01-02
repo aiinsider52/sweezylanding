@@ -8,7 +8,7 @@ import { cantons, getCantonBySlug } from "../../../../data/cantons";
 import { RICH_CANTONS, PRIORITY_CANTON_SLUGS, PRIORITY_CANTON_NAMES } from "../../../../data/canton-rich-content";
 import { isLocale } from "../../../../lib/blog";
 import type { Locale } from "../../../../lib/i18n";
-import { APP_STORE_URL } from "../../../../lib/links";
+import { appStoreLink } from "../../../../lib/links";
 import Link from "next/link";
 import { getCantonImage, getCantonImageAlt } from "../../../../lib/editorial";
 import styles from "../../editorial.module.css";
@@ -869,7 +869,8 @@ export default function CantonGuidePage({
         <p>{copy.ctaLead(name)}</p>
       </div>
       <a
-        href={APP_STORE_URL}
+        href={appStoreLink("canton-guide")}
+        data-placement="canton-guide"
         target="_blank"
         rel="noreferrer noopener"
         className={kit.btnLime}

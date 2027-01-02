@@ -21,6 +21,7 @@ const CANTON_IMAGES: Record<string, string> = {
 
 
 const TOPICS = [
+  { pattern: /lyzhi|zyma|ski-|skiing|winter/i, key: "season", accent: "#82c8ff", soft: "#c9e8ff" },
   { pattern: /posluhy|avtoservis/i, key: "services", accent: "#82c8ff", soft: "#c9e8ff" },
   { pattern: /biznes|samozaynyatist|einzelfirma|gmbh/i, key: "business", accent: "#adff00", soft: "#dff7b4" },
   { pattern: /status-s|prodovzh|vidmova|bezpechni/i, key: "status", accent: "#adff00", soft: "#dff7b4" },
@@ -46,6 +47,7 @@ const TOPIC_LABELS: Record<string, Record<Locale, string>> = {
   registration: { en: "Registration", uk: "Реєстрація", de: "Anmeldung" },
   relocation: { en: "Relocation", uk: "Переїзд", de: "Umzug" },
   digital: { en: "Digital life", uk: "Цифрові сервіси", de: "Digitaler Alltag" },
+  season: { en: "Winter", uk: "Зима", de: "Winter" },
   guide: { en: "Switzerland guide", uk: "Гід по Швейцарії", de: "Schweiz-Ratgeber" },
 };
 
